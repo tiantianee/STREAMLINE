@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dwu24pd3r88hi"]
+
+[ext_resource type="PackedScene" uid="uid://dkhks6hlpmur5" path="res://scenes/_inheritances/_entity.tscn" id="1_8afob"]
+[ext_resource type="Script" path="res://core/entity/player_entity.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://c1jx00uvtqwcd" path="res://core/components/input/player_input_component.gd" id="2_dovo2"]
+
+[node name="Entity" unique_id=658517719 instance=ExtResource("1_8afob")]
+script = ExtResource("2_player")
+
+[node name="PlayerInputComponent" type="Node" parent="Components" parent_id_path=PackedInt32Array(1558099461) index="0" unique_id=1323066230]
+script = ExtResource("2_dovo2")
+metadata/_custom_type_script = "uid://c1jx00uvtqwcd"

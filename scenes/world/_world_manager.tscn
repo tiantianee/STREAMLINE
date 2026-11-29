@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://8i834q1lv36i"]
+
+[ext_resource type="Script" uid="uid://bvntbofnod2hq" path="res://scenes/world/_world_manager.gd" id="1_xl4ca"]
+
+[node name="WorldManager" type="Node" unique_id=1882383361]
+script = ExtResource("1_xl4ca")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1076642120]

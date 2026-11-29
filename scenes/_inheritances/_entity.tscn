@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dkhks6hlpmur5"]
+
+[ext_resource type="Script" path="res://core/entity/entity_orchestrator.gd" id="1_entity"]
+[ext_resource type="AnimationRootNode" uid="uid://i7fqcbk0ruo" path="res://resources/animations/entity.tres" id="1_h6rjj"]
+[ext_resource type="Script" uid="uid://cburu6b4ckehs" path="res://addons/godot-rapier2d/custom_nodes/rapier_area_2d.gd" id="2_ssl5x"]
+
+[node name="Entity" type="CharacterBody2D" unique_id=658517719]
+script = ExtResource("1_entity")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1891780970]
+
+[node name="Components" type="Node" parent="." unique_id=1558099461]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=988491013]
+tree_root = ExtResource("1_h6rjj")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationTree" unique_id=1483444355]
+root_node = NodePath("../..")
+
+[node name="SpriteNode" type="Node2D" parent="." unique_id=2115361166]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteNode" unique_id=206578013]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=799986529]
+script = ExtResource("2_ssl5x")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=474643044]
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1163082199]
+script = ExtResource("2_ssl5x")
+metadata/_custom_type_script = "uid://cburu6b4ckehs"
+metadata/Name = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1307705126]

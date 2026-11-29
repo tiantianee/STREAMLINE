@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://il3kutayxuba"]
+
+[node name="Stage" type="Node2D" unique_id=612228410]
+
+[node name="AudioManager" type="Node" parent="." unique_id=1112434364]
+
+[node name="LightContainer" type="Node2D" parent="." unique_id=1671060993]
+
+[node name="EntityContainer" type="Node2D" parent="." unique_id=107437663]
+
+[node name="ObjectContainer" type="Node2D" parent="." unique_id=1297335676]
+
+[node name="InteractableContainer" type="Node2D" parent="." unique_id=1124561549]
+
+[node name="Foreground" type="TileMapLayer" parent="." unique_id=451931289]
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=1860551228]

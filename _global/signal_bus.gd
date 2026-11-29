@@ -1,0 +1,75 @@
+extends Node
+## Global event bus for decoupled cross-system communication.
+## Use typed signals for core game events; use publish/subscribe for ad-hoc extension.
+
+
+#region Entity
+signal entity_ready(entity: Node)
+signal entity_died(entity: Node)
+signal entity_damaged(entity: Node, amount: int, source: Node)
+signal entity_healed(entity: Node, amount: int)
+signal health_changed(entity: Node, current: int, maximum: int)
+#endregion
+
+#region Player
+signal player_spawned(player: Node)
+signal player_died(player: Node)
+#endregion
+
+#region Game Flow
+signal game_paused
+signal game_resumed
+signal level_started(level_id: StringName)
+signal level_completed(level_id: StringName)
+#endregion
+
+#region Interaction
+signal interact_pressed
+signal interactable_focused(interactable: Node)
+signal interactable_unfocused(interactable: Node)
+#endregion
+
+#region Dynamic Events
+signal dynamic_event(event_name: StringName, payload: Dictionary)
+#endregion
+
+var _dynamic_handlers: Dictionary = {}
+
+
+func publish(event_name: StringName, payload: Dictionary = {}) -> void:
+	dynamic_event.emit(event_name, payload)
+	if not _dynamic_handlers.has(event_name):
+		return
+	for handler: Callable in _dynamic_handlers[event_name]:
+		if handler.is_valid():
+			handler.call(payload)
+
+
+func subscribe(event_name: StringName, handler: Callable) -> void:
+	if not _dynamic_handlers.has(event_name):
+		_dynamic_handlers[event_name] = []
+	var handlers: Array = _dynamic_handlers[event_name]
+	if handlers.has(handler):
+		return
+	handlers.append(handler)
+
+
+func unsubscribe(event_name: StringName, handler: Callable) -> void:
+	if not _dynamic_handlers.has(event_name):
+		return
+	var handlers: Array = _dynamic_handlers[event_name]
+	handlers.erase(handler)
+	if handlers.is_empty():
+		_dynamic_handlers.erase(event_name)
+
+
+func unsubscribe_all(event_name: StringName) -> void:
+	_dynamic_handlers.erase(event_name)
+
+
+func has_subscribers(event_name: StringName) -> bool:
+	return _dynamic_handlers.has(event_name) and not _dynamic_handlers[event_name].is_empty()
+
+
+func clear_all_dynamic_handlers() -> void:
+	_dynamic_handlers.clear()
