@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerminalData" format=3 uid="uid://cf7tvmlkha7rm"]
+
+[ext_resource type="Script" uid="uid://b7b76427uiexh" path="res://core/terminal/terminal_data.gd" id="1_tdata"]
+[ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="2_diq1x"]
+
+[resource]
+script = ExtResource("1_tdata")
+id = &"terminal_3x3"
+size = Vector2i(3, 3)
+rarity = 3
+cost = 50
+max_health = 200.0
+texture = ExtResource("2_diq1x")
+min_sockets = 3

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://jp5t0l31788y"]
+
+[ext_resource type="Script" uid="uid://dvmnaqfspi77d" path="res://_debug/test_terminal_generation.gd" id="1_ttest"]
+
+[node name="TestTerminalGeneration" type="Node2D" unique_id=523440280]
+script = ExtResource("1_ttest")

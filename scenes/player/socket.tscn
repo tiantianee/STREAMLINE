@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://socketscene"]
+
+[ext_resource type="Texture2D" uid="uid://cny14vv7yfyky" path="res://assets/texture/socket.png" id="1_llj1a"]
+[ext_resource type="Script" uid="uid://b1j23nhkkees8" path="res://core/terminal/socket.gd" id="1_sock"]
+
+[node name="Socket" type="Node2D" unique_id=675069345]
+script = ExtResource("1_sock")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450807666]
+texture = ExtResource("1_llj1a")

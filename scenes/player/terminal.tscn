@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dw445flljivmc"]
+
+[ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="1_ic7pm"]
+[ext_resource type="Script" uid="uid://i7cu32t6tnq8" path="res://core/terminal/terminal.gd" id="1_term"]
+[ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="2_grid"]
+[ext_resource type="Script" uid="uid://dy2xnnwdfj05m" path="res://core/terminal/power_node.gd" id="3_pwr"]
+[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="4_hlth"]
+
+[node name="Terminal" type="Node2D" unique_id=915241340]
+script = ExtResource("1_term")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1093348273]
+texture = ExtResource("1_ic7pm")
+
+[node name="GridBody" type="Node" parent="." unique_id=29921548]
+script = ExtResource("2_grid")
+
+[node name="PowerNode" type="Node" parent="." unique_id=197587707]
+script = ExtResource("3_pwr")
+
+[node name="Health" type="Node" parent="." unique_id=2101100956]
+script = ExtResource("4_hlth")
+
+[node name="Sockets" type="Node2D" parent="." unique_id=367358731]
+
+[node name="Ports" type="Node2D" parent="." unique_id=1160317582]

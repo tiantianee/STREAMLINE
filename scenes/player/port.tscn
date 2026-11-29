@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cnk4vyq0o07h4"]
+
+[ext_resource type="Texture2D" uid="uid://dw85key4ba5ad" path="res://assets/texture/port.png" id="1_ytisv"]
+[ext_resource type="Script" path="res://core/terminal/port.gd" id="2_port"]
+
+[node name="Port" type="Node2D"]
+script = ExtResource("2_port")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ytisv")
