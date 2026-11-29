@@ -13,7 +13,7 @@ const _DIR_ANGLE := {
 	Vector2i.LEFT:  PI * 1.5,
 }
 
-@onready var visual: Sprite2D        = $Visual
+@onready var visual: NinePatchRect    = $Visual
 @onready var grid_body: GridBody     = $GridBody
 @onready var power_node: PowerNode   = $PowerNode
 @onready var health: Health          = $Health
@@ -31,7 +31,15 @@ func setup(data: TerminalData, seed_val: int) -> void:
 
 	grid_body.grid_size = data.size
 	health.setup(data.max_health)
+	# Size NinePatchRect to the full grid, centered on the node origin
+	var pixel_size := Vector2(data.size * TerminalConstants.CELL_SIZE)
 	visual.texture = data.texture
+	visual.size    = pixel_size
+	visual.position = pixel_size / -2.0
+	visual.patch_margin_left   = data.patch_margin
+	visual.patch_margin_top    = data.patch_margin
+	visual.patch_margin_right  = data.patch_margin
+	visual.patch_margin_bottom = data.patch_margin
 	power_node.setup(layout)
 
 	_clear_children(sockets_container)
@@ -54,17 +62,20 @@ func _clear_children(container: Node) -> void:
 func _spawn_socket(cell: Vector2i) -> void:
 	var s: Socket = SOCKET_SCENE.instantiate()
 	s.cell = cell
-	s.position = Vector2(cell) * TerminalConstants.CELL_SIZE
+	s.position = _cell_center(cell)
 	sockets_container.add_child(s)
 
 func _spawn_port(cell: Vector2i, dir: Vector2i) -> void:
 	var p: Port = PORT_SCENE.instantiate()
 	p.cell = cell
 	p.dir  = dir
-	# Place at the midpoint of the cell edge
-	var cs  := float(TerminalConstants.CELL_SIZE)
-	var cx  := (cell.x + 0.5) * cs
-	var cy  := (cell.y + 0.5) * cs
-	p.position = Vector2(cx + dir.x * cs * 0.5, cy + dir.y * cs * 0.5)
+	p.position = _cell_center(cell) + Vector2(dir) * TerminalConstants.CELL_SIZE
 	p.rotation  = _DIR_ANGLE.get(dir, 0.0)
 	ports_container.add_child(p)
+
+## Returns the pixel centre of a grid cell, with the whole grid centred on the
+## Terminal node's origin so Visual, Sockets, and Ports all share the same pivot.
+func _cell_center(cell: Vector2i) -> Vector2:
+	var half       := TerminalConstants.CELL_SIZE / 2.0
+	var grid_offset := Vector2(layout.size * TerminalConstants.CELL_SIZE) / -2.0
+	return grid_offset + Vector2(cell * TerminalConstants.CELL_SIZE) + Vector2(half, half)

@@ -6,21 +6,25 @@
 [ext_resource type="Script" uid="uid://dy2xnnwdfj05m" path="res://core/terminal/power_node.gd" id="3_pwr"]
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="4_hlth"]
 
-[node name="Terminal" type="Node2D" unique_id=915241340]
+[node name="Terminal" type="Node2D" unique_id=673268015]
 script = ExtResource("1_term")
 
-[node name="Visual" type="Sprite2D" parent="." unique_id=1093348273]
+[node name="Visual" type="NinePatchRect" parent="." unique_id=550366837]
 texture = ExtResource("1_ic7pm")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
 
-[node name="GridBody" type="Node" parent="." unique_id=29921548]
+[node name="GridBody" type="Node" parent="." unique_id=791850989]
 script = ExtResource("2_grid")
 
-[node name="PowerNode" type="Node" parent="." unique_id=197587707]
+[node name="PowerNode" type="Node" parent="." unique_id=2003135363]
 script = ExtResource("3_pwr")
 
-[node name="Health" type="Node" parent="." unique_id=2101100956]
+[node name="Health" type="Node" parent="." unique_id=1986286957]
 script = ExtResource("4_hlth")
 
-[node name="Sockets" type="Node2D" parent="." unique_id=367358731]
+[node name="Sockets" type="Node2D" parent="." unique_id=1892604672]
 
-[node name="Ports" type="Node2D" parent="." unique_id=1160317582]
+[node name="Ports" type="Node2D" parent="." unique_id=943391968]
