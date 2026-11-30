@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw85key4ba5ad"
-path="res://.godot/imported/port.png-607fa9e3dc7805130a35142be9105b7e.ctex"
+uid="uid://p7amdjwtg1iy"
+path="res://.godot/imported/placeholder_timer_fill.png-e06c2271e284cdc7130a4902dc5fcf6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/texture/port.png"
-dest_files=["res://.godot/imported/port.png-607fa9e3dc7805130a35142be9105b7e.ctex"]
+source_file="res://assets/texture/placeholder_timer_fill.png"
+dest_files=["res://.godot/imported/placeholder_timer_fill.png-e06c2271e284cdc7130a4902dc5fcf6e.ctex"]
 
 [params]
 

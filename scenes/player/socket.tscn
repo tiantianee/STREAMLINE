@@ -3,8 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://cny14vv7yfyky" path="res://assets/texture/socket.png" id="1_llj1a"]
 [ext_resource type="Script" uid="uid://b1j23nhkkees8" path="res://core/terminal/socket.gd" id="1_sock"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h11f"]
+size = Vector2(22, 22)
+
 [node name="Socket" type="Node2D" unique_id=675069345]
 script = ExtResource("1_sock")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1450807666]
 texture = ExtResource("1_llj1a")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=615355822]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1261744884]
+shape = SubResource("RectangleShape2D_5h11f")

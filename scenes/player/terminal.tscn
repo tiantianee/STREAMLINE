@@ -2,14 +2,27 @@
 
 [ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="1_ic7pm"]
 [ext_resource type="Script" uid="uid://i7cu32t6tnq8" path="res://core/terminal/terminal.gd" id="1_term"]
+[ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="2_dodu3"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="2_grid"]
-[ext_resource type="Script" uid="uid://dy2xnnwdfj05m" path="res://core/terminal/power_node.gd" id="3_pwr"]
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="4_hlth"]
+[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="5_fkcim"]
+[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_dodu3"]
+[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_4mbfd"]
+[ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="9_4mbfd"]
 
 [node name="Terminal" type="Node2D" unique_id=673268015]
 script = ExtResource("1_term")
 
+[node name="TooltipComponent" type="Node" parent="." unique_id=1394055741]
+script = ExtResource("2_dodu3")
+title = "Terminal"
+description = "A basic 1 x 1 Terminal. What do you expect?"
+
 [node name="Visual" type="NinePatchRect" parent="." unique_id=550366837]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
 texture = ExtResource("1_ic7pm")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -19,12 +32,24 @@ patch_margin_bottom = 8
 [node name="GridBody" type="Node" parent="." unique_id=791850989]
 script = ExtResource("2_grid")
 
-[node name="PowerNode" type="Node" parent="." unique_id=2003135363]
-script = ExtResource("3_pwr")
-
 [node name="Health" type="Node" parent="." unique_id=1986286957]
 script = ExtResource("4_hlth")
 
 [node name="Sockets" type="Node2D" parent="." unique_id=1892604672]
 
-[node name="Ports" type="Node2D" parent="." unique_id=943391968]
+[node name="DraggableBody" type="Node" parent="." unique_id=2090260725 node_paths=PackedStringArray("progress_bar")]
+script = ExtResource("5_fkcim")
+progress_bar = NodePath("TextureProgressBar")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=313204836]
+offset_left = -10.0
+offset_top = 35.0
+offset_right = 22.0
+offset_bottom = 67.0
+fill_mode = 4
+texture_under = ExtResource("6_dodu3")
+texture_progress = ExtResource("7_4mbfd")
+
+[node name="EnergyComponent" type="Node" parent="." unique_id=280847371]
+script = ExtResource("9_4mbfd")
+metadata/_custom_type_script = "uid://bwfpm8q5anq06"

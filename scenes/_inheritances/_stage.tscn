@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://il3kutayxuba"]
 
 [ext_resource type="PackedScene" uid="uid://d1xihgn1ilbh6" path="res://scenes/player/terminal.tscn" id="1_di23j"]
-[ext_resource type="PackedScene" uid="uid://cnk4vyq0o07h4" path="res://scenes/player/port.tscn" id="2_s238f"]
 [ext_resource type="PackedScene" uid="uid://cjcdq7rvji3e1" path="res://scenes/player/socket.tscn" id="3_dgppq"]
 
 [node name="Stage" type="Node2D" unique_id=612228410]
@@ -15,21 +14,6 @@
 [node name="ObjectContainer" type="Node2D" parent="." unique_id=1297335676]
 
 [node name="Terminal" parent="ObjectContainer" unique_id=657374531 instance=ExtResource("1_di23j")]
-
-[node name="Port" parent="ObjectContainer/Terminal" unique_id=1623037689 instance=ExtResource("2_s238f")]
-position = Vector2(75, 23)
-
-[node name="Port2" parent="ObjectContainer/Terminal" unique_id=292043380 instance=ExtResource("2_s238f")]
-position = Vector2(0, -23)
-rotation = 3.1415927
-
-[node name="Port3" parent="ObjectContainer/Terminal" unique_id=1946639908 instance=ExtResource("2_s238f")]
-position = Vector2(-23, 0)
-rotation = 1.5707964
-
-[node name="Port4" parent="ObjectContainer/Terminal" unique_id=274377765 instance=ExtResource("2_s238f")]
-position = Vector2(99, 0)
-rotation = -1.5707964
 
 [node name="NinePatchRect" parent="ObjectContainer/Terminal" index="4" unique_id=942955103]
 offset_right = 95.0

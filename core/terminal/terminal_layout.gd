@@ -35,13 +35,13 @@ static func cell_index(cell: Vector2i, sz: Vector2i) -> int:
 ##   left   [2*size.x+size.y .. 2*size.x+2*size.y-1]: x==0,   dir == Vector2i.LEFT
 static func edge_index(cell: Vector2i, dir: Vector2i, sz: Vector2i) -> int:
 	if dir == Vector2i.UP and cell.y == 0:
-		return cell.x                           # 0 .. sx-1
+		return cell.x # 0 .. sx-1
 	if dir == Vector2i.RIGHT and cell.x == sz.x - 1:
-		return sz.x + cell.y                    # sx .. sx+sy-1
+		return sz.x + cell.y # sx .. sx+sy-1
 	if dir == Vector2i.DOWN and cell.y == sz.y - 1:
-		return sz.x + sz.y + (sz.x - 1 - cell.x)  # sx+sy .. 2sx+sy-1
+		return sz.x + sz.y + (sz.x - 1 - cell.x) # sx+sy .. 2sx+sy-1
 	if dir == Vector2i.LEFT and cell.x == 0:
-		return 2 * sz.x + sz.y + (sz.y - 1 - cell.y)  # 2sx+sy .. 2sx+2sy-1
+		return 2 * sz.x + sz.y + (sz.y - 1 - cell.y) # 2sx+sy .. 2sx+2sy-1
 	return -1
 
 ## Number of set bits in mask.
@@ -104,7 +104,7 @@ func debug_string() -> String:
 	var lines: Array[String] = []
 
 	# --- Top port row ---
-	var top_str := "   "   # left margin
+	var top_str := "   " # left margin
 	for x in range(size.x):
 		var cell := Vector2i(x, 0)
 		if has_port(cell, Vector2i.UP):

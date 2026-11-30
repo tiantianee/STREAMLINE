@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://8i834q1lv36i"]
 
 [ext_resource type="Script" uid="uid://bvntbofnod2hq" path="res://scenes/world/_world_manager.gd" id="1_xl4ca"]
+[ext_resource type="PackedScene" uid="uid://dfd1vm223lxnq" path="res://_debug/_test_area.tscn" id="2_l1n13"]
 
 [node name="WorldManager" type="Node" unique_id=1882383361]
 script = ExtResource("1_xl4ca")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1076642120]
+
+[node name="TestArea" parent="." unique_id=1049191294 instance=ExtResource("2_l1n13")]

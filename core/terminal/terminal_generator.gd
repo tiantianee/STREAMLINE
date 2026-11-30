@@ -4,15 +4,25 @@ class_name TerminalGenerator
 
 static func generate(data: TerminalData, seed_val: int) -> TerminalLayout:
 	var layout := TerminalLayout.new()
-	layout.size = data.size
 	layout.seed = seed_val
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
 
+	# Determine size (fixed or randomized)
 	var sz := data.size
+	if data.randomize_size:
+		if not data.allowed_sizes.is_empty():
+			sz = data.allowed_sizes[rng.randi_range(0, data.allowed_sizes.size() - 1)]
+		else:
+			var min_x := mini(data.min_size.x, data.max_size.x)
+			var max_x := maxi(data.min_size.x, data.max_size.x)
+			var min_y := mini(data.min_size.y, data.max_size.y)
+			var max_y := maxi(data.min_size.y, data.max_size.y)
+			sz = Vector2i(rng.randi_range(min_x, max_x), rng.randi_range(min_y, max_y))
+
+	layout.size = sz
 	var total_cells := sz.x * sz.y
-	var ring_len := TerminalLayout.ring_length(sz)
 
 	# -----------------------------------------------------------------------
 	# Sockets
@@ -27,19 +37,6 @@ static func generate(data: TerminalData, seed_val: int) -> TerminalLayout:
 		var min_s := clampi(data.min_sockets, 1, total_cells)
 		smask = _ensure_min_bits(smask, min_s, total_cells, rng, full_cell_mask)
 		layout.socket_mask = smask
-
-	# -----------------------------------------------------------------------
-	# Ports
-	# -----------------------------------------------------------------------
-	if ring_len == 4:
-		# 1x1 always has all 4 ports
-		layout.port_mask = 0b1111
-	else:
-		var full_ring_mask := (1 << ring_len) - 1
-		var pmask := rng.randi() & full_ring_mask
-		var min_p := clampi(data.min_ports, 1, ring_len)
-		pmask = _ensure_min_bits(pmask, min_p, ring_len, rng, full_ring_mask)
-		layout.port_mask = pmask
 
 	return layout
 
