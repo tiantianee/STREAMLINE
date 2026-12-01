@@ -10,6 +10,7 @@ class_name TurretUpgradeData extends Resource
 @export var damage_bonus: float = 0.0
 ## Subtracted from the turret's shoot interval in seconds (positive = shoots faster, negative = shoots slower).
 @export var interval_reduction: float = 0.0
+@export var radius: float = 0.0
 
 @export_group("Projectile Override")
 ## Optional: Replaces the bullet scene fired by the turret (leave empty if this upgrade only changes stats).

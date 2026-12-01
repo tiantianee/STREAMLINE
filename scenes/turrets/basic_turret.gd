@@ -25,6 +25,20 @@ var upgrades: Array[TurretUpgradeData] = []
 
 var _fire_timer: float = 0.0
 
+@onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
+
+
+func _ready() -> void:
+	if tooltip:
+		tooltip.stats_provider = _get_tooltip_stats
+
+
+func _get_tooltip_stats() -> Dictionary:
+	return {
+		"Damage": "%.1f" % get_damage(),
+		"Interval": "%.2fs" % get_interval(),
+	}
+
 
 func _process(delta: float) -> void:
 	_fire_timer += delta

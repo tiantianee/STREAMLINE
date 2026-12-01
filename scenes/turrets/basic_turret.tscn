@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_4tt8t"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_yr75f"]
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_qxbvm"]
+[ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_smnt"]
 
 [node name="BasicTurret" type="Node2D" unique_id=506412818]
+z_index = 1
 script = ExtResource("1_wed6f")
 default_bullet_scene = ExtResource("2_r7a5y")
 
@@ -37,8 +39,9 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="DraggableBody" type="Node" parent="." unique_id=1758267989]
+[node name="DraggableBody" type="Node" parent="." unique_id=1758267989 node_paths=PackedStringArray("progress_bar")]
 script = ExtResource("5_etjm2")
+progress_bar = NodePath("TextureProgressBar")
 metadata/_custom_type_script = "uid://da0kindlc3nrm"
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=621283243]
@@ -52,3 +55,6 @@ texture_progress = ExtResource("7_yr75f")
 
 [node name="Health" type="Node" parent="." unique_id=1009980641]
 script = ExtResource("8_qxbvm")
+
+[node name="SocketMountComponent" type="Node" parent="." unique_id=1892604673]
+script = ExtResource("9_smnt")
