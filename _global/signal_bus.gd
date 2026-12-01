@@ -29,6 +29,8 @@ signal interactable_focused(interactable: Node)
 signal interactable_unfocused(interactable: Node)
 #endregion
 
+#region Turret
+signal turret_upgrades_changed(turret: Node)
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion

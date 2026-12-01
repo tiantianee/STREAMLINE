@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dfd1vm223lxnq"]
+
+[ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="1_m5x1s"]
+[ext_resource type="Script" uid="uid://bg5nk7gi7nk86" path="res://_debug/_test_area.gd" id="1_r6d8w"]
+[ext_resource type="PackedScene" uid="uid://l01ped0haud8" path="res://scenes/player/wire.tscn" id="1_w2sm8"]
+[ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="2_8b17v"]
+[ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="2_r6d8w"]
+[ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="3_pwnet"]
+
+[node name="TestArea" type="Node2D" unique_id=1049191294]
+script = ExtResource("1_r6d8w")
+
+[node name="Wire2" parent="." unique_id=1807232508 instance=ExtResource("1_w2sm8")]
+position = Vector2(80, 120)
+
+[node name="Wire" parent="." unique_id=1540587652 instance=ExtResource("1_w2sm8")]
+position = Vector2(80, 168)
+
+[node name="Core" parent="." unique_id=1690960248 instance=ExtResource("2_r6d8w")]
+position = Vector2(120, 260)
+
+[node name="GridWorld" type="Node2D" parent="." unique_id=678496618]
+script = ExtResource("1_m5x1s")
+
+[node name="PowerNetwork" type="Node" parent="." unique_id=1582910471 node_paths=PackedStringArray("grid_world")]
+script = ExtResource("3_pwnet")
+grid_world = NodePath("../GridWorld")
+
+[node name="Terminal" parent="." unique_id=673268015 instance=ExtResource("2_8b17v")]
+position = Vector2(191, 37)
+
+[node name="EnergyComponent" parent="Terminal" index="6" unique_id=280847371]
+source_strength = 3
+
+[node name="Terminal4" parent="." unique_id=209254459 instance=ExtResource("2_8b17v")]
+position = Vector2(277, 131)
+
+[node name="Terminal2" parent="." unique_id=1871700517 instance=ExtResource("2_8b17v")]
+position = Vector2(63, 44)
+
+[node name="Terminal3" parent="." unique_id=1376473232 instance=ExtResource("2_8b17v")]
+position = Vector2(166, 92)
+
+[node name="EnergyComponent" parent="Terminal3" index="6" unique_id=280847371]
+drop = 2
+
+[node name="Terminal5" parent="." unique_id=978991022 instance=ExtResource("2_8b17v")]
+position = Vector2(133, 182)
+
+[editable path="Terminal"]
+[editable path="Terminal3"]

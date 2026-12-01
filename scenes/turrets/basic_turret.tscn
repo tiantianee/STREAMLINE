@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dgluad4xxhnpb"]
+
+[ext_resource type="Script" uid="uid://d2iewm787a3ur" path="res://scenes/turrets/basic_turret.gd" id="1_wed6f"]
+[ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="1_xwn2t"]
+[ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="2_doav4"]
+[ext_resource type="PackedScene" uid="uid://chuyuhbadksdh" path="res://scenes/turrets/bullets/basic_bullet.tscn" id="2_r7a5y"]
+[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="4_r7a5y"]
+[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="5_etjm2"]
+[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_4tt8t"]
+[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_yr75f"]
+[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_qxbvm"]
+
+[node name="BasicTurret" type="Node2D" unique_id=506412818]
+script = ExtResource("1_wed6f")
+default_bullet_scene = ExtResource("2_r7a5y")
+
+[node name="GridBody" type="Node" parent="." unique_id=1234369890]
+script = ExtResource("1_xwn2t")
+metadata/_custom_type_script = "uid://b1dkd1j46dccb"
+
+[node name="TooltipComponent" type="Node" parent="." unique_id=1147342980]
+script = ExtResource("2_doav4")
+title = "Basic Turret"
+description = "A general-purpose turret."
+debug_mode = true
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "Health.hp", "Health.max_hp", "base_damage", "get_damage()", "base_interval", "get_interval()", "target_priority", "upgrades.size()"])
+metadata/_custom_type_script = "uid://dminavbn8nc7m"
+
+[node name="Visual" type="NinePatchRect" parent="." unique_id=771115330]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("4_r7a5y")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="DraggableBody" type="Node" parent="." unique_id=1758267989]
+script = ExtResource("5_etjm2")
+metadata/_custom_type_script = "uid://da0kindlc3nrm"
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=621283243]
+offset_left = -10.0
+offset_top = 35.0
+offset_right = 22.0
+offset_bottom = 67.0
+fill_mode = 4
+texture_under = ExtResource("6_4tt8t")
+texture_progress = ExtResource("7_yr75f")
+
+[node name="Health" type="Node" parent="." unique_id=1009980641]
+script = ExtResource("8_qxbvm")
