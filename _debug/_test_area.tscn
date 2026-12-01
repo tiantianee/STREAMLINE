@@ -1,10 +1,21 @@
 [gd_scene format=3 uid="uid://dfd1vm223lxnq"]
 
 [ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="1_m5x1s"]
+[ext_resource type="PackedScene" uid="uid://l01ped0haud8" path="res://scenes/player/wire.tscn" id="1_w2sm8"]
 [ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="2_8b17v"]
+[ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="2_r6d8w"]
 [ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="3_pwnet"]
 
 [node name="TestArea" type="Node2D" unique_id=1049191294]
+
+[node name="Wire2" parent="." unique_id=1807232508 instance=ExtResource("1_w2sm8")]
+position = Vector2(80, 120)
+
+[node name="Wire" parent="." unique_id=1540587652 instance=ExtResource("1_w2sm8")]
+position = Vector2(80, 168)
+
+[node name="Core" parent="." unique_id=1690960248 instance=ExtResource("2_r6d8w")]
+position = Vector2(120, 260)
 
 [node name="GridWorld" type="Node2D" parent="." unique_id=678496618]
 script = ExtResource("1_m5x1s")

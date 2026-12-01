@@ -17,6 +17,8 @@ script = ExtResource("1_term")
 script = ExtResource("2_dodu3")
 title = "Terminal"
 description = "A basic 1 x 1 Terminal. What do you expect?"
+debug_mode = true
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp", "get_plugged_socket_count()", "get_socket_count()"])
 
 [node name="Visual" type="NinePatchRect" parent="." unique_id=550366837]
 offset_left = -16.0

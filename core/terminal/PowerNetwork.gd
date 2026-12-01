@@ -91,11 +91,17 @@ func recompute() -> void:
 				best[n] = out
 				queue.append(n)
 
-	# 3. Write final charges into each EnergyComponent
+	# 3. Write final charges into each EnergyComponent (and clear unplaced ones)
+	var updated_components: Array[EnergyComponent] = []
 	for body in entities:
 		var energy := _find_energy_component(body)
 		if energy:
 			energy.set_charge(best.get(body, 0))
+			updated_components.append(energy)
+
+	for node in get_tree().get_nodes_in_group("energy"):
+		if node is EnergyComponent and not updated_components.has(node):
+			(node as EnergyComponent).set_charge(0)
 
 	network_recomputed.emit()
 

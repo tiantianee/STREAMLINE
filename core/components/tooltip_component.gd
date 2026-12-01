@@ -217,9 +217,10 @@ func _check_node2d_mouse_over() -> bool:
 	if gb:
 		w = float(gb.get("cell_x_amount") * gb.get("cell_size"))
 		h = float(gb.get("cell_y_amount") * gb.get("cell_size"))
-	var rect_centered := Rect2(p2d.global_position - Vector2(w, h) * 0.5, Vector2(w, h))
-	var rect_topleft := Rect2(p2d.global_position, Vector2(w, h))
-	return rect_centered.has_point(mouse_world) or rect_topleft.has_point(mouse_world)
+	var sprite := p2d.get_node_or_null("Sprite2D") as Sprite2D
+	if sprite and not sprite.centered:
+		return Rect2(p2d.global_position, Vector2(w, h)).has_point(mouse_world)
+	return Rect2(p2d.global_position - Vector2(w, h) * 0.5, Vector2(w, h)).has_point(mouse_world)
 
 
 # ---------------------------------------------------------------------------
@@ -257,6 +258,7 @@ func _setup_canvas() -> void:
 	_tooltip_panel.add_theme_stylebox_override("panel", style)
 
 	var vbox := VBoxContainer.new()
+	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_theme_constant_override("separation", 4)
 	_tooltip_panel.add_child(vbox)
 
@@ -440,8 +442,20 @@ func _resolve_property_path(root: Object, path: String) -> Variant:
 	var parts := path.split(".")
 	var cur: Variant = root
 	for p in parts:
-		if cur is Object:
-			cur = cur.get(p)
-		else:
+		if not cur is Object:
 			return null
+		var obj := cur as Object
+		if p.ends_with("()"):
+			var method_name := p.trim_suffix("()")
+			if obj.has_method(method_name):
+				cur = obj.call(method_name)
+			else:
+				return null
+		else:
+			var val = obj.get(p)
+			if val == null and obj is Node:
+				var child := (obj as Node).get_node_or_null(NodePath(p))
+				if child:
+					val = child
+			cur = val
 	return cur

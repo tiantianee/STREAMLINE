@@ -30,7 +30,15 @@ var grid_size: Vector2i:
 
 
 func _ready() -> void:
-	if not grid_world:
+	_resolve_grid_world()
+
+
+func _exit_tree() -> void:
+	release()
+
+
+func _resolve_grid_world() -> void:
+	if not grid_world and is_inside_tree():
 		grid_world = get_tree().get_first_node_in_group("grid_world") as GridWorld
 	sync_with_grid_world()
 
@@ -43,6 +51,7 @@ func sync_with_grid_world() -> void:
 
 ## Sets which cells are occupied in GridWorld at the given origin.
 func occupy_at(origin: Vector2i) -> bool:
+	_resolve_grid_world()
 	if not grid_world:
 		return false
 	if grid_world.occupy(self, origin):

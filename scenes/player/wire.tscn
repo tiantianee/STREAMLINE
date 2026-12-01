@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://l01ped0haud8"]
+
+[ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="1_pbo5m"]
+[ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="2_3mb6u"]
+[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="3_0f4tb"]
+[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="4_dwlf7"]
+[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="5_y5shq"]
+[ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="6_nb6it"]
+[ext_resource type="Texture2D" uid="uid://l3pg6cfu3hsd" path="res://assets/texture/wire_placeholder.png" id="7_ywpt0"]
+[ext_resource type="Script" path="res://core/terminal/wire.gd" id="8_wire"]
+
+[node name="Wire" type="Node2D" unique_id=1807232508]
+script = ExtResource("8_wire")
+
+[node name="TooltipComponent" type="Node" parent="." unique_id=982519385]
+script = ExtResource("1_pbo5m")
+title = "Wire"
+description = "Conducts power across adjacent grid cells."
+debug_mode = true
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength"])
+
+[node name="GridBody" type="Node" parent="." unique_id=639425195]
+script = ExtResource("2_3mb6u")
+
+[node name="DraggableBody" type="Node" parent="." unique_id=1408472995 node_paths=PackedStringArray("progress_bar")]
+script = ExtResource("3_0f4tb")
+progress_bar = NodePath("TextureProgressBar")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=816681688]
+offset_left = -10.0
+offset_top = 35.0
+offset_right = 22.0
+offset_bottom = 67.0
+fill_mode = 4
+texture_under = ExtResource("4_dwlf7")
+texture_progress = ExtResource("5_y5shq")
+
+[node name="EnergyComponent" type="Node" parent="." unique_id=1023573556]
+script = ExtResource("6_nb6it")
+metadata/_custom_type_script = "uid://bwfpm8q5anq06"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=782193038]
+texture = ExtResource("7_ywpt0")

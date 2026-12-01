@@ -9,7 +9,6 @@ const SOCKET_SCENE := preload("res://scenes/player/socket.tscn")
 @onready var sockets_container: Node2D = $Sockets
 @onready var draggable_body: DraggableBody = $DraggableBody if has_node("DraggableBody") else null
 @onready var energy: EnergyComponent = $EnergyComponent if has_node("EnergyComponent") else null
-@onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 
 var layout: TerminalLayout = null
 
@@ -18,8 +17,6 @@ func _ready() -> void:
 	if energy:
 		energy.charge_changed.connect(_on_charge_changed)
 		_update_energy_drop()
-	if tooltip:
-		tooltip.stats_provider = _get_tooltip_stats
 
 
 # ---------------------------------------------------------------------------
@@ -41,9 +38,6 @@ func setup(data: TerminalData, seed_val: int) -> void:
 	visual.patch_margin_top = data.patch_margin
 	visual.patch_margin_right = data.patch_margin
 	visual.patch_margin_bottom = data.patch_margin
-
-	if tooltip:
-		tooltip.title = "Terminal [%s] (%dx%d)" % [data.id, layout.size.x, layout.size.y]
 
 	_clear_children(sockets_container)
 
@@ -69,29 +63,6 @@ func get_plugged_socket_count() -> int:
 # ---------------------------------------------------------------------------
 # Private / Internal
 # ---------------------------------------------------------------------------
-
-func _get_tooltip_stats() -> Dictionary:
-	var stats := {}
-	if grid_body:
-		stats["Grid Cell"] = str(grid_body.grid_origin) if grid_body.placed else "Unplaced"
-		stats["Size"] = "%dx%d" % [grid_body.cell_x_amount, grid_body.cell_y_amount]
-
-	if energy:
-		if energy.is_source():
-			stats["Source Power"] = str(energy.source_strength)
-		stats["Charge"] = "%d (Output: %d)" % [energy.charge, energy.get_output()]
-		if energy.drop > 0:
-			stats["Consumption"] = str(energy.drop)
-		stats["Conducts"] = "Yes" if energy.conducts else "No"
-
-	if sockets_container:
-		stats["Sockets"] = "%d / %d" % [get_plugged_socket_count(), get_socket_count()]
-
-	if health:
-		stats["HP"] = "%.0f / %.0f" % [health.hp, health.max_hp]
-
-	return stats
-
 
 func _clear_children(container: Node) -> void:
 	if not container:

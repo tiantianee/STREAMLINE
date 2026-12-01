@@ -6,6 +6,8 @@ signal hold_cancelled()
 signal drag_started()
 signal drag_ended(success: bool)
 
+static var _active_body: DraggableBody = null
+
 @export_group("Drag Settings")
 @export var enabled: bool = true
 ## Duration in seconds the player must hold before dragging begins.
@@ -52,6 +54,11 @@ func _ready() -> void:
 			ctrl.top_level = true
 
 
+func _exit_tree() -> void:
+	if _active_body == self:
+		_active_body = null
+
+
 func _process(delta: float) -> void:
 	if _is_holding:
 		_process_hold(delta)
@@ -67,8 +74,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
 			if mb.pressed:
-				if _is_mouse_over() and not _is_dragging:
+				if (_active_body == null or _active_body == self) and _is_mouse_over() and not _is_dragging:
 					_start_hold()
+					var vp := get_viewport()
+					if vp:
+						vp.set_input_as_handled()
 			else:
 				if _is_holding:
 					_cancel_hold()
@@ -95,6 +105,7 @@ func _start_hold() -> void:
 	if _active_tween and _active_tween.is_valid():
 		_active_tween.kill()
 
+	_active_body = self
 	_is_holding = true
 	_hold_time = 0.0
 	_press_start_pos = _parent_2d.get_global_mouse_position()
@@ -127,6 +138,8 @@ func _process_hold(delta: float) -> void:
 func _cancel_hold() -> void:
 	_is_holding = false
 	_hold_time = 0.0
+	if _active_body == self:
+		_active_body = null
 	if progress_bar:
 		progress_bar.visible = false
 		progress_bar.value = 0.0
@@ -170,6 +183,8 @@ func _process_drag() -> void:
 
 func _finish_drag() -> void:
 	_is_dragging = false
+	if _active_body == self:
+		_active_body = null
 
 	var world := _get_world()
 	if world and _grid_body:
@@ -190,6 +205,8 @@ func _finish_drag() -> void:
 
 func _cancel_drag() -> void:
 	_is_dragging = false
+	if _active_body == self:
+		_active_body = null
 	_revert_drag()
 	drag_ended.emit(false)
 
@@ -249,6 +266,7 @@ func _is_mouse_over() -> bool:
 
 	var w := float((_grid_body.cell_x_amount if _grid_body else 1) * (_grid_body.cell_size if _grid_body else 32))
 	var h := float((_grid_body.cell_y_amount if _grid_body else 1) * (_grid_body.cell_size if _grid_body else 32))
-	var centered_rect := Rect2(_parent_2d.global_position - Vector2(w, h) * 0.5, Vector2(w, h))
-	var top_left_rect := Rect2(_parent_2d.global_position, Vector2(w, h))
-	return centered_rect.has_point(mouse_pos) or top_left_rect.has_point(mouse_pos)
+	var sprite := _parent_2d.get_node_or_null("Sprite2D") as Sprite2D
+	if sprite and not sprite.centered:
+		return Rect2(_parent_2d.global_position, Vector2(w, h)).has_point(mouse_pos)
+	return Rect2(_parent_2d.global_position - Vector2(w, h) * 0.5, Vector2(w, h)).has_point(mouse_pos)

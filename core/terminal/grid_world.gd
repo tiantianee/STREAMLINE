@@ -50,6 +50,10 @@ signal cell_freed(cell: Vector2i, body: GridBody)
 var _cells: Dictionary = {}
 
 
+func _enter_tree() -> void:
+	add_to_group("grid_world")
+
+
 func _ready() -> void:
 	add_to_group("grid_world")
 	if center_on_viewport:
