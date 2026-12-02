@@ -31,6 +31,13 @@ signal interactable_unfocused(interactable: Node)
 
 #region Turret
 signal turret_upgrades_changed(turret: Node)
+#endregion
+
+#region Upgrade
+signal upgradable_clicked(target: Node)
+signal upgrade_panel_toggled(is_open: bool, target: Node)
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion

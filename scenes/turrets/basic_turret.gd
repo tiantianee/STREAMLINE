@@ -16,6 +16,8 @@ enum TargetPriority {
 @export var base_interval: float = 1.0
 ## Fallback projectile used when no equipped upgrade overrides bullet_scene.
 @export var default_bullet_scene: PackedScene
+## Maximum amount of upgradables
+@export var max_slots: int = 5
 
 @export_group("Targeting")
 @export var target_priority: TargetPriority = TargetPriority.STRONGEST
@@ -31,6 +33,18 @@ var _fire_timer: float = 0.0
 func _ready() -> void:
 	if tooltip:
 		tooltip.stats_provider = _get_tooltip_stats
+	if has_node("DraggableBody"):
+		# Close the upgrade panel only once dragging actually starts (after the 0.5s hold).
+		$DraggableBody.drag_started.connect(_on_drag_started)
+
+
+## Entry point called by InteractComponent when the player interacts with this turret.
+func start_interaction() -> void:
+	SignalBus.upgradable_clicked.emit(self)
+
+
+func _on_drag_started() -> void:
+	SignalBus.upgrade_panel_toggled.emit(false, self)
 
 
 func _get_tooltip_stats() -> Dictionary:

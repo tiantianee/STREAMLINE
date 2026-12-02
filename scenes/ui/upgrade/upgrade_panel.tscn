@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://pgmaasmetxvj"]
+
+[ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="1_panel"]
+
+[node name="UpgradePanel" type="PanelContainer" unique_id=999885731]
+custom_minimum_size = Vector2(560, 120)
+script = ExtResource("1_panel")
+max_slots = null
+slot_scene = null
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=143934939]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="MainHBox" type="HBoxContainer" parent="MarginContainer" unique_id=1587127891]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="StatsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=1822779691]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1713326868]
+layout_mode = 2
+text = "Turret 01"
+
+[node name="DamageLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1146604065]
+layout_mode = 2
+text = "Damage: 1.0"
+
+[node name="ReloadLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1634200933]
+layout_mode = 2
+text = "Reload Speed: 1.00s"
+
+[node name="SlotsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=738843880]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="SlotsContainer" type="HBoxContainer" parent="MarginContainer/MainHBox/SlotsColumn" unique_id=1387233831]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="InventoryColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=1603903729]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="InventoryLabel" type="Label" parent="MarginContainer/MainHBox/InventoryColumn" unique_id=1470206015]
+layout_mode = 2
+text = "Available Upgrades"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MainHBox/InventoryColumn" unique_id=1331096838]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryGrid" type="GridContainer" parent="MarginContainer/MainHBox/InventoryColumn/ScrollContainer" unique_id=572983520]
+layout_mode = 2
+columns = 3

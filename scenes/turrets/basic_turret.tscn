@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_yr75f"]
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_qxbvm"]
 [ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_smnt"]
+[ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="10_icomp"]
+[ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="11_4tt8t"]
 
 [node name="BasicTurret" type="Node2D" unique_id=506412818]
 z_index = 1
@@ -58,3 +60,14 @@ script = ExtResource("8_qxbvm")
 
 [node name="SocketMountComponent" type="Node" parent="." unique_id=1892604673]
 script = ExtResource("9_smnt")
+
+[node name="InteractComponent" type="Node" parent="." unique_id=487983538 node_paths=PackedStringArray("target_component")]
+script = ExtResource("10_icomp")
+input_action = &"click"
+target_component = NodePath("..")
+
+[node name="UpgradePanel" type="PanelContainer" parent="." unique_id=1137977008]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_4tt8t")
+metadata/_custom_type_script = "uid://bq34dio5s6747"

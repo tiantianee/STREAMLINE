@@ -4,9 +4,11 @@ extends Node2D
 const TERMINAL_SCENE := preload("res://scenes/player/terminal.tscn")
 const DATA_2X2 := preload("res://data/terminals/terminal_2x2.tres")
 const TURRET_SCENE := preload("res://scenes/turrets/basic_turret.tscn")
+@onready var upgrade_panel = $%UpgradePanel
 
 func _ready() -> void:
-	spawn_turret(Vector2(0,0))
+	spawn_turret(Vector2(0,250))
+	spawn_turret(Vector2(0,300))
 	spawn_terminal2x2(Vector2(0,0))
 	spawn_terminal2x2(Vector2(0,0))
 
@@ -23,6 +25,7 @@ func spawn_turret(spawn_pos: Vector2) -> BasicTurret:
 	var turret: BasicTurret = TURRET_SCENE.instantiate()
 	add_child(turret)
 	turret.global_position = spawn_pos
+	
 	return turret
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
