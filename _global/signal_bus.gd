@@ -29,6 +29,12 @@ signal interactable_focused(interactable: Node)
 signal interactable_unfocused(interactable: Node)
 #endregion
 
+#region Waves
+signal wave_started(wave: int)
+signal wave_ended(wave: int)
+signal wave_state_changed(state: int)
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion
