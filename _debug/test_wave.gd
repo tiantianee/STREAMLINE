@@ -33,6 +33,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					wave_handler.start_wave(3.0)
 				KEY_E:
 					wave_handler.end_wave()
+				KEY_P:
+					wave_handler.end_shop()
 				KEY_R:
 					wave_handler.reset()
 
@@ -40,7 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _update_label() -> void:
 	var state_name: String = WaveHandler.State.keys()[wave_handler.state]
 	var countdown: float = wave_handler.get_countdown()
-	status_label.text = "Wave: %d\nState: %s\nCountdown: %.2fs\n\n[S] Start Wave (3s)  [E] End Wave  [R] Reset" % [
+	status_label.text = "Wave: %d\nState: %s\nCountdown: %.2fs\n\n[S] Start Wave (3s)  [E] End Wave  [P] End Shop (Prep)  [R] Reset" % [
 		wave_handler.wave,
 		state_name,
 		countdown,

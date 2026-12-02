@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func start_wave(timer: float = 0.0) -> void:
-	if state == State.BATTLE:
+	if state != State.PREP:
 		return
 
 	_ensure_timer()
@@ -34,6 +34,14 @@ func end_wave() -> void:
 
 	_set_state(State.SHOP)
 	SignalBus.wave_ended.emit(wave)
+
+
+func end_shop() -> void:
+	# TODO: Call end_shop() when the shop phase finishes to return to PREP.
+	if state != State.SHOP:
+		return
+
+	_set_state(State.PREP)
 
 
 func get_countdown() -> float:
@@ -60,7 +68,7 @@ func _ensure_timer() -> void:
 
 
 func _on_countdown_timeout() -> void:
-	if state == State.BATTLE:
+	if state != State.PREP:
 		return
 	_begin_battle()
 
