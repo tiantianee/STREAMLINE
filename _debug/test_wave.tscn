@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_debug/test_wave.gd" id="1_twave"]
+[ext_resource type="Script" path="res://core/wave/wave_handler.gd" id="2_whandler"]
+
+[node name="TestWave" type="Node2D"]
+script = ExtResource("1_twave")
+
+[node name="WaveHandler" type="Node" parent="."]
+script = ExtResource("2_whandler")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 432.0
+offset_bottom = 160.0
+text = "Wave: 0"

@@ -44,6 +44,10 @@ signal shop_buy_requested(purchasable: PurchasableResource)
 signal shop_opened
 signal shop_closed
 signal shop_item_purchased(purchasable: PurchasableResource)
+#region Waves
+signal wave_started(wave: int)
+signal wave_ended(wave: int)
+signal wave_state_changed(state: int)
 #endregion
 
 #region Dynamic Events
