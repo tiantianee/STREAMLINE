@@ -1,0 +1,86 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://core/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://core/components/health/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://core/components/movement/hunt_component.gd" id="3_hunt"]
+[ext_resource type="Script" path="res://core/enemy/strategies/direct_chase_strategy.gd" id="4_chase"]
+[ext_resource type="Script" path="res://core/components/combat/targeting_component.gd" id="5_targeting"]
+[ext_resource type="Script" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="6_nearest"]
+[ext_resource type="Script" path="res://core/components/combat/projectile_component.gd" id="7_proj_comp"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_projectile.tscn" id="8_proj_scene"]
+[ext_resource type="Script" path="res://core/enemy/strategies/single_shot_strategy.gd" id="9_single"]
+[ext_resource type="Script" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[sub_resource type="Resource" id="Resource_chase"]
+script = ExtResource("4_chase")
+
+[sub_resource type="Resource" id="Resource_nearest"]
+script = ExtResource("6_nearest")
+
+[sub_resource type="Resource" id="Resource_single"]
+script = ExtResource("9_single")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 75.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 12.0
+
+[node name="EnemyBasicChase" type="CharacterBody2D" node_paths=PackedStringArray("health", "hunt", "targeting", "projectile", "hurtbox", "detection_area")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_enemy")
+health = NodePath("HealthComponent")
+hunt = NodePath("HuntComponent")
+targeting = NodePath("TargetingComponent")
+projectile = NodePath("ProjectileComponent")
+hurtbox = NodePath("Hurtbox")
+detection_area = NodePath("DetectionArea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.95, 0.2, 0.35, 1)
+polygon = PackedVector2Array(-10, -8, 12, 0, -10, 8)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 50
+
+[node name="HuntComponent" type="Node" parent="."]
+script = ExtResource("3_hunt")
+speed = 70.0
+stop_distance = 25.0
+strategy = SubResource("Resource_chase")
+
+[node name="TargetingComponent" type="Node" parent="."]
+script = ExtResource("5_targeting")
+strategy = SubResource("Resource_nearest")
+
+[node name="ProjectileComponent" type="Node2D" parent="."]
+script = ExtResource("7_proj_comp")
+projectile_scene = ExtResource("8_proj_scene")
+fire_pattern = SubResource("Resource_single")
+fire_interval = 0.8
+damage = 10
+projectile_speed = 240.0
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("10_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurtbox")

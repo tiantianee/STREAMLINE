@@ -1,0 +1,110 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://_debug/enemy_test/dummy_target.gd" id="1_dummy"]
+[ext_resource type="Script" path="res://core/terminal/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://core/components/combat/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://core/components/combat/targetable_component.gd" id="4_targetable"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic_chase.tscn" id="5_enemy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_target"]
+radius = 18.0
+
+[node name="TestEnemyBasicChase" type="Node2D"]
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 680.0
+offset_bottom = 48.0
+text = "Enemy Basic Chase Test | Press SPACE to toggle Turret power ON / OFF"
+
+[node name="DummyCore" type="Node2D" parent="." node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(900, 360)
+script = ExtResource("1_dummy")
+label_name = "Core"
+target_kind = 0
+max_hp = 100.0
+powered = true
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyCore"]
+color = Color(0.2, 0.65, 1, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="StatusLabel" type="Label" parent="DummyCore"]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -22.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyCore"]
+script = ExtResource("2_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyCore"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyCore/Hurtbox"]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyCore"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyCore/TargetableComponent"]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret" type="Node2D" parent="." node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(520, 340)
+script = ExtResource("1_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 50.0
+powered = true
+toggle_key = 32
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret"]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret"]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -18.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret"]
+script = ExtResource("2_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret/Hurtbox"]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret/TargetableComponent"]
+shape = SubResource("CircleShape2D_target")
+
+[node name="EnemyBasicChase" parent="." node_paths=PackedStringArray("primary_target") instance=ExtResource("5_enemy")]
+position = Vector2(180, 360)
+primary_target = NodePath("../DummyCore/TargetableComponent")
