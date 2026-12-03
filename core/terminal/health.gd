@@ -34,3 +34,6 @@ func heal(amount: float) -> void:
 
 func is_alive() -> bool:
 	return hp > 0.0
+	
+func get_current_health():
+	return hp

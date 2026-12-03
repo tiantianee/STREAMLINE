@@ -1,0 +1,224 @@
+class_name UpgradePanel extends PanelContainer
+## Generic 3-column upgrade UI:
+## Left: Target stats | Middle: Editable equipment slots | Right: Available upgrades inventory.
+
+@export var default_max_slots: int = 5
+@export var slot_scene: PackedScene = preload("res://scenes/ui/upgrade/upgrade_slot.tscn")
+@export var inventory: UpgradeInventory
+
+var max_slots: int = 5
+var target: Node = null
+
+# @onready variables are only populated after the node enters the scene tree and _ready() runs.
+# Using get_node_or_null() prevents hard crashes if the script is attached to a node missing these children.
+@onready var title_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/TitleLabel")
+@onready var damage_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/DamageLabel")
+@onready var reload_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/ReloadLabel")
+@onready var slots_container: HBoxContainer = get_node_or_null("MarginContainer/MainHBox/SlotsColumn/SlotsContainer")
+@onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/MainHBox/InventoryColumn/ScrollContainer/InventoryGrid")
+
+
+func _ready() -> void:
+	if slots_container == null or inventory_grid == null:
+		push_error("UpgradePanel: Missing UI child nodes. Make sure you instantiate upgrade_panel.tscn instead of attaching upgrade_panel.gd to an empty node.")
+		return
+
+	# Fallback in case the Inspector cleared slot_scene or preload didn't resolve yet.
+	if slot_scene == null:
+		slot_scene = load("res://scenes/ui/upgrade/upgrade_slot.tscn") as PackedScene
+	if slot_scene == null:
+		push_error("UpgradePanel: Could not load res://scenes/ui/upgrade/upgrade_slot.tscn.")
+		return
+
+	# Start hidden until the player clicks an upgradable object.
+	visible = false
+
+	if SignalBus.has_signal("turret_upgrades_changed"):
+		SignalBus.turret_upgrades_changed.connect(_on_target_upgrades_changed)
+	if SignalBus.has_signal("upgradable_clicked"):
+		SignalBus.upgradable_clicked.connect(bind_target)
+	if SignalBus.has_signal("upgrade_panel_toggled"):
+		SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
+	if inventory:
+		inventory.inventory_changed.connect(_refresh_inventory)
+	_rebuild_equipment_slots()
+	_refresh_inventory()
+	# If bind_target() was called before _ready() ran, apply the stats and slots now.
+	if target != null:
+		_refresh_stats()
+		_refresh_equipment_slots()
+
+
+func _process(_delta: float) -> void:
+	# Keep the panel positioned above the target in screen/canvas space.
+	if visible and target is Node2D:
+		var screen_pos: Vector2 = (target as Node2D).get_global_transform_with_canvas().origin
+		global_position = screen_pos + Vector2(-size.x * 0.5, -size.y - 32.0)
+
+
+func _on_upgrade_panel_toggled(is_open: bool, _toggled_target: Node) -> void:
+	if not is_open and visible:
+		visible = false
+		target = null
+
+
+# Use _input instead of _unhandled_input so clicking outside still closes the panel
+# even if a background Control/Grid consumes the mouse event.
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	# Close the panel when the player left-clicks outside its bounding box.
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if not get_global_rect().has_point(get_global_mouse_position()):
+			close_panel()
+
+
+## Hides the panel and clears the current target.
+func close_panel() -> void:
+	visible = false
+	target = null
+	if SignalBus.has_signal("upgrade_panel_toggled"):
+		SignalBus.upgrade_panel_toggled.emit(false, null)
+
+
+## Binds this panel to an upgradable target (e.g., BasicTurret) and shows it.
+## Clicking the same target while open toggles the panel closed.
+func bind_target(new_target: Node) -> void:
+	if new_target == null:
+		close_panel()
+		return
+	if new_target == target and visible:
+		close_panel()
+		return
+
+	target = new_target
+	visible = true
+	if SignalBus.has_signal("upgrade_panel_toggled"):
+		SignalBus.upgrade_panel_toggled.emit(true, target)
+	# Read slot capacity from the target if it defines max_slots, otherwise use default.
+	var target_slots = target.get("max_slots") if target else null
+	var new_max_slots: int = target_slots if target_slots is int else default_max_slots
+	if new_max_slots != max_slots:
+		max_slots = new_max_slots
+		if is_node_ready():
+			_rebuild_equipment_slots()
+
+	# Guard against bind_target() being called before _ready() initializes @onready nodes.
+	if not is_node_ready():
+		return
+	_refresh_stats()
+	_refresh_equipment_slots()
+
+
+## Assigns or swaps the UpgradeInventory source at runtime.
+func set_inventory(new_inventory: UpgradeInventory) -> void:
+	if inventory and inventory.inventory_changed.is_connected(_refresh_inventory):
+		inventory.inventory_changed.disconnect(_refresh_inventory)
+	inventory = new_inventory
+	if inventory:
+		inventory.inventory_changed.connect(_refresh_inventory)
+	_refresh_inventory()
+
+
+func _rebuild_equipment_slots() -> void:
+	print(slots_container)
+	for child in slots_container.get_children():
+		child.queue_free()
+
+	for i in range(max_slots):
+		var slot: UpgradeSlot = slot_scene.instantiate()
+		slot.is_equipment_slot = true
+		slots_container.add_child(slot)
+		slot.set_upgrade(null, i)
+		slot.slot_clicked.connect(_on_equipment_slot_clicked)
+		slot.upgrade_dropped.connect(_on_equipment_slot_dropped)
+
+
+func _refresh_stats() -> void:
+	if target == null:
+		title_label.text = "No Target"
+		damage_label.text = "Damage: -"
+		reload_label.text = "Reload Speed: -"
+		return
+
+	title_label.text = target.name
+	if target.has_method("get_damage"):
+		damage_label.text = "Damage: %.1f" % target.get_damage()
+	if target.has_method("get_interval"):
+		reload_label.text = "Reload Speed: %.2fs" % target.get_interval()
+
+
+## Syncs the middle equipment slot squares with the target's upgrades array.
+func _refresh_equipment_slots() -> void:
+	if slots_container == null:
+		return
+	var raw_upgrades = target.get("upgrades") if target else null
+	var equipped: Array = raw_upgrades if raw_upgrades is Array else []
+	var slot_nodes := slots_container.get_children()
+	for i in range(slot_nodes.size()):
+		var slot := slot_nodes[i] as UpgradeSlot
+		if not slot:
+			continue
+		var upgrade: TurretUpgradeResource = equipped[i] if i < equipped.size() else null
+		slot.set_upgrade(upgrade, i)
+
+
+## Rebuilds the right-side available upgrades grid from UpgradeInventory.
+func _refresh_inventory() -> void:
+	if inventory_grid == null:
+		return
+	for child in inventory_grid.get_children():
+		child.queue_free()
+
+	if not inventory:
+		return
+
+	for i in range(inventory.available_upgrades.size()):
+		var slot: UpgradeSlot = slot_scene.instantiate()
+		slot.is_equipment_slot = false
+		inventory_grid.add_child(slot)
+		slot.set_upgrade(inventory.available_upgrades[i], i)
+		slot.slot_clicked.connect(_on_inventory_slot_clicked)
+
+
+func _on_target_upgrades_changed(changed_target: Node) -> void:
+	# Ignore signals from other turrets/objects that aren't currently selected.
+	if changed_target == target:
+		_refresh_stats()
+		_refresh_equipment_slots()
+
+
+func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeResource) -> void:
+	if target == null or upgrade == null:
+		return
+	# Unequip from the target and return the upgrade back to the player's inventory.
+	if target.has_method("remove_upgrade_at"):
+		target.remove_upgrade_at(slot_index)
+		if inventory:
+			inventory.add_upgrade(upgrade)
+
+
+func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) -> void:
+	if target == null or upgrade == null:
+		return
+	var equipped: Array = target.get("upgrades")
+	if equipped != null and equipped.size() >= max_slots:
+		return
+	# Move the upgrade from inventory onto the target.
+	if inventory:
+		inventory.remove_upgrade_at(inv_index)
+	if target.has_method("add_upgrade"):
+		target.add_upgrade(upgrade)
+
+
+func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
+	# Only accept drops coming from the inventory list.
+	if target == null or source_type != "inventory":
+		return
+	var equipped: Array = target.get("upgrades")
+	if equipped != null and equipped.size() >= max_slots:
+		return
+	if inventory:
+		inventory.remove_upgrade_at(source_index)
+	if target.has_method("add_upgrade"):
+		target.add_upgrade(upgrade)

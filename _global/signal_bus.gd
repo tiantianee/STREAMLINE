@@ -29,6 +29,21 @@ signal interactable_focused(interactable: Node)
 signal interactable_unfocused(interactable: Node)
 #endregion
 
+#region Turret
+signal turret_upgrades_changed(turret: Node)
+#endregion
+
+#region Upgrade
+signal upgradable_clicked(target: Node)
+signal upgrade_panel_toggled(is_open: bool, target: Node)
+#endregion
+
+#region Shop System
+signal shop_item_selected(purchasable: PurchasableResource)
+signal shop_buy_requested(purchasable: PurchasableResource)
+signal shop_opened
+signal shop_closed
+signal shop_item_purchased(purchasable: PurchasableResource)
 #region Waves
 signal wave_started(wave: int)
 signal wave_ended(wave: int)

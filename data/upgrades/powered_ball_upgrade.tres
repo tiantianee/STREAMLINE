@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TurretUpgradeData" format=3 uid="uid://2f8d87ron10f"]
+
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_h77ka"]
+[ext_resource type="Texture2D" uid="uid://coj46qdbxp2e0" path="res://icon.svg" id="1_skh7h"]
+
+[resource]
+script = ExtResource("1_h77ka")
+id = &"powered_ball_1"
+display_name = "Powered Ball I"
+icon = ExtResource("1_skh7h")
+damage_bonus = 12.0
+interval_reduction = -1.0
+metadata/_custom_type_script = "uid://twbjxs1blriq"

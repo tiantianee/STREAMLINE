@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchasableResource" format=3 uid="uid://dngp0kn5on4fc"]
+
+[ext_resource type="Script" uid="uid://bgccdl3t8bwmq" path="res://data/purchasables/purchasable_resources.gd" id="1_bkeip"]
+[ext_resource type="Resource" uid="uid://2f8d87ron10f" path="res://data/upgrades/powered_ball_upgrade.tres" id="1_ks165"]
+
+[resource]
+script = ExtResource("1_bkeip")
+item = ExtResource("1_ks165")
+price = 150.0
+category = 1
+max_availability = 1
+metadata/_custom_type_script = "uid://bgccdl3t8bwmq"

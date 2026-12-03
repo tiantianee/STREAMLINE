@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cdwbrvawibort"]
+
+[ext_resource type="Theme" uid="uid://cguil2k5elj2s" path="res://resources/theme/shop_theme.tres" id="1_g3y84"]
+[ext_resource type="PackedScene" uid="uid://cyfpqq7qxhqj0" path="res://scenes/ui/shop/shop_catalog.tscn" id="2_shop_catalog"]
+[ext_resource type="Script" uid="uid://u0ltoaqfpj0e" path="res://scenes/ui/shop/shop_component.gd" id="2_yrx6c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop/shop_info_panel.tscn" id="3_shop_info_panel"]
+
+[node name="ShopUI" type="Control" unique_id=655061307]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g3y84")
+script = ExtResource("2_yrx6c")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1375073368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=228976495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer" unique_id=457708076]
+custom_minimum_size = Vector2(820, 460)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel" unique_id=1522729615]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer" unique_id=1693510028]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=69531115]
+layout_mode = 2
+
+[node name="BalanceLabel" type="Label" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1198399304]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Balance: 0"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1371355898]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="ContentHBox" type="HBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer" unique_id=1641404759]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ShopCatalog" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/ContentHBox" unique_id=711251579 instance=ExtResource("2_shop_catalog")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &""
+
+[node name="ShopInfoPanel" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/ContentHBox" unique_id=1618201990 instance=ExtResource("3_shop_info_panel")]
+unique_name_in_owner = true
+layout_mode = 2

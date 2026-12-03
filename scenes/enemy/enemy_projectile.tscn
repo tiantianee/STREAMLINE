@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://516lotsklqwa"]
+
+[ext_resource type="Script" uid="uid://cboumclmvjkoi" path="res://core/components/combat/projectile.gd" id="1_proj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 4.0
+
+[node name="EnemyProjectile" type="Area2D" unique_id=1440884280]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_proj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715289459]
+shape = SubResource("CircleShape2D_proj")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1383483823]
+color = Color(1, 0.35, 0.25, 1)
+polygon = PackedVector2Array(-4, 0, 0, -3, 5, 0, 0, 3)

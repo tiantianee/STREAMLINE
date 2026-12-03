@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://h4atuhjorquo"]
 
-[ext_resource type="Script" path="res://_debug/test_wave.gd" id="1_twave"]
-[ext_resource type="Script" path="res://core/wave/wave_handler.gd" id="2_whandler"]
+[ext_resource type="Script" uid="uid://wempl1rpxk35" path="res://_debug/test_wave.gd" id="1_twave"]
+[ext_resource type="Script" uid="uid://dwwsguvlp2wfp" path="res://core/wave/wave_handler.gd" id="2_whandler"]
 
-[node name="TestWave" type="Node2D"]
+[node name="TestWave" type="Node2D" unique_id=1746058034]
 script = ExtResource("1_twave")
 
-[node name="WaveHandler" type="Node" parent="."]
+[node name="WaveHandler" type="Node" parent="." unique_id=1118289661]
 script = ExtResource("2_whandler")
 
-[node name="StatusLabel" type="Label" parent="."]
+[node name="StatusLabel" type="Label" parent="." unique_id=1129040570]
 offset_left = 32.0
 offset_top = 32.0
 offset_right = 432.0
