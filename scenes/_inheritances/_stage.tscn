@@ -1,8 +1,5 @@
 [gd_scene format=3 uid="uid://il3kutayxuba"]
 
-[ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="1_di23j"]
-[ext_resource type="PackedScene" uid="uid://socketscene" path="res://scenes/player/socket.tscn" id="3_dgppq"]
-
 [node name="Stage" type="Node2D" unique_id=612228410]
 
 [node name="AudioManager" type="Node" parent="." unique_id=1112434364]
@@ -13,17 +10,8 @@
 
 [node name="ObjectContainer" type="Node2D" parent="." unique_id=1297335676]
 
-[node name="Terminal" parent="ObjectContainer" unique_id=657374531 instance=ExtResource("1_di23j")]
-
-[node name="Socket" parent="ObjectContainer/Terminal" unique_id=782688834 instance=ExtResource("3_dgppq")]
-
-[node name="Socket2" parent="ObjectContainer/Terminal" unique_id=677744501 instance=ExtResource("3_dgppq")]
-position = Vector2(76, 0)
-
 [node name="InteractableContainer" type="Node2D" parent="." unique_id=1124561549]
 
 [node name="Foreground" type="TileMapLayer" parent="." unique_id=451931289]
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1860551228]
-
-[editable path="ObjectContainer/Terminal"]

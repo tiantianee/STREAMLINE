@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b5sgp66l4uyrk"]
+
+[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="1_3bwaq"]
+
+[node name="Inventory" type="Control" unique_id=1733049768]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=2050719754]
+anchors_preset = 0
+offset_left = 238.0
+offset_top = 507.0
+offset_right = 1015.0
+offset_bottom = 714.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2113555445]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 438.0
+offset_right = 822.0
+offset_bottom = 470.0
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=557956963]
+layout_mode = 2
+texture = ExtResource("1_3bwaq")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1098325690]
+layout_mode = 2
+texture = ExtResource("1_3bwaq")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=455351922]
+layout_mode = 2
+texture = ExtResource("1_3bwaq")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=445035221]
+layout_mode = 2
+texture = ExtResource("1_3bwaq")

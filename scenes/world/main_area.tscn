@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ca0124q5rvhnw"]
+
+[ext_resource type="PackedScene" uid="uid://il3kutayxuba" path="res://scenes/_inheritances/_stage.tscn" id="1_3pgxk"]
+[ext_resource type="Script" uid="uid://cwf6c15blcgg0" path="res://core/shop_and_currency/currency_component.gd" id="2_bqppj"]
+[ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="2_em4sg"]
+[ext_resource type="Script" uid="uid://dwwsguvlp2wfp" path="res://core/wave/wave_handler.gd" id="3_ey2i6"]
+[ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="4_ginp1"]
+[ext_resource type="Script" uid="uid://b6u1u0iyw5i05" path="res://core/terminal/play_area.gd" id="5_evc0u"]
+[ext_resource type="Script" uid="uid://7ffg0iq6afby" path="res://core/terminal/mini_core_spawner.gd" id="6_lgdyo"]
+[ext_resource type="Script" uid="uid://bmsoni1xcktss" path="res://core/upgrade_inventory/upgrade_inventory.gd" id="7_34beq"]
+[ext_resource type="PackedScene" path="res://scenes/player/mini_core.tscn" id="7_87hw5"]
+[ext_resource type="Script" uid="uid://u0ltoaqfpj0e" path="res://scenes/ui/shop/shop_component.gd" id="10_cj6sf"]
+
+[node name="Stage" unique_id=612228410 instance=ExtResource("1_3pgxk")]
+
+[node name="Managers" type="Node2D" parent="." index="0" unique_id=1136045683]
+
+[node name="CurrencyComponent" type="Node" parent="Managers" index="0" unique_id=1203091370]
+script = ExtResource("2_bqppj")
+metadata/_custom_type_script = "uid://cwf6c15blcgg0"
+
+[node name="PowerNetwork" type="Node" parent="Managers" index="1" unique_id=1624879644]
+script = ExtResource("2_em4sg")
+metadata/_custom_type_script = "uid://didl6gsdj1jog"
+
+[node name="WaveHandler" type="Node" parent="Managers" index="2" unique_id=909794948]
+script = ExtResource("3_ey2i6")
+metadata/_custom_type_script = "uid://dwwsguvlp2wfp"
+
+[node name="GridWorld" type="Node2D" parent="Managers" index="3" unique_id=389464582]
+script = ExtResource("4_ginp1")
+metadata/_custom_type_script = "uid://up7d0hv72axw"
+
+[node name="PlayArea" type="Node" parent="Managers" index="4" unique_id=1271408575]
+script = ExtResource("5_evc0u")
+
+[node name="UpgradeInventory" type="Node" parent="Managers" index="5" unique_id=1628274826]
+script = ExtResource("7_34beq")
+metadata/_custom_type_script = "uid://bmsoni1xcktss"
+
+[node name="MiniCoreSpawner" type="Node" parent="Managers" index="6" unique_id=299184685]
+script = ExtResource("6_lgdyo")
+mini_core_scene = ExtResource("7_87hw5")
+
+[node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
+
+[node name="ShopUI" type="Control" parent="HUD" index="0" unique_id=361479085 node_paths=PackedStringArray("currency_component")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_cj6sf")
+currency_component = NodePath("../../Managers/CurrencyComponent")
+metadata/_custom_type_script = "uid://u0ltoaqfpj0e"

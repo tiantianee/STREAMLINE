@@ -1,28 +1,28 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bt7n1kolr1dpj"]
 
-[ext_resource type="Script" path="res://_debug/test_play_area.gd" id="1_tpa"]
+[ext_resource type="Script" uid="uid://bs6h00gsiim5l" path="res://_debug/test_play_area.gd" id="1_tpa"]
 [ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="2_gw"]
-[ext_resource type="Script" path="res://core/terminal/play_area.gd" id="3_pa"]
-[ext_resource type="Script" path="res://core/terminal/mini_core_spawner.gd" id="4_mcs"]
+[ext_resource type="Script" uid="uid://b6u1u0iyw5i05" path="res://core/terminal/play_area.gd" id="3_pa"]
+[ext_resource type="Script" uid="uid://7ffg0iq6afby" path="res://core/terminal/mini_core_spawner.gd" id="4_mcs"]
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="5_core"]
 [ext_resource type="PackedScene" path="res://scenes/player/mini_core.tscn" id="6_mcore"]
 [ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="7_pn"]
 
-[node name="TestPlayArea" type="Node2D"]
+[node name="TestPlayArea" type="Node2D" unique_id=1295840561]
 script = ExtResource("1_tpa")
 
-[node name="GridWorld" type="Node2D" parent="."]
+[node name="GridWorld" type="Node2D" parent="." unique_id=949677381]
 script = ExtResource("2_gw")
 cell_x_amount = 16
 cell_y_amount = 16
 
-[node name="Systems" type="Node" parent="."]
+[node name="Systems" type="Node" parent="." unique_id=1765579791]
 
-[node name="PlayArea" type="Node" parent="Systems" node_paths=PackedStringArray("grid_world")]
+[node name="PlayArea" type="Node" parent="Systems" unique_id=70002547 node_paths=PackedStringArray("grid_world")]
 script = ExtResource("3_pa")
 grid_world = NodePath("../../GridWorld")
 
-[node name="MiniCoreSpawner" type="Node" parent="Systems" node_paths=PackedStringArray("play_area", "grid_world", "main_core", "parent")]
+[node name="MiniCoreSpawner" type="Node" parent="Systems" unique_id=1348392059 node_paths=PackedStringArray("play_area", "grid_world", "main_core", "parent")]
 script = ExtResource("4_mcs")
 play_area = NodePath("../PlayArea")
 grid_world = NodePath("../../GridWorld")
@@ -30,17 +30,17 @@ main_core = NodePath("../../Entities/MainCore")
 mini_core_scene = ExtResource("6_mcore")
 parent = NodePath("../../Entities")
 
-[node name="PowerNetwork" type="Node" parent="Systems" node_paths=PackedStringArray("grid_world")]
+[node name="PowerNetwork" type="Node" parent="Systems" unique_id=829895417 node_paths=PackedStringArray("grid_world")]
 script = ExtResource("7_pn")
 grid_world = NodePath("../../GridWorld")
 
-[node name="Entities" type="Node2D" parent="."]
+[node name="Entities" type="Node2D" parent="." unique_id=708771075]
 
-[node name="MainCore" parent="Entities" instance=ExtResource("5_core")]
+[node name="MainCore" parent="Entities" unique_id=1290516759 instance=ExtResource("5_core")]
 
-[node name="DebugOverlay" type="Node2D" parent="."]
+[node name="DebugOverlay" type="Node2D" parent="." unique_id=92774368]
 
-[node name="InfoLabel" type="Label" parent="."]
+[node name="InfoLabel" type="Label" parent="." unique_id=1534114743]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 700.0

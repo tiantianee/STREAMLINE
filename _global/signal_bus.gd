@@ -54,8 +54,6 @@ signal wave_state_changed(state: int)
 signal core_died(is_main: bool, max_health: int)
 #endregion
 
-#region Turret
-signal turret_upgrades_changed(turret: Node)
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion
