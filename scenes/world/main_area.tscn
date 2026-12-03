@@ -9,7 +9,10 @@
 [ext_resource type="Script" uid="uid://7ffg0iq6afby" path="res://core/terminal/mini_core_spawner.gd" id="6_lgdyo"]
 [ext_resource type="Script" uid="uid://bmsoni1xcktss" path="res://core/upgrade_inventory/upgrade_inventory.gd" id="7_34beq"]
 [ext_resource type="PackedScene" path="res://scenes/player/mini_core.tscn" id="7_87hw5"]
+[ext_resource type="Script" path="res://core/inventory/build_inventory.gd" id="8_binv"]
+[ext_resource type="Script" path="res://core/inventory/build_controller.gd" id="9_bctrl"]
 [ext_resource type="Script" uid="uid://u0ltoaqfpj0e" path="res://scenes/ui/shop/shop_component.gd" id="10_cj6sf"]
+[ext_resource type="PackedScene" uid="uid://b5sgp66l4uyrk" path="res://scenes/ui/inventory/inventory.tscn" id="11_invui"]
 
 [node name="Stage" unique_id=612228410 instance=ExtResource("1_3pgxk")]
 
@@ -42,6 +45,14 @@ metadata/_custom_type_script = "uid://bmsoni1xcktss"
 script = ExtResource("6_lgdyo")
 mini_core_scene = ExtResource("7_87hw5")
 
+[node name="BuildInventory" type="Node" parent="Managers" index="7"]
+script = ExtResource("8_binv")
+
+[node name="BuildController" type="Node" parent="Managers" index="8" node_paths=PackedStringArray("inventory", "spawn_parent")]
+script = ExtResource("9_bctrl")
+inventory = NodePath("../BuildInventory")
+spawn_parent = NodePath("../../EntityContainer")
+
 [node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
 
 [node name="ShopUI" type="Control" parent="HUD" index="0" unique_id=361479085 node_paths=PackedStringArray("currency_component")]
@@ -54,3 +65,6 @@ grow_vertical = 2
 script = ExtResource("10_cj6sf")
 currency_component = NodePath("../../Managers/CurrencyComponent")
 metadata/_custom_type_script = "uid://u0ltoaqfpj0e"
+
+[node name="Inventory" parent="HUD" index="1" node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
+inventory = NodePath("../../Managers/BuildInventory")

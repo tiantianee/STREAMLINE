@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerminalData" format=3]
+
+[ext_resource type="Script" uid="uid://b7b76427uiexh" path="res://core/terminal/terminal_data.gd" id="1_tdata"]
+[ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_tdata")
+id = &"terminal_random"
+randomize_size = true
+allowed_sizes = Array[Vector2i]([Vector2i(1, 2), Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 2), Vector2i(2, 3)])
+rarity = 2
+cost = 30
+max_health = 100.0
+texture = ExtResource("2_tex")
+min_sockets = 2

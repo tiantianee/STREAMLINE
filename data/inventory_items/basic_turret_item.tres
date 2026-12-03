@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://dgluad4xxhnpb" path="res://scenes/turrets/basic_turret.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_invitem")
+id = &"basic_turret"
+display_name = "Basic Turret"
+category = 1
+stackable = true
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")

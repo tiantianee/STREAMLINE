@@ -168,6 +168,25 @@ func _update_progress_bar_position() -> void:
 # Dragging & Grid Snapping
 # ---------------------------------------------------------------------------
 
+# Callers: BuildController._on_card_pressed (core/inventory/build_controller.gd).
+# Behavior & Mutations: Immediately begins dragging _parent_2d under the mouse cursor without a hold delay; sets _active_body, _parent_2d.global_position, and drag state.
+func begin_drag() -> void:
+	if not enabled:
+		return
+	if not _parent_2d:
+		_parent_2d = get_parent() as Node2D
+	if not _parent_2d:
+		return
+	if not _grid_body:
+		_resolve_references()
+	if _active_tween and _active_tween.is_valid():
+		_active_tween.kill()
+
+	_active_body = self
+	_parent_2d.global_position = _parent_2d.get_global_mouse_position()
+	_start_drag()
+
+
 func _start_drag() -> void:
 	_is_holding = false
 	_is_dragging = true
@@ -183,7 +202,12 @@ func _start_drag() -> void:
 	drag_started.emit()
 
 
+# Callers: DraggableBody._process (core/terminal/draggable_body.gd).
+# Behavior & Mutations: Polls left mouse release (needed when a UI Control received the press) and moves _parent_2d to follow the cursor.
 func _process_drag() -> void:
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_finish_drag()
+		return
 	_parent_2d.global_position = _parent_2d.get_global_mouse_position() + _drag_offset
 
 
