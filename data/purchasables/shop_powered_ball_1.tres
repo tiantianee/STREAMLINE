@@ -8,5 +8,5 @@ script = ExtResource("1_bkeip")
 item = ExtResource("1_ks165")
 price = 150.0
 category = 1
-availability = 3
+max_availability = 1
 metadata/_custom_type_script = "uid://bgccdl3t8bwmq"

@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://pgmaasmetxvj"]
 
+[ext_resource type="Theme" uid="uid://cguil2k5elj2s" path="res://resources/theme/shop_theme.tres" id="1_fgs0t"]
 [ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="1_panel"]
 
 [node name="UpgradePanel" type="PanelContainer" unique_id=999885731]
 custom_minimum_size = Vector2(560, 120)
+theme = ExtResource("1_fgs0t")
 script = ExtResource("1_panel")
-max_slots = null
+default_max_slots = null
 slot_scene = null
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=143934939]

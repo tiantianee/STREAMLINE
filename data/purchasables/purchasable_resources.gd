@@ -9,7 +9,7 @@ enum Shopping_Category {BASIC, COMMON, UNCOMMON, RARE, EPIC, LEGENDARY}
 #BASIC: It will always appear on the shop at the bottom. 
 
 # When run, the item (Resource) gets added into UpgradeInventory. It should run through the Shop UI. 
-var availability = max_availability
+var availability: int = 0
 
 func buy():
 	availability = maxi(availability - 1, 0)
