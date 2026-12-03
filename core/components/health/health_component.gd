@@ -61,3 +61,6 @@ func set_max_health(value: int, refill: bool = false) -> void:
 		current_health = max_health
 	current_health = mini(current_health, max_health)
 	health_changed.emit(current_health, max_health)
+	
+func get_current_health():
+	return current_health

@@ -12,11 +12,33 @@
 [ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_smnt"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="10_icomp"]
 [ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="11_4tt8t"]
+[ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="13_qxbvm"]
+[ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="14_xd61g"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="15_wbs8w"]
+[ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_f6hkm"]
+[ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_amiuh"]
+[ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_38t1c"]
 
-[node name="BasicTurret" type="Node2D" unique_id=506412818]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(35, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(34, 36)
+
+[sub_resource type="Resource" id="Resource_4kxuq"]
+script = ExtResource("17_amiuh")
+allowed_kinds = Array[int]([3])
+metadata/_custom_type_script = "uid://dola07fl5w0at"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 175.18275
+
+[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area")]
 z_index = 1
 script = ExtResource("1_wed6f")
 default_bullet_scene = ExtResource("2_r7a5y")
+targeting = NodePath("TargetingComponent")
+detection_area = NodePath("DetectionArea")
 
 [node name="GridBody" type="Node" parent="." unique_id=1234369890]
 script = ExtResource("1_xwn2t")
@@ -70,4 +92,49 @@ target_component = NodePath("..")
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("11_4tt8t")
+default_max_slots = null
+slot_scene = null
 metadata/_custom_type_script = "uid://bq34dio5s6747"
+
+[node name="TargetableComponent" type="Area2D" parent="." unique_id=196832330]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("13_qxbvm")
+metadata/_custom_type_script = "uid://cb2xpjwlhx62"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetableComponent" unique_id=813087090]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=876932760]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("14_xd61g")
+metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2063743005]
+shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="HealthIndicator" type="Label" parent="." unique_id=1016178735 node_paths=PackedStringArray("health_component")]
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 20.0
+offset_bottom = -18.0
+script = ExtResource("15_wbs8w")
+health_component = NodePath("../Health")
+hide_when_full = true
+metadata/_custom_type_script = "uid://b5nqsjrkjunwm"
+
+[node name="TargetingComponent" type="Node" parent="." unique_id=1872784288]
+script = ExtResource("16_f6hkm")
+strategy = SubResource("Resource_4kxuq")
+metadata/_custom_type_script = "uid://dfi3ytsqhnvcn"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=502956571]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("18_38t1c")
+metadata/_custom_type_script = "uid://d14bst0ruh80k"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1273801189]
+shape = SubResource("CircleShape2D_4kxuq")

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="10_stfs6"]
 [ext_resource type="Resource" uid="uid://dgs2ecahyomve" path="res://data/upgrades/basic_upgrade.tres" id="11_ujkjp"]
 [ext_resource type="Script" uid="uid://cwf6c15blcgg0" path="res://core/shop_and_currency/currency_component.gd" id="12_ujkjp"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic_chase.tscn" id="14_q86w2"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="16_fltx3"]
 
 [node name="TestArea" type="Node2D" unique_id=1049191294]
@@ -55,6 +56,7 @@ drop = 2
 position = Vector2(133, 182)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=809428398]
+visible = false
 
 [node name="ShopUI" parent="CanvasLayer" unique_id=655061307 node_paths=PackedStringArray("currency_component", "upgrade_inventory") instance=ExtResource("7_q86w2")]
 shop_folder = "res://data/purchasables"
@@ -84,5 +86,10 @@ input_action = &"interact"
 target_component = NodePath("../CanvasLayer/ShopUI")
 metadata/_custom_type_script = "uid://b8xkqyag8gmy0"
 
+[node name="EnemyBasicChase" parent="." unique_id=1872701259 node_paths=PackedStringArray("primary_target") instance=ExtResource("14_q86w2")]
+position = Vector2(469, 192)
+primary_target = NodePath("../Core/TargetableComponent")
+
+[editable path="Core"]
 [editable path="Terminal"]
 [editable path="Terminal3"]

@@ -6,6 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 
 [node name="BasicBullet" type="Area2D" unique_id=365967604]
+collision_mask = 8
 script = ExtResource("1_ry6tn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=367574992]
