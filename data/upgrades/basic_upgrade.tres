@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TurretUpgradeData" format=3 uid="uid://dgs2ecahyomve"]
+
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_f6kf5"]
+
+[resource]
+script = ExtResource("1_f6kf5")
+id = &"basic_1"
+display_name = "Basic Upgrade"
+damage_bonus = 3.0
+interval_reduction = 0.01
+metadata/_custom_type_script = "uid://twbjxs1blriq"

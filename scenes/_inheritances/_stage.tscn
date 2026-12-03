@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://il3kutayxuba"]
 
-[ext_resource type="PackedScene" uid="uid://d1xihgn1ilbh6" path="res://scenes/player/terminal.tscn" id="1_di23j"]
-[ext_resource type="PackedScene" uid="uid://cjcdq7rvji3e1" path="res://scenes/player/socket.tscn" id="3_dgppq"]
+[ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="1_di23j"]
+[ext_resource type="PackedScene" uid="uid://socketscene" path="res://scenes/player/socket.tscn" id="3_dgppq"]
 
 [node name="Stage" type="Node2D" unique_id=612228410]
 
@@ -14,9 +14,6 @@
 [node name="ObjectContainer" type="Node2D" parent="." unique_id=1297335676]
 
 [node name="Terminal" parent="ObjectContainer" unique_id=657374531 instance=ExtResource("1_di23j")]
-
-[node name="NinePatchRect" parent="ObjectContainer/Terminal" index="4" unique_id=942955103]
-offset_right = 95.0
 
 [node name="Socket" parent="ObjectContainer/Terminal" unique_id=782688834 instance=ExtResource("3_dgppq")]
 

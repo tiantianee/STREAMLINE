@@ -86,6 +86,8 @@ func _on_socket_plugin_changed(_plugin: Node) -> void:
 func _update_energy_drop() -> void:
 	if energy:
 		energy.drop = get_plugged_socket_count()
+		if not is_inside_tree():
+			return
 		var pn := get_tree().get_first_node_in_group("power_network") as PowerNetwork
 		if pn:
 			pn.request_recompute()

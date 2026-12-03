@@ -16,6 +16,8 @@ static var _active_body: DraggableBody = null
 @export var return_duration: float = 0.2
 ## Duration for smooth snap animation on drop success.
 @export var snap_duration: float = 0.1
+## If false, skips GridBody.occupy_at() on drop (used when mounting onto another entity like a Socket).
+@export var occupy_grid_on_drop: bool = true
 
 @export_group("Progress Bar")
 ## Assign a ProgressBar or TextureProgressBar from the scene.
@@ -39,8 +41,12 @@ var _original_position: Vector2 = Vector2.ZERO
 var _original_origin: Vector2i = Vector2i.ZERO
 var _active_tween: Tween = null
 
+## Optional Callable(target_cell: Vector2i) -> bool to validate drop placement.
+var drop_validator: Callable
+
 
 func _ready() -> void:
+	add_to_group("draggable_bodies")
 	_parent_2d = get_parent() as Node2D
 	_resolve_references()
 	if progress_bar:
@@ -74,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
 			if mb.pressed:
-				if (_active_body == null or _active_body == self) and _is_mouse_over() and not _is_dragging:
+				if (_active_body == null or _active_body == self) and _is_mouse_over() and not _is_dragging and not _has_higher_z_draggable_under_mouse():
 					_start_hold()
 					var vp := get_viewport()
 					if vp:
@@ -192,7 +198,12 @@ func _finish_drag() -> void:
 		var top_left := _parent_2d.global_position - Vector2(_grid_body.cell_x_amount, _grid_body.cell_y_amount) * cs * 0.5
 		var target_cell := world.world_to_grid(top_left + Vector2(cs, cs) * 0.5)
 
-		if _grid_body.occupy_at(target_cell):
+		if drop_validator.is_valid() and not drop_validator.call(target_cell):
+			_revert_drag()
+			drag_ended.emit(false)
+			return
+
+		if not occupy_grid_on_drop or _grid_body.occupy_at(target_cell):
 			var target_pos := world.grid_to_world_center(target_cell, _grid_body.cell_x_amount, _grid_body.cell_y_amount)
 			_animate_to(target_pos, snap_duration)
 			drag_ended.emit(true)
@@ -270,3 +281,14 @@ func _is_mouse_over() -> bool:
 	if sprite and not sprite.centered:
 		return Rect2(_parent_2d.global_position, Vector2(w, h)).has_point(mouse_pos)
 	return Rect2(_parent_2d.global_position - Vector2(w, h) * 0.5, Vector2(w, h)).has_point(mouse_pos)
+
+
+func _has_higher_z_draggable_under_mouse() -> bool:
+	if not is_inside_tree() or not _parent_2d:
+		return false
+	for node in get_tree().get_nodes_in_group("draggable_bodies"):
+		var other := node as DraggableBody
+		if other and other != self and other.enabled and other._parent_2d:
+			if other._parent_2d.z_index > _parent_2d.z_index and other._is_mouse_over():
+				return true
+	return false
