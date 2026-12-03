@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_debug/test_play_area.gd" id="1_tpa"]
+[ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="2_gw"]
+[ext_resource type="Script" path="res://core/terminal/play_area.gd" id="3_pa"]
+[ext_resource type="Script" path="res://core/terminal/mini_core_spawner.gd" id="4_mcs"]
+[ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="5_core"]
+[ext_resource type="PackedScene" path="res://scenes/player/mini_core.tscn" id="6_mcore"]
+[ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="7_pn"]
+
+[node name="TestPlayArea" type="Node2D"]
+script = ExtResource("1_tpa")
+
+[node name="GridWorld" type="Node2D" parent="."]
+script = ExtResource("2_gw")
+cell_x_amount = 16
+cell_y_amount = 16
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="PlayArea" type="Node" parent="Systems" node_paths=PackedStringArray("grid_world")]
+script = ExtResource("3_pa")
+grid_world = NodePath("../../GridWorld")
+
+[node name="MiniCoreSpawner" type="Node" parent="Systems" node_paths=PackedStringArray("play_area", "grid_world", "main_core", "parent")]
+script = ExtResource("4_mcs")
+play_area = NodePath("../PlayArea")
+grid_world = NodePath("../../GridWorld")
+main_core = NodePath("../../Entities/MainCore")
+mini_core_scene = ExtResource("6_mcore")
+parent = NodePath("../../Entities")
+
+[node name="PowerNetwork" type="Node" parent="Systems" node_paths=PackedStringArray("grid_world")]
+script = ExtResource("7_pn")
+grid_world = NodePath("../../GridWorld")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="MainCore" parent="Entities" instance=ExtResource("5_core")]
+
+[node name="DebugOverlay" type="Node2D" parent="."]
+
+[node name="InfoLabel" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 700.0
+offset_bottom = 96.0
+text = "PlayArea Debug"

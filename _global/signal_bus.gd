@@ -35,6 +35,10 @@ signal wave_ended(wave: int)
 signal wave_state_changed(state: int)
 #endregion
 
+#region Cores
+signal core_died(is_main: bool, max_health: int)
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion

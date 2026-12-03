@@ -87,10 +87,14 @@ func is_cell_occupied(cell: Vector2i, ignore_body: GridBody = null) -> bool:
 
 
 func can_occupy(body: GridBody, origin: Vector2i) -> bool:
-	for y in range(body.cell_y_amount):
-		for x in range(body.cell_x_amount):
+	return can_occupy_area(origin, body.grid_size, body)
+
+
+func can_occupy_area(origin: Vector2i, size: Vector2i, ignore_body: GridBody = null) -> bool:
+	for y in range(size.y):
+		for x in range(size.x):
 			var cell := origin + Vector2i(x, y)
-			if not is_cell_in_bounds(cell) or is_cell_occupied(cell, body):
+			if not is_cell_in_bounds(cell) or is_cell_occupied(cell, ignore_body):
 				return false
 	return true
 

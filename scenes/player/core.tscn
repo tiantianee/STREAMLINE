@@ -1,36 +1,22 @@
 [gd_scene format=3 uid="uid://dgokkoqx5qyfx"]
 
-[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="1_4t0wh"]
-[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="2_ugetl"]
-[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="3_xp1s7"]
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="4_tn0a7"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="5_1ia11"]
 [ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="6_rxksm"]
 [ext_resource type="Texture2D" uid="uid://d0o1ifn0an6cd" path="res://assets/texture/core_placeholder.png" id="7_rtw3f"]
-[ext_resource type="Script" path="res://core/terminal/core.gd" id="8_core"]
+[ext_resource type="Script" uid="uid://bm0h6sw51cm31" path="res://core/terminal/core.gd" id="8_core"]
+[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="9_hlth"]
 
 [node name="Core" type="Node2D" unique_id=1690960248]
 script = ExtResource("8_core")
-
-[node name="DraggableBody" type="Node" parent="." unique_id=1342222621 node_paths=PackedStringArray("progress_bar")]
-script = ExtResource("1_4t0wh")
-progress_bar = NodePath("TextureProgressBar")
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=2049351126]
-offset_left = -10.0
-offset_top = 35.0
-offset_right = 22.0
-offset_bottom = 67.0
-fill_mode = 4
-texture_under = ExtResource("2_ugetl")
-texture_progress = ExtResource("3_xp1s7")
+is_main = true
 
 [node name="TooltipComponent" type="Node" parent="." unique_id=1351340258]
 script = ExtResource("4_tn0a7")
 title = "Core"
 description = "POWERRR"
 debug_mode = true
-debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength"])
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp"])
 
 [node name="GridBody" type="Node" parent="." unique_id=1130383149]
 script = ExtResource("5_1ia11")
@@ -44,3 +30,6 @@ metadata/_custom_type_script = "uid://bwfpm8q5anq06"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=655113183]
 texture = ExtResource("7_rtw3f")
+
+[node name="Health" type="Node" parent="." unique_id=1498123401]
+script = ExtResource("9_hlth")
