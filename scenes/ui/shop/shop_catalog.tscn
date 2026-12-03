@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cyfpqq7qxhqj0"]
+
+[ext_resource type="Script" uid="uid://b4ufr0kj8hvtj" path="res://scenes/ui/shop/shop_catalog.gd" id="1_shop_catalog"]
+
+[node name="ShopCatalog" type="PanelContainer" unique_id=476191509]
+size_flags_horizontal = 3
+theme_type_variation = &"ShopSubPanel"
+script = ExtResource("1_shop_catalog")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=924590955]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1023748736]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1912991792]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "SHOP WAVE"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1663225839]
+layout_mode = 2
+
+[node name="SpecialItemsSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1678977836]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="SpecialLabel" type="Label" parent="MarginContainer/VBoxContainer/SpecialItemsSection" unique_id=360656823]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Special Items (randomized)"
+
+[node name="SpecialItemsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SpecialItemsSection" unique_id=1588479310]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1513190429]
+layout_mode = 2
+
+[node name="CommonItemsSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1052628367]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CommonLabel" type="Label" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=698914403]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Common items"
+
+[node name="CommonItemsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=559559589]
+layout_mode = 2
+theme_override_constants/separation = 8

@@ -1,0 +1,86 @@
+class_name ShopInfoPanel extends PanelContainer
+## Right-hand Information Area displaying details of the selected PurchasableResource
+## and a Buy button.
+
+var current_purchasable: PurchasableResource = null
+
+@onready var header_label: Label = $MarginContainer/VBoxContainer/HeaderLabel
+@onready var icon_rect: TextureRect = $MarginContainer/VBoxContainer/IconRect
+@onready var name_label: Label = $MarginContainer/VBoxContainer/NameLabel
+@onready var category_label: Label = $MarginContainer/VBoxContainer/CategoryLabel
+@onready var price_label: Label = $MarginContainer/VBoxContainer/PriceLabel
+@onready var stock_label: Label = $MarginContainer/VBoxContainer/StockLabel
+@onready var details_label: Label = $MarginContainer/VBoxContainer/DetailsLabel
+@onready var buy_button: Button = $MarginContainer/VBoxContainer/BuyButton
+
+
+# Callers: Godot Engine (on node ready).
+# Behavior & Mutations: Connects buy_button.pressed to _on_buy_button_pressed and clears the panel.
+func _ready() -> void:
+	buy_button.pressed.connect(_on_buy_button_pressed)
+	clear()
+
+
+# Callers: ShopUI._on_item_selected, ShopUI._on_buy_requested (scenes/ui/shop/shop_ui.gd).
+# Behavior & Mutations: Sets current_purchasable and updates icon, labels, and buy_button state.
+func display_item(purchasable: PurchasableResource, can_afford: bool = true) -> void:
+	current_purchasable = purchasable
+	if purchasable == null or purchasable.item == null:
+		clear()
+		return
+
+	var item := purchasable.item
+	var item_name: String = item.get("display_name") if item.get("display_name") else "Unknown Item"
+	var item_icon: Texture2D = item.get("icon") as Texture2D
+
+	icon_rect.texture = item_icon
+	icon_rect.visible = item_icon != null
+	name_label.text = item_name
+	category_label.text = "Category: %s" % PurchasableResource.Shopping_Category.keys()[purchasable.category]
+	price_label.text = "Price: %.0f" % purchasable.price
+	stock_label.text = "In stock: %d" % maxi(purchasable.availability, 0)
+	details_label.text = _format_item_details(item)
+
+	var in_stock := purchasable.availability > 0
+	buy_button.disabled = not (can_afford and in_stock)
+	if not in_stock:
+		buy_button.text = "Sold Out"
+	elif not can_afford:
+		buy_button.text = "Not Enough Currency"
+	else:
+		buy_button.text = "Buy"
+
+
+# Callers: ShopInfoPanel._ready, ShopInfoPanel.display_item (scenes/ui/shop/shop_info_panel.gd), ShopUI.open_shop (scenes/ui/shop/shop_ui.gd).
+# Behavior & Mutations: Resets current_purchasable to null and clears all display labels, icon, and buy_button.
+func clear() -> void:
+	current_purchasable = null
+	icon_rect.texture = null
+	icon_rect.visible = false
+	name_label.text = "Select an item"
+	category_label.text = ""
+	price_label.text = ""
+	stock_label.text = ""
+	details_label.text = ""
+	buy_button.disabled = true
+	buy_button.text = "Buy"
+
+
+# Callers: ShopInfoPanel.display_item (scenes/ui/shop/shop_info_panel.gd).
+# Behavior & Mutations: Formats stat modifiers into a display string for TurretUpgradeData; no state mutations.
+func _format_item_details(item: Resource) -> String:
+	if item is TurretUpgradeResource:
+		var upgrade := item as TurretUpgradeResource
+		return "Damage: %+.1f\nInterval: %+.2fs\nRadius: %+.1f" % [
+			upgrade.damage_bonus,
+			-upgrade.interval_reduction,
+			upgrade.radius,
+		]
+	return ""
+
+
+# Callers: buy_button.pressed signal (scenes/ui/shop/shop_info_panel.tscn).
+# Behavior & Mutations: Emits SignalBus.shop_buy_requested(current_purchasable) if an item is selected.
+func _on_buy_button_pressed() -> void:
+	if current_purchasable != null:
+		SignalBus.shop_buy_requested.emit(current_purchasable)

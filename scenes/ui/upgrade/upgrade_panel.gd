@@ -159,7 +159,7 @@ func _refresh_equipment_slots() -> void:
 		var slot := slot_nodes[i] as UpgradeSlot
 		if not slot:
 			continue
-		var upgrade: TurretUpgradeData = equipped[i] if i < equipped.size() else null
+		var upgrade: TurretUpgradeResource = equipped[i] if i < equipped.size() else null
 		slot.set_upgrade(upgrade, i)
 
 
@@ -188,7 +188,7 @@ func _on_target_upgrades_changed(changed_target: Node) -> void:
 		_refresh_equipment_slots()
 
 
-func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeData) -> void:
+func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeResource) -> void:
 	if target == null or upgrade == null:
 		return
 	# Unequip from the target and return the upgrade back to the player's inventory.
@@ -198,7 +198,7 @@ func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeData) -> 
 			inventory.add_upgrade(upgrade)
 
 
-func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeData) -> void:
+func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) -> void:
 	if target == null or upgrade == null:
 		return
 	var equipped: Array = target.get("upgrades")
@@ -211,7 +211,7 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeData) -> v
 		target.add_upgrade(upgrade)
 
 
-func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeData, source_type: String, source_index: int) -> void:
+func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
 	# Only accept drops coming from the inventory list.
 	if target == null or source_type != "inventory":
 		return

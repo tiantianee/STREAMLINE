@@ -38,6 +38,14 @@ signal upgradable_clicked(target: Node)
 signal upgrade_panel_toggled(is_open: bool, target: Node)
 #endregion
 
+#region Shop System
+signal shop_item_selected(purchasable: PurchasableResource)
+signal shop_buy_requested(purchasable: PurchasableResource)
+signal shop_opened
+signal shop_closed
+signal shop_item_purchased(purchasable: PurchasableResource)
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion

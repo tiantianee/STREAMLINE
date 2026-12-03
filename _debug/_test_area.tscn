@@ -7,10 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="2_r6d8w"]
 [ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="3_pwnet"]
 [ext_resource type="PackedScene" uid="uid://pgmaasmetxvj" path="res://scenes/ui/upgrade/upgrade_panel.tscn" id="7_1rgi0"]
+[ext_resource type="PackedScene" uid="uid://cdwbrvawibort" path="res://scenes/ui/shop/shop_ui.tscn" id="7_q86w2"]
 [ext_resource type="Script" uid="uid://bmsoni1xcktss" path="res://core/upgrade_inventory/upgrade_inventory.gd" id="8_1rgi0"]
-[ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="8_2mm03"]
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="10_stfs6"]
 [ext_resource type="Resource" uid="uid://dgs2ecahyomve" path="res://data/upgrades/basic_upgrade.tres" id="11_ujkjp"]
+[ext_resource type="Script" uid="uid://cwf6c15blcgg0" path="res://core/shop_and_currency/currency_component.gd" id="12_ujkjp"]
+[ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="16_fltx3"]
 
 [node name="TestArea" type="Node2D" unique_id=1049191294]
 script = ExtResource("1_r6d8w")
@@ -54,17 +56,34 @@ position = Vector2(133, 182)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=809428398]
 
+[node name="ShopUI" parent="CanvasLayer" unique_id=655061307 node_paths=PackedStringArray("currency_component", "upgrade_inventory") instance=ExtResource("7_q86w2")]
+theme = null
+shop_folder = "res://data/purchasables"
+currency_component = NodePath("../CurrencyComponent")
+upgrade_inventory = NodePath("../UpgradeInventory")
+
 [node name="UpgradePanel" parent="CanvasLayer" unique_id=999885731 node_paths=PackedStringArray("inventory") instance=ExtResource("7_1rgi0")]
 unique_name_in_owner = true
 visible = false
 default_max_slots = 4
-slot_scene = ExtResource("8_2mm03")
 inventory = NodePath("../UpgradeInventory")
 
 [node name="UpgradeInventory" type="Node" parent="CanvasLayer" unique_id=1813818826]
 script = ExtResource("8_1rgi0")
 available_upgrades = Array[ExtResource("10_stfs6")]([ExtResource("11_ujkjp")])
 metadata/_custom_type_script = "uid://bmsoni1xcktss"
+
+[node name="CurrencyComponent" type="Node" parent="CanvasLayer" unique_id=64530028]
+unique_name_in_owner = true
+script = ExtResource("12_ujkjp")
+balance = 500.0
+metadata/_custom_type_script = "uid://cwf6c15blcgg0"
+
+[node name="InteractComponent" type="Node" parent="." unique_id=886702897 node_paths=PackedStringArray("target_component")]
+script = ExtResource("16_fltx3")
+input_action = &"interact"
+target_component = NodePath("../CanvasLayer/ShopUI")
+metadata/_custom_type_script = "uid://b8xkqyag8gmy0"
 
 [editable path="Terminal"]
 [editable path="Terminal3"]

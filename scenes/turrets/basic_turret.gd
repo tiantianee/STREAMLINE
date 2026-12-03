@@ -23,7 +23,7 @@ enum TargetPriority {
 @export var target_priority: TargetPriority = TargetPriority.STRONGEST
 
 ## Currently equipped upgrade resources (newest at the end of the array).
-var upgrades: Array[TurretUpgradeData] = []
+var upgrades: Array[TurretUpgradeResource] = []
 
 var _fire_timer: float = 0.0
 
@@ -96,7 +96,7 @@ func get_active_bullet_scene() -> PackedScene:
 # ---------------------------------------------------------------------------
 
 ## Equips a new upgrade plugin to this turret.
-func add_upgrade(upgrade: TurretUpgradeData) -> void:
+func add_upgrade(upgrade: TurretUpgradeResource) -> void:
 	if not upgrade:
 		return
 	upgrades.append(upgrade)

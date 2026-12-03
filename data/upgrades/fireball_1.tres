@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TurretUpgradeData" format=3 uid="uid://p7q44dt4uwod"]
+
+[ext_resource type="Texture2D" uid="uid://c4j8n1w1i4f0v" path="res://assets/placeholder/fireball_placeholder.png" id="1_iyjvy"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_vpegu"]
+
+[resource]
+script = ExtResource("1_vpegu")
+id = &"fireball_1"
+display_name = "Fireball I"
+icon = ExtResource("1_iyjvy")
+damage_bonus = 5.0
+interval_reduction = 0.1
+metadata/_custom_type_script = "uid://twbjxs1blriq"

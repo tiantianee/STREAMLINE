@@ -1,4 +1,4 @@
-class_name TurretUpgradeData extends Resource
+class_name TurretUpgradeResource extends Resource
 ## Defines a single plug-in upgrade perk that modifies a turret's stats or projectile.
 
 @export var id: StringName = &""

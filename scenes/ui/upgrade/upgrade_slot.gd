@@ -2,13 +2,13 @@ class_name UpgradeSlot extends PanelContainer
 ## A single square slot in the UpgradePanel that displays an equipped or available upgrade
 ## and supports click + drag-and-drop interactions.
 
-signal slot_clicked(slot_index: int, upgrade: TurretUpgradeData)
-signal upgrade_dropped(slot_index: int, upgrade: TurretUpgradeData, source_type: String, source_index: int)
+signal slot_clicked(slot_index: int, upgrade: TurretUpgradeResource)
+signal upgrade_dropped(slot_index: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int)
 
 @export var is_equipment_slot: bool = true
 
 var slot_index: int = -1
-var upgrade_data: TurretUpgradeData = null
+var upgrade_data: TurretUpgradeResource = null
 
 @onready var icon_rect: TextureRect = $IconRect
 @onready var fallback_label: Label = $FallbackLabel
@@ -21,7 +21,7 @@ func _ready() -> void:
 
 
 ## Assigns an upgrade resource (or null for an empty slot) and updates the display.
-func set_upgrade(upgrade: TurretUpgradeData, index: int = -1) -> void:
+func set_upgrade(upgrade: TurretUpgradeResource, index: int = -1) -> void:
 	upgrade_data = upgrade
 	slot_index = index
 	if is_node_ready():
@@ -81,7 +81,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	if not is_equipment_slot:
 		return false
-	return data is Dictionary and data.has("upgrade") and data["upgrade"] is TurretUpgradeData
+	return data is Dictionary and data.has("upgrade") and data["upgrade"] is TurretUpgradeResource
 
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:

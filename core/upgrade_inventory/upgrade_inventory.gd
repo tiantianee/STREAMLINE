@@ -6,11 +6,11 @@ signal inventory_changed
 
 ## Upgrades currently available to be plugged into any upgradable object.
 ## Seed this in the Inspector for testing, or populate via the Shop later.
-@export var available_upgrades: Array[TurretUpgradeData] = []
+@export var available_upgrades: Array[TurretUpgradeResource] = []
 
 
 ## Adds an upgrade to the inventory and notifies listeners.
-func add_upgrade(upgrade: TurretUpgradeData) -> void:
+func add_upgrade(upgrade: TurretUpgradeResource) -> void:
 	if not upgrade:
 		return
 	available_upgrades.append(upgrade)
@@ -18,7 +18,7 @@ func add_upgrade(upgrade: TurretUpgradeData) -> void:
 
 
 ## Removes the first matching upgrade from the inventory and notifies listeners.
-func remove_upgrade(upgrade: TurretUpgradeData) -> bool:
+func remove_upgrade(upgrade: TurretUpgradeResource) -> bool:
 	var idx := available_upgrades.find(upgrade)
 	if idx == -1:
 		return false
@@ -28,7 +28,7 @@ func remove_upgrade(upgrade: TurretUpgradeData) -> bool:
 
 
 ## Removes an upgrade at a specific index and notifies listeners.
-func remove_upgrade_at(index: int) -> TurretUpgradeData:
+func remove_upgrade_at(index: int) -> TurretUpgradeResource:
 	if index < 0 or index >= available_upgrades.size():
 		return null
 	var removed := available_upgrades[index]
