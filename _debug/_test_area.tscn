@@ -76,7 +76,7 @@ metadata/_custom_type_script = "uid://bmsoni1xcktss"
 [node name="CurrencyComponent" type="Node" parent="CanvasLayer" unique_id=64530028]
 unique_name_in_owner = true
 script = ExtResource("12_ujkjp")
-balance = 500.0
+balance = 1200.0
 metadata/_custom_type_script = "uid://cwf6c15blcgg0"
 
 [node name="InteractComponent" type="Node" parent="." unique_id=886702897 node_paths=PackedStringArray("target_component")]

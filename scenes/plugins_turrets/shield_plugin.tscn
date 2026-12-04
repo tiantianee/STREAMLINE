@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="14_1gohk"]
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="15_6n3bn"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
-[ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="17_8x718"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -29,11 +28,12 @@ script = ExtResource("16_luhv5")
 allowed_kinds = Array[int]([3])
 metadata/_custom_type_script = "uid://dola07fl5w0at"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_pfhiu"]
-radius = 175.18275
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 207.17143
 
-[node name="ShieldPlugin" type="Node2D" unique_id=934636483]
+[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("socket_mount_component")]
 script = ExtResource("1_3fe8t")
+socket_mount_component = NodePath("SocketMountComponent")
 metadata/_custom_type_script = "uid://squt1oaxafb3"
 
 [node name="GridBody" type="Node" parent="." unique_id=1409468234]
@@ -79,10 +79,9 @@ script = ExtResource("8_ldurh")
 [node name="SocketMountComponent" type="Node" parent="." unique_id=2102068366]
 script = ExtResource("9_tnj13")
 
-[node name="InteractComponent" type="Node" parent="." unique_id=1422677956 node_paths=PackedStringArray("target_component")]
+[node name="InteractComponent" type="Node" parent="." unique_id=1422677956]
 script = ExtResource("10_bikt2")
 input_action = &"click"
-target_component = NodePath("")
 
 [node name="UpgradePanel" type="PanelContainer" parent="." unique_id=155511331]
 offset_right = 40.0
@@ -117,7 +116,7 @@ offset_top = -34.0
 offset_right = 20.0
 offset_bottom = -18.0
 script = ExtResource("14_1gohk")
-health_component = NodePath("")
+health_component = NodePath("../Health")
 hide_when_full = true
 metadata/_custom_type_script = "uid://b5nqsjrkjunwm"
 
@@ -126,11 +125,9 @@ script = ExtResource("15_6n3bn")
 strategy = SubResource("Resource_dmjkn")
 metadata/_custom_type_script = "uid://dfi3ytsqhnvcn"
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=304157704]
-collision_layer = 0
-collision_mask = 8
-script = ExtResource("17_8x718")
-metadata/_custom_type_script = "uid://d14bst0ruh80k"
+[node name="ProtectionArea" type="Area2D" parent="." unique_id=1310961585]
+collision_layer = 32
+collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=411909613]
-shape = SubResource("CircleShape2D_pfhiu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProtectionArea" unique_id=3344156]
+shape = SubResource("CircleShape2D_4kxuq")

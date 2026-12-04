@@ -31,8 +31,6 @@ var _fire_timer: float = 0.0
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
-@onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
-@onready var health: Health = $Health if has_node("Health") else null
 
 
 ## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health).
