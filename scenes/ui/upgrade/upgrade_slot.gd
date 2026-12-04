@@ -2,13 +2,13 @@ class_name UpgradeSlot extends PanelContainer
 ## A single square slot in the UpgradePanel that displays an equipped or available upgrade
 ## and supports click + drag-and-drop interactions.
 
-signal slot_clicked(slot_index: int, upgrade: TurretUpgradeResource)
-signal upgrade_dropped(slot_index: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int)
+signal slot_clicked(slot_index: int, upgrade: Resource)
+signal upgrade_dropped(slot_index: int, upgrade: Resource, source_type: String, source_index: int)
 
 @export var is_equipment_slot: bool = true
 
 var slot_index: int = -1
-var upgrade_data: TurretUpgradeResource = null
+var upgrade_data: Resource = null
 
 @onready var icon_rect: TextureRect = $IconRect
 @onready var fallback_label: Label = $FallbackLabel
@@ -21,7 +21,7 @@ func _ready() -> void:
 
 
 ## Assigns an upgrade resource (or null for an empty slot) and updates the display.
-func set_upgrade(upgrade: TurretUpgradeResource, index: int = -1) -> void:
+func set_upgrade(upgrade: Resource, index: int = -1) -> void:
 	upgrade_data = upgrade
 	slot_index = index
 	if is_node_ready():
@@ -37,11 +37,21 @@ func _refresh_visuals() -> void:
 		tooltip_text = "Empty Slot" if is_equipment_slot else ""
 		return
 
-	tooltip_text = "%s\nDamage: %+.1f\nInterval: %+.2fs" % [
-		upgrade_data.display_name,
-		upgrade_data.damage_bonus,
-		-upgrade_data.interval_reduction,
-	]
+	if upgrade_data is TurretUpgradeResource:
+		var t_up := upgrade_data as TurretUpgradeResource
+		tooltip_text = "%s\nDamage: %+.1f\nInterval: %+.2fs" % [
+			t_up.display_name,
+			t_up.damage_bonus,
+			-t_up.interval_reduction,
+		]
+	elif upgrade_data is ShieldUpgradeResource:
+		var s_up := upgrade_data as ShieldUpgradeResource
+		tooltip_text = "%s\nShield: %+.1f\nInterval: %+.2fs\nRadius: %+.1f" % [
+			s_up.display_name,
+			s_up.shield_protection,
+			-s_up.interval_reduction,
+			s_up.radius,
+		]
 
 	if upgrade_data.icon != null:
 		icon_rect.texture = upgrade_data.icon

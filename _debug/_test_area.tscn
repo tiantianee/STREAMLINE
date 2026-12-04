@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://pgmaasmetxvj" path="res://scenes/ui/upgrade/upgrade_panel.tscn" id="7_1rgi0"]
 [ext_resource type="PackedScene" uid="uid://cdwbrvawibort" path="res://scenes/ui/shop/shop_component.tscn" id="7_q86w2"]
 [ext_resource type="Script" uid="uid://bmsoni1xcktss" path="res://core/upgrade_inventory/upgrade_inventory.gd" id="8_1rgi0"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="9_uygqk"]
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="10_stfs6"]
 [ext_resource type="Resource" uid="uid://dgs2ecahyomve" path="res://data/upgrades/basic_upgrade.tres" id="11_ujkjp"]
 [ext_resource type="Script" uid="uid://cwf6c15blcgg0" path="res://core/shop_and_currency/currency_component.gd" id="12_ujkjp"]
@@ -66,6 +67,7 @@ upgrade_inventory = NodePath("../UpgradeInventory")
 unique_name_in_owner = true
 visible = false
 default_max_slots = 4
+slot_scene = ExtResource("9_uygqk")
 inventory = NodePath("../UpgradeInventory")
 
 [node name="UpgradeInventory" type="Node" parent="CanvasLayer" unique_id=1813818826]

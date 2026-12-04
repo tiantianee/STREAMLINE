@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="14_1gohk"]
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="15_6n3bn"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
+[ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -29,10 +30,13 @@ allowed_kinds = Array[int]([3])
 metadata/_custom_type_script = "uid://dola07fl5w0at"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
-radius = 207.17143
+radius = 500.0
 
-[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("socket_mount_component")]
+[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "socket_mount_component")]
 script = ExtResource("1_3fe8t")
+interval = 5.0
+protection_area = NodePath("ProtectionArea")
+protection_shape = NodePath("ProtectionArea/CollisionShape2D")
 socket_mount_component = NodePath("SocketMountComponent")
 metadata/_custom_type_script = "uid://squt1oaxafb3"
 
@@ -42,8 +46,8 @@ metadata/_custom_type_script = "uid://b1dkd1j46dccb"
 
 [node name="TooltipComponent" type="Node" parent="." unique_id=890583735]
 script = ExtResource("3_ond75")
-title = "Basic Turret"
-description = "A general-purpose turret."
+title = "Shield Plugin"
+description = "A shield plugin"
 debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "Health.hp", "Health.max_hp", "base_damage", "get_damage()", "base_interval", "get_interval()", "target_priority", "upgrades.size()"])
 metadata/_custom_type_script = "uid://dminavbn8nc7m"
@@ -79,16 +83,15 @@ script = ExtResource("8_ldurh")
 [node name="SocketMountComponent" type="Node" parent="." unique_id=2102068366]
 script = ExtResource("9_tnj13")
 
-[node name="InteractComponent" type="Node" parent="." unique_id=1422677956]
+[node name="InteractComponent" type="Node" parent="." unique_id=1422677956 node_paths=PackedStringArray("target_component")]
 script = ExtResource("10_bikt2")
 input_action = &"click"
+target_component = NodePath("..")
 
 [node name="UpgradePanel" type="PanelContainer" parent="." unique_id=155511331]
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("11_s05ar")
-default_max_slots = null
-slot_scene = null
 metadata/_custom_type_script = "uid://bq34dio5s6747"
 
 [node name="TargetableComponent" type="Area2D" parent="." unique_id=1853312635]
@@ -109,6 +112,15 @@ metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=833467372]
 shape = SubResource("RectangleShape2D_bn4pe")
+
+[node name="ShieldIndicator" type="Label" parent="." unique_id=189324220 node_paths=PackedStringArray("shield_plugin")]
+offset_left = -20.0
+offset_top = -50.0
+offset_right = 20.0
+offset_bottom = -34.0
+script = ExtResource("16_shield_ind")
+shield_plugin = NodePath("..")
+hide_when_full = true
 
 [node name="HealthIndicator" type="Label" parent="." unique_id=1060532742 node_paths=PackedStringArray("health_component")]
 offset_left = -20.0

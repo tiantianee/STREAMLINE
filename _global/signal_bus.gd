@@ -31,7 +31,13 @@ signal interactable_unfocused(interactable: Node)
 
 #region Plugins and Turrets
 signal turret_upgrades_changed(turret: Node)
-signal shield_coverage_changed(shield_plugin: Node)
+#endregion
+
+#region Shield
+signal shield_coverage_changed(plugin: Node, provider: Node, covered: bool)
+signal shield_hp_changed(provider: Node, current_hp: float, max_hp: float)
+signal shield_depleted(provider: Node)
+signal shield_restored(provider: Node)
 #endregion
 
 #region Upgrade

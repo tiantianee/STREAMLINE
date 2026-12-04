@@ -33,10 +33,11 @@ var _fire_timer: float = 0.0
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
 
 
-## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health).
+## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health) and base plugin shield detection.
 ## Triggered by: Godot, once, when the turret enters the scene tree.
-## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); hurtbox (active on).
+## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); delegates hurtbox/health/shield_detector to super._ready().
 func _ready() -> void:
+	super._ready()
 	if tooltip:
 		tooltip.stats_provider = _get_tooltip_stats
 	if has_node("DraggableBody"):
@@ -46,11 +47,6 @@ func _ready() -> void:
 	if targetable:
 		targetable.target_kind = TargetableComponent.TargetKind.TURRET
 		targetable.set_targetable(true)
-	if hurtbox:
-		hurtbox.set_active(true)
-		hurtbox.damaged.connect(_on_hurtbox_damaged)
-	if health:
-		health.died.connect(_on_died)
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
 
@@ -69,23 +65,13 @@ func _on_drag_started() -> void:
 	SignalBus.upgrade_panel_toggled.emit(false, self)
 
 
-## Purpose: reduce the turret's HP by the damage an enemy bullet dealt.
-## Triggered by: Hurtbox.damaged, when an enemy projectile hits the turret's Hurtbox.
-## Mutates: health.hp (via health.damage).
-func _on_hurtbox_damaged(amount: int) -> void:
-	if health:
-		health.damage(float(amount))
-
-
 ## Purpose: remove the turret when its HP reaches 0.
-## Triggered by: Health.died.
-## Mutates: targetable (off), hurtbox (off), then frees the turret.
+## Triggered by: Health.died (connected in Plugins._ready()).
+## Mutates: targetable (off), then delegates hurtbox cleanup and queue_free() to super._on_died().
 func _on_died() -> void:
 	if targetable:
 		targetable.set_targetable(false)
-	if hurtbox:
-		hurtbox.set_active(false)
-	queue_free()
+	super._on_died()
 
 
 ## Purpose: give the tooltip the turret's damage and interval text.
