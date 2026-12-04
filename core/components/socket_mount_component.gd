@@ -1,7 +1,11 @@
 class_name SocketMountComponent extends Node
-## Component that restricts a DraggableBody to only be placed on top of an empty Socket.
+## Component that restricts a DraggableBody to only be placed on top of an empty Socket,
+## and relays the mounted socket's power state via `power_changed`.
+
+signal power_changed(is_powered: bool)
 
 var current_socket: Socket = null
+var is_powered: bool = false
 
 var _draggable: DraggableBody = null
 var _grid_body: GridBody = null
@@ -25,9 +29,35 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_detach_socket()
+
+
+func _attach_socket(socket: Socket) -> void:
+	_detach_socket()
+	current_socket = socket
+	current_socket.set_plugin(get_parent())
+	current_socket.power_changed.connect(_on_socket_power_changed)
+	_set_powered(current_socket.powered)
+
+
+func _detach_socket() -> void:
 	if current_socket and is_instance_valid(current_socket):
+		if current_socket.power_changed.is_connected(_on_socket_power_changed):
+			current_socket.power_changed.disconnect(_on_socket_power_changed)
 		current_socket.set_plugin(null)
-		current_socket = null
+	current_socket = null
+	_set_powered(false)
+
+
+func _on_socket_power_changed(powered: bool) -> void:
+	_set_powered(powered)
+
+
+func _set_powered(value: bool) -> void:
+	if is_powered == value:
+		return
+	is_powered = value
+	power_changed.emit(is_powered)
 
 
 func _can_drop_at_cell(target_cell: Vector2i) -> bool:
@@ -42,18 +72,14 @@ func _can_drop_at_cell(target_cell: Vector2i) -> bool:
 func _on_drag_started() -> void:
 	_previous_socket = current_socket
 	_pending_socket = null
-	if current_socket and is_instance_valid(current_socket):
-		current_socket.set_plugin(null)
-		current_socket = null
+	_detach_socket()
 
 
 func _on_drag_ended(success: bool) -> void:
 	if success and _pending_socket and is_instance_valid(_pending_socket):
-		current_socket = _pending_socket
-		current_socket.set_plugin(get_parent())
+		_attach_socket(_pending_socket)
 	elif _previous_socket and is_instance_valid(_previous_socket):
-		current_socket = _previous_socket
-		current_socket.set_plugin(get_parent())
+		_attach_socket(_previous_socket)
 
 	_previous_socket = null
 	_pending_socket = null

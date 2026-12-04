@@ -31,6 +31,7 @@ var upgrades: Array[TurretUpgradeResource] = []
 var _fire_timer: float = 0.0
 var _base_max_hp: float = 100.0
 var _detection_circle: CircleShape2D = null
+var _is_powered: bool = false
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
@@ -49,13 +50,8 @@ func _ready() -> void:
 
 	if targetable:
 		targetable.target_kind = TargetableComponent.TargetKind.TURRET
-		targetable.set_targetable(true)
-	if hurtbox:
-		hurtbox.set_active(true)
-		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	if health:
 		_base_max_hp = health.max_hp
-		health.died.connect(_on_died)
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
 	if detection_area:
@@ -70,6 +66,13 @@ func _ready() -> void:
 			upgrade_handler.base_range = _detection_circle.radius
 		upgrade_handler.stats_changed.connect(_on_upgrade_stats_changed)
 		upgrade_handler.heal_requested.connect(_on_heal_requested)
+
+	var mount: SocketMountComponent = socket_mount_component if socket_mount_component else get_node_or_null("SocketMountComponent") as SocketMountComponent
+	if mount:
+		mount.power_changed.connect(_on_power_changed)
+		_on_power_changed(mount.is_powered)
+	else:
+		_on_power_changed(false)
 
 
 ## Purpose: open (or close) the upgrade panel for this turret.
@@ -92,8 +95,16 @@ func _on_drag_started() -> void:
 func _on_hurtbox_damaged(amount: int) -> void:
 	if upgrade_handler != null and upgrade_handler.should_deflect_incoming_hit(amount):
 		return
-	if health:
-		health.damage(float(amount))
+	take_damage(float(amount))
+
+
+func _on_power_changed(powered: bool) -> void:
+	_is_powered = powered
+	if targetable:
+		targetable.set_targetable(powered)
+	if hurtbox:
+		hurtbox.set_active(powered)
+	modulate = Color.WHITE if powered else Color(0.65, 0.65, 0.65, 1.0)
 
 
 ## Purpose: remove the turret when its HP reaches 0.
@@ -121,6 +132,8 @@ func _get_tooltip_stats() -> Dictionary:
 ## Triggered by: Godot, every frame.
 ## Mutates: _fire_timer; calls _shoot() when targeting.current_target is valid.
 func _process(delta: float) -> void:
+	if not _is_powered:
+		return
 	if targeting == null or targeting.current_target == null or not is_instance_valid(targeting.current_target):
 		return
 
@@ -139,11 +152,10 @@ func _process(delta: float) -> void:
 ## Purpose: total damage per shot (base + upgrade bonuses, minimum 0).
 ## Triggered by: _shoot(), _get_tooltip_stats().
 ## Mutates: nothing.
-func get_damage(bullet: Bullet = null) -> float:
-	var bullet_base_damage = 1
-	if bullet:
-		bullet_base_damage = bullet.damage
-	var total : float = base_damage + bullet_base_damage
+func get_damage(_bullet: Bullet = null) -> float:
+	if upgrade_handler != null:
+		return upgrade_handler.get_damage()
+	var total := base_damage
 	for upgrade in upgrades:
 		total += upgrade.damage_bonus
 	return maxf(total, 0.0)
