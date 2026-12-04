@@ -1,4 +1,4 @@
-class_name BasicTurret extends Node2D
+class_name BasicTurret extends Plugins
 ## General-purpose turret whose stats and projectiles are modified by TurretUpgradeData plugins.
 
 signal upgrades_changed
@@ -34,8 +34,6 @@ var _detection_circle: CircleShape2D = null
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
-@onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
-@onready var health: Health = $Health if has_node("Health") else null
 
 
 ## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health).
@@ -142,10 +140,11 @@ func _process(delta: float) -> void:
 ## Purpose: total damage per shot (base + upgrade bonuses, minimum 0).
 ## Triggered by: _shoot(), _get_tooltip_stats().
 ## Mutates: nothing.
-func get_damage() -> float:
-	if upgrade_handler != null:
-		return upgrade_handler.get_damage()
-	var total := base_damage
+func get_damage(bullet: Bullet = null) -> float:
+	var bullet_base_damage = 1
+	if bullet:
+		bullet_base_damage = bullet.damage
+	var total : float = base_damage + bullet_base_damage
 	for upgrade in upgrades:
 		total += upgrade.damage_bonus
 	return maxf(total, 0.0)

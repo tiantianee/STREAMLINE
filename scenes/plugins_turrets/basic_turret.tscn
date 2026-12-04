@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://dgluad4xxhnpb"]
 
-[ext_resource type="Script" uid="uid://d2iewm787a3ur" path="res://scenes/turrets/basic_turret.gd" id="1_wed6f"]
-[ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="1_xwn2t"]
-[ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="2_doav4"]
-[ext_resource type="PackedScene" uid="uid://chuyuhbadksdh" path="res://scenes/turrets/bullets/basic_bullet.tscn" id="2_r7a5y"]
-[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="4_r7a5y"]
-[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="5_etjm2"]
-[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_4tt8t"]
-[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_yr75f"]
-[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_qxbvm"]
-[ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_smnt"]
-[ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="10_icomp"]
-[ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="13_qxbvm"]
-[ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="14_xd61g"]
-[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="15_wbs8w"]
-[ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_f6hkm"]
-[ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_amiuh"]
-[ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_38t1c"]
-[ext_resource type="Script" path="res://core/upgrade/upgrade_handler_component.gd" id="19_upghandler"]
+[ext_resource type="Script" uid="uid://d2iewm787a3ur" path="res://scenes/plugins_turrets/basic_turret.gd" id="1_xbowg"]
+[ext_resource type="PackedScene" uid="uid://chuyuhbadksdh" path="res://scenes/plugins_turrets/bullets/basic_bullet.tscn" id="2_btamf"]
+[ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="3_tvija"]
+[ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="4_4m5t0"]
+[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="5_flwlu"]
+[ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="6_h1bad"]
+[ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="7_7mtnq"]
+[ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="8_ynq4f"]
+[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="9_ye7if"]
+[ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="10_iqcnx"]
+[ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="11_20iay"]
+[ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="12_bf8c8"]
+[ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="13_q6n4b"]
+[ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="14_t32sm"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="15_2n1tb"]
+[ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_hx3l8"]
+[ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_30b6h"]
+[ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_ujpv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -26,7 +26,7 @@ size = Vector2(35, 35)
 size = Vector2(34, 36)
 
 [sub_resource type="Resource" id="Resource_4kxuq"]
-script = ExtResource("17_amiuh")
+script = ExtResource("17_30b6h")
 allowed_kinds = Array[int]([3])
 metadata/_custom_type_script = "uid://dola07fl5w0at"
 
@@ -35,18 +35,18 @@ radius = 175.18275
 
 [node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler")]
 z_index = 1
-script = ExtResource("1_wed6f")
-default_bullet_scene = ExtResource("2_r7a5y")
+script = ExtResource("1_xbowg")
+default_bullet_scene = ExtResource("2_btamf")
 targeting = NodePath("TargetingComponent")
 detection_area = NodePath("DetectionArea")
 upgrade_handler = NodePath("UpgradeHandlerComponent")
 
 [node name="GridBody" type="Node" parent="." unique_id=1234369890]
-script = ExtResource("1_xwn2t")
+script = ExtResource("3_tvija")
 metadata/_custom_type_script = "uid://b1dkd1j46dccb"
 
 [node name="TooltipComponent" type="Node" parent="." unique_id=1147342980]
-script = ExtResource("2_doav4")
+script = ExtResource("4_4m5t0")
 title = "Basic Turret"
 description = "A general-purpose turret."
 debug_mode = true
@@ -58,14 +58,14 @@ offset_left = -16.0
 offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
-texture = ExtResource("4_r7a5y")
+texture = ExtResource("5_flwlu")
 patch_margin_left = 8
 patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
 [node name="DraggableBody" type="Node" parent="." unique_id=1758267989 node_paths=PackedStringArray("progress_bar")]
-script = ExtResource("5_etjm2")
+script = ExtResource("6_h1bad")
 progress_bar = NodePath("TextureProgressBar")
 metadata/_custom_type_script = "uid://da0kindlc3nrm"
 
@@ -75,24 +75,32 @@ offset_top = 35.0
 offset_right = 22.0
 offset_bottom = 67.0
 fill_mode = 4
-texture_under = ExtResource("6_4tt8t")
-texture_progress = ExtResource("7_yr75f")
+texture_under = ExtResource("7_7mtnq")
+texture_progress = ExtResource("8_ynq4f")
 
 [node name="Health" type="Node" parent="." unique_id=1009980641]
-script = ExtResource("8_qxbvm")
+script = ExtResource("9_ye7if")
 
 [node name="SocketMountComponent" type="Node" parent="." unique_id=1892604673]
-script = ExtResource("9_smnt")
+script = ExtResource("10_iqcnx")
 
 [node name="InteractComponent" type="Node" parent="." unique_id=487983538 node_paths=PackedStringArray("target_component")]
-script = ExtResource("10_icomp")
+script = ExtResource("11_20iay")
 input_action = &"click"
 target_component = NodePath("..")
+
+[node name="UpgradePanel" type="PanelContainer" parent="." unique_id=1137977008]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_bf8c8")
+default_max_slots = null
+slot_scene = null
+metadata/_custom_type_script = "uid://bq34dio5s6747"
 
 [node name="TargetableComponent" type="Area2D" parent="." unique_id=196832330]
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("13_qxbvm")
+script = ExtResource("13_q6n4b")
 metadata/_custom_type_script = "uid://cb2xpjwlhx62"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TargetableComponent" unique_id=813087090]
@@ -102,7 +110,7 @@ shape = SubResource("RectangleShape2D_4kxuq")
 [node name="Hurtbox" type="Area2D" parent="." unique_id=876932760]
 collision_layer = 4
 collision_mask = 0
-script = ExtResource("14_xd61g")
+script = ExtResource("14_t32sm")
 metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2063743005]
@@ -113,20 +121,20 @@ offset_left = -20.0
 offset_top = -34.0
 offset_right = 20.0
 offset_bottom = -18.0
-script = ExtResource("15_wbs8w")
+script = ExtResource("15_2n1tb")
 health_component = NodePath("../Health")
 hide_when_full = true
 metadata/_custom_type_script = "uid://b5nqsjrkjunwm"
 
 [node name="TargetingComponent" type="Node" parent="." unique_id=1872784288]
-script = ExtResource("16_f6hkm")
+script = ExtResource("16_hx3l8")
 strategy = SubResource("Resource_4kxuq")
 metadata/_custom_type_script = "uid://dfi3ytsqhnvcn"
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=502956571]
 collision_layer = 0
 collision_mask = 8
-script = ExtResource("18_38t1c")
+script = ExtResource("18_ujpv2")
 metadata/_custom_type_script = "uid://d14bst0ruh80k"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1273801189]

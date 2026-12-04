@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="TurretUpgradeData" format=3 uid="uid://2f8d87ron10f"]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://2f8d87ron10f"]
 
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_h77ka"]
 [ext_resource type="Texture2D" uid="uid://coj46qdbxp2e0" path="res://icon.svg" id="1_skh7h"]

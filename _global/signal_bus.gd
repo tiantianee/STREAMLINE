@@ -29,8 +29,9 @@ signal interactable_focused(interactable: Node)
 signal interactable_unfocused(interactable: Node)
 #endregion
 
-#region Turret
+#region Plugins and Turrets
 signal turret_upgrades_changed(turret: Node)
+signal shield_coverage_changed(shield_plugin: Node)
 #endregion
 
 #region Upgrade
@@ -44,6 +45,7 @@ signal shop_buy_requested(purchasable: PurchasableResource)
 signal shop_opened
 signal shop_closed
 signal shop_item_purchased(purchasable: PurchasableResource)
+
 #region Waves
 signal wave_started(wave: int)
 signal wave_ended(wave: int)
