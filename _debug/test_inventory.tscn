@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://_debug/test_inventory.gd" id="1_driver"]
+[ext_resource type="Script" uid="uid://up7d0hv72axw" path="res://core/terminal/grid_world.gd" id="2_grid"]
+[ext_resource type="Script" uid="uid://didl6gsdj1jog" path="res://core/terminal/PowerNetwork.gd" id="3_pwnet"]
+[ext_resource type="Script" path="res://core/inventory/build_inventory.gd" id="4_binv"]
+[ext_resource type="Script" path="res://core/inventory/build_controller.gd" id="5_bctrl"]
+[ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="6_core"]
+[ext_resource type="PackedScene" uid="uid://b5sgp66l4uyrk" path="res://scenes/ui/inventory/inventory.tscn" id="7_invui"]
+[ext_resource type="Resource" path="res://data/inventory_items/terminal_1x1_item.tres" id="8_t1"]
+[ext_resource type="Resource" path="res://data/inventory_items/terminal_2x2_item.tres" id="9_t2"]
+[ext_resource type="Resource" path="res://data/inventory_items/terminal_random_item.tres" id="10_trand"]
+[ext_resource type="Resource" path="res://data/inventory_items/basic_turret_item.tres" id="11_tur"]
+[ext_resource type="Resource" path="res://data/inventory_items/wire_item.tres" id="12_wire"]
+[ext_resource type="Resource" path="res://data/inventory_items/lever_item.tres" id="13_lever"]
+
+[node name="TestInventory" type="Node2D"]
+script = ExtResource("1_driver")
+
+[node name="GridWorld" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_grid")
+
+[node name="PowerNetwork" type="Node" parent="." node_paths=PackedStringArray("grid_world")]
+script = ExtResource("3_pwnet")
+grid_world = NodePath("../GridWorld")
+
+[node name="BuildInventory" type="Node" parent="."]
+script = ExtResource("4_binv")
+items = Array[Resource]([ExtResource("8_t1"), ExtResource("9_t2"), ExtResource("10_trand"), ExtResource("10_trand"), ExtResource("11_tur"), ExtResource("11_tur"), ExtResource("12_wire"), ExtResource("12_wire"), ExtResource("12_wire"), ExtResource("12_wire"), ExtResource("13_lever"), ExtResource("13_lever")])
+
+[node name="BuildController" type="Node" parent="." node_paths=PackedStringArray("inventory", "spawn_parent")]
+script = ExtResource("5_bctrl")
+inventory = NodePath("../BuildInventory")
+spawn_parent = NodePath("../Entities")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Core" parent="Entities" instance=ExtResource("6_core")]
+unique_name_in_owner = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Inventory" parent="HUD" node_paths=PackedStringArray("inventory") instance=ExtResource("7_invui")]
+inventory = NodePath("../../BuildInventory")

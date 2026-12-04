@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="3_scene"]
+[ext_resource type="Resource" uid="uid://cf7tvmlkha7rm" path="res://data/terminals/terminal_3x3.tres" id="4_tdata"]
+
+[resource]
+script = ExtResource("1_invitem")
+id = &"terminal_3x3"
+display_name = "Terminal 3x3"
+category = 0
+stackable = false
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")
+terminal_data = ExtResource("4_tdata")

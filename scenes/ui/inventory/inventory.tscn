@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5sgp66l4uyrk"]
 
-[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="1_3bwaq"]
+[ext_resource type="Script" path="res://scenes/ui/inventory/inventory.gd" id="1_invui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory/inventory_card.tscn" id="2_card"]
 
 [node name="Inventory" type="Control" unique_id=1733049768]
 layout_mode = 3
@@ -9,34 +10,40 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_invui")
+card_scene = ExtResource("2_card")
 
-[node name="Control" type="Control" parent="." unique_id=2050719754]
+[node name="TerminalContainer" type="Control" parent="." unique_id=2050719754]
 anchors_preset = 0
 offset_left = 238.0
 offset_top = 507.0
 offset_right = 1015.0
 offset_bottom = 714.0
+mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2113555445]
+[node name="ScrollContainer" type="ScrollContainer" parent="TerminalContainer" unique_id=232136899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CardContainer" type="HBoxContainer" parent="TerminalContainer/ScrollContainer" unique_id=365241054]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Hotbar" type="HBoxContainer" parent="." unique_id=2113555445]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 399.0
-offset_top = 438.0
+offset_top = 428.0
 offset_right = 822.0
-offset_bottom = 470.0
+offset_bottom = 484.0
+mouse_filter = 2
+theme_override_constants/separation = 8
 alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=557956963]
-layout_mode = 2
-texture = ExtResource("1_3bwaq")
-
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1098325690]
-layout_mode = 2
-texture = ExtResource("1_3bwaq")
-
-[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=455351922]
-layout_mode = 2
-texture = ExtResource("1_3bwaq")
-
-[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=445035221]
-layout_mode = 2
-texture = ExtResource("1_3bwaq")

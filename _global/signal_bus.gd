@@ -56,6 +56,11 @@ signal wave_state_changed(state: int)
 signal core_died(is_main: bool, max_health: int)
 #endregion
 
+#region Inventory
+signal card_pressed(item: Resource)
+signal inventory_changed
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion
