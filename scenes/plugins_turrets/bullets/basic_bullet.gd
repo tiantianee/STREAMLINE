@@ -43,12 +43,6 @@ func _on_hit(target: Node) -> void:
 	if target is Bullet:
 		return
 
-	# Look for a Health node on the hit object or its parent
-	var health := target.get_node_or_null("Health")
-	if not health and target.get_parent():
-		health = target.get_parent().get_node_or_null("Health")
-
-	# Assumes Health has a take_damage() method — will be updated once health.gd is shared.
-	if health and health.has_method("take_damage"):
-		health.take_damage(damage)
+	if target is Hurtbox:
+		target.receive_hit(maxi(roundi(damage), 1))
 		queue_free()

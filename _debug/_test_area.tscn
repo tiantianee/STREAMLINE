@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="10_stfs6"]
 [ext_resource type="Resource" uid="uid://dgs2ecahyomve" path="res://data/upgrades/basic_upgrade.tres" id="11_ujkjp"]
 [ext_resource type="Script" uid="uid://cwf6c15blcgg0" path="res://core/shop_and_currency/currency_component.gd" id="12_ujkjp"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic_chase.tscn" id="14_q86w2"]
+[ext_resource type="PackedScene" uid="uid://bc41h7wopeicw" path="res://scenes/enemy/enemy_basic_chase.tscn" id="14_q86w2"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="16_fltx3"]
 
 [node name="TestArea" type="Node2D" unique_id=1049191294]
@@ -25,7 +25,7 @@ position = Vector2(80, 120)
 position = Vector2(80, 168)
 
 [node name="Core" parent="." unique_id=1690960248 instance=ExtResource("2_r6d8w")]
-position = Vector2(120, 260)
+position = Vector2(632, 548)
 
 [node name="GridWorld" type="Node2D" parent="." unique_id=678496618]
 script = ExtResource("1_m5x1s")
@@ -56,7 +56,6 @@ drop = 2
 position = Vector2(133, 182)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=809428398]
-visible = false
 
 [node name="ShopUI" parent="CanvasLayer" unique_id=655061307 node_paths=PackedStringArray("currency_component", "upgrade_inventory") instance=ExtResource("7_q86w2")]
 shop_folder = "res://data/purchasables"

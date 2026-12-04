@@ -1,4 +1,4 @@
-class_name BasicTurret extends Node2D
+class_name BasicTurret extends Plugins
 ## General-purpose turret whose stats and projectiles are modified by TurretUpgradeData plugins.
 
 signal upgrades_changed
@@ -122,8 +122,11 @@ func _process(delta: float) -> void:
 ## Purpose: total damage per shot (base + upgrade bonuses, minimum 0).
 ## Triggered by: _shoot(), _get_tooltip_stats().
 ## Mutates: nothing.
-func get_damage() -> float:
-	var total := base_damage
+func get_damage(bullet: Bullet = null) -> float:
+	var bullet_base_damage = 1
+	if bullet:
+		bullet_base_damage = bullet.damage
+	var total : float = base_damage + bullet_base_damage
 	for upgrade in upgrades:
 		total += upgrade.damage_bonus
 	return maxf(total, 0.0)
@@ -203,7 +206,7 @@ func _shoot() -> void:
 
 	var dir := _get_target_direction()
 	if bullet.has_method("setup"):
-		bullet.setup(get_damage(), dir)
+		bullet.setup(get_damage(bullet), dir)
 
 
 ## Purpose: compute the normalized firing direction toward the current target.

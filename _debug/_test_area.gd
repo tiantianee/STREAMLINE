@@ -3,7 +3,7 @@ extends Node2D
 #Preloading the terminal scene and the terminal resource data
 const TERMINAL_SCENE := preload("res://scenes/player/terminal.tscn")
 const DATA_2X2 := preload("res://data/terminals/terminal_2x2.tres")
-const TURRET_SCENE := preload("res://scenes/turrets/basic_turret.tscn")
+const TURRET_SCENE := preload("uid://dgluad4xxhnpb")
 @onready var upgrade_panel = $%UpgradePanel
 @onready var currency_component = $%CurrencyComponent
 
