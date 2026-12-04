@@ -36,10 +36,11 @@ var _detection_circle: CircleShape2D = null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
 
 
-## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health).
+## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health) and base plugin shield detection.
 ## Triggered by: Godot, once, when the turret enters the scene tree.
-## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); hurtbox (active on).
+## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); delegates hurtbox/health/shield_detector to super._ready().
 func _ready() -> void:
+	super._ready()
 	if tooltip:
 		tooltip.stats_provider = _get_tooltip_stats
 	if has_node("DraggableBody"):
@@ -96,14 +97,12 @@ func _on_hurtbox_damaged(amount: int) -> void:
 
 
 ## Purpose: remove the turret when its HP reaches 0.
-## Triggered by: Health.died.
-## Mutates: targetable (off), hurtbox (off), then frees the turret.
+## Triggered by: Health.died (connected in Plugins._ready()).
+## Mutates: targetable (off), then delegates hurtbox cleanup and queue_free() to super._on_died().
 func _on_died() -> void:
 	if targetable:
 		targetable.set_targetable(false)
-	if hurtbox:
-		hurtbox.set_active(false)
-	queue_free()
+	super._on_died()
 
 
 ## Purpose: give the tooltip the turret's damage and interval text.

@@ -134,6 +134,8 @@ func _rebuild_equipment_slots() -> void:
 		slot.upgrade_dropped.connect(_on_equipment_slot_dropped)
 
 
+## Caller: bind_target(), _ready(), _on_target_upgrades_changed() (upgrade_panel.gd).
+## Mutates: title_label.text, damage_label.text, reload_label.text.
 func _refresh_stats() -> void:
 	if target == null:
 		title_label.text = "No Target"
@@ -142,6 +144,12 @@ func _refresh_stats() -> void:
 		return
 
 	title_label.text = target.name
+	if target is ShieldPlugin:
+		var shield := target as ShieldPlugin
+		damage_label.text = "Shield: %.1f" % shield.get_shield_protection()
+		reload_label.text = "Recharge: %.2fs" % shield.get_interval()
+		return
+
 	if target.has_method("get_damage"):
 		damage_label.text = "Damage: %.1f" % target.get_damage()
 	if target.has_method("get_interval"):
