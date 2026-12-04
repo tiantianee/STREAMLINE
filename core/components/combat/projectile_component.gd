@@ -13,14 +13,21 @@ signal fired
 
 var _target: Node2D = null
 var _timer: Timer = null
+var _interval_multiplier: float = 1.0
 
 
 func _ready() -> void:
 	_timer = Timer.new()
 	_timer.one_shot = false
-	_timer.wait_time = fire_interval
+	_timer.wait_time = fire_interval * _interval_multiplier
 	_timer.timeout.connect(_fire)
 	add_child(_timer)
+
+
+func set_interval_multiplier(multiplier: float) -> void:
+	_interval_multiplier = maxf(multiplier, 0.1)
+	if _timer != null:
+		_timer.wait_time = fire_interval * _interval_multiplier
 
 
 func start_firing(target: Node2D) -> void:
@@ -28,7 +35,7 @@ func start_firing(target: Node2D) -> void:
 	if fire_immediately and _timer.is_stopped():
 		call_deferred(&"_fire")
 	if _timer.is_stopped():
-		_timer.start(fire_interval)
+		_timer.start(fire_interval * _interval_multiplier)
 
 
 func stop_firing() -> void:

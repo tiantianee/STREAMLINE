@@ -11,13 +11,13 @@
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_qxbvm"]
 [ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_smnt"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="10_icomp"]
-[ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="11_4tt8t"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="13_qxbvm"]
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="14_xd61g"]
 [ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="15_wbs8w"]
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_f6hkm"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_amiuh"]
 [ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_38t1c"]
+[ext_resource type="Script" path="res://core/upgrade/upgrade_handler_component.gd" id="19_upghandler"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -33,12 +33,13 @@ metadata/_custom_type_script = "uid://dola07fl5w0at"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 radius = 175.18275
 
-[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area")]
+[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler")]
 z_index = 1
 script = ExtResource("1_wed6f")
 default_bullet_scene = ExtResource("2_r7a5y")
 targeting = NodePath("TargetingComponent")
 detection_area = NodePath("DetectionArea")
+upgrade_handler = NodePath("UpgradeHandlerComponent")
 
 [node name="GridBody" type="Node" parent="." unique_id=1234369890]
 script = ExtResource("1_xwn2t")
@@ -88,14 +89,6 @@ script = ExtResource("10_icomp")
 input_action = &"click"
 target_component = NodePath("..")
 
-[node name="UpgradePanel" type="PanelContainer" parent="." unique_id=1137977008]
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("11_4tt8t")
-default_max_slots = null
-slot_scene = null
-metadata/_custom_type_script = "uid://bq34dio5s6747"
-
 [node name="TargetableComponent" type="Area2D" parent="." unique_id=196832330]
 collision_layer = 4
 collision_mask = 0
@@ -138,3 +131,6 @@ metadata/_custom_type_script = "uid://d14bst0ruh80k"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1273801189]
 shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="UpgradeHandlerComponent" type="Node" parent="."]
+script = ExtResource("19_upghandler")

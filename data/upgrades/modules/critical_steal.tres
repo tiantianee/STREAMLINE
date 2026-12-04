@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Script" path="res://core/upgrade/effects/lifesteal_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+heal_percent = 0.1
+crit_only = true
+
+[resource]
+script = ExtResource("1_upg")
+id = &"critical_steal"
+display_name = "Critical Steal"
+description = "Health: -35, Crit-chance: +10%. Each critical hit heals 10% of damage dealt."
+health_bonus = -35.0
+crit_chance_bonus = 0.1
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

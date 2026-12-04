@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"pump_action_module"
+display_name = "Pump Action Module"
+description = "Fire-rate: +3s, Damage: +150, Range fixed to 30. Max 1 weapon module. Incompatible with AP/HP Round."
+damage_bonus = 150.0
+interval_reduction = -3.0
+range_override = 30.0
+exclusive_group = &"weapon_core"
+incompatible_ids = Array[StringName]([&"ap_round", &"hp_round"])

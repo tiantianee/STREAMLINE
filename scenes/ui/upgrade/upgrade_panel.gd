@@ -204,11 +204,13 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) 
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
 		return
-	# Move the upgrade from inventory onto the target.
-	if inventory:
-		inventory.remove_upgrade_at(inv_index)
+	# Move the upgrade from inventory onto the target only if accepted.
 	if target.has_method("add_upgrade"):
-		target.add_upgrade(upgrade)
+		var accepted = target.add_upgrade(upgrade)
+		if accepted == false:
+			return
+		if inventory:
+			inventory.remove_upgrade_at(inv_index)
 
 
 func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
@@ -218,7 +220,9 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResourc
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
 		return
-	if inventory:
-		inventory.remove_upgrade_at(source_index)
 	if target.has_method("add_upgrade"):
-		target.add_upgrade(upgrade)
+		var accepted = target.add_upgrade(upgrade)
+		if accepted == false:
+			return
+		if inventory:
+			inventory.remove_upgrade_at(source_index)

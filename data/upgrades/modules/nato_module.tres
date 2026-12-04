@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"nato_module"
+display_name = "NATO Module"
+description = "Fire-rate fixed to 0.02s, Damage: +60, Range: +20. Max 1 weapon module."
+damage_bonus = 60.0
+radius = 20.0
+interval_override = 0.02
+exclusive_group = &"weapon_core"
