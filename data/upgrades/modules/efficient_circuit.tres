@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"efficient_circuit"
+display_name = "Efficient Circuit"
+description = "Health: +10, Fire-rate: -0.3s"
+interval_reduction = 0.3
+health_bonus = 10.0

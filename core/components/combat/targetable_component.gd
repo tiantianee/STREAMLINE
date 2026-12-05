@@ -11,8 +11,10 @@ enum TargetKind {
 }
 
 signal targetability_changed(is_targetable: bool)
+signal fire_rate_modifier_changed(source_id: int, multiplier: float)
 
 @export var target_kind: TargetKind = TargetKind.TURRET
+@export var is_armored: bool = false
 @export var is_targetable: bool = true:
 	set(value):
 		if is_targetable == value:
@@ -33,3 +35,11 @@ func _exit_tree() -> void:
 
 func set_targetable(value: bool) -> void:
 	is_targetable = value
+
+
+func set_fire_rate_modifier(source_id: int, multiplier: float) -> void:
+	fire_rate_modifier_changed.emit(source_id, multiplier)
+
+
+func clear_fire_rate_modifier(source_id: int) -> void:
+	fire_rate_modifier_changed.emit(source_id, 1.0)

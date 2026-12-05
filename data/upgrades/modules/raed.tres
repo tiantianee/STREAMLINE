@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"raed"
+display_name = "RAED"
+description = "Crit-chance: +15%, Fire-rate: +0.15s"
+interval_reduction = -0.15
+crit_chance_bonus = 0.15

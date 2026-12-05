@@ -46,6 +46,7 @@ script = ExtResource("9_hlth")
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("9_tn0a7")
+target_kind = 0
 metadata/_custom_type_script = "uid://cb2xpjwlhx62"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TargetableComponent" unique_id=745325143]

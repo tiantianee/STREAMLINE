@@ -12,6 +12,8 @@ signal died(enemy: Enemy)
 @export var projectile: ProjectileComponent
 @export var hurtbox: Hurtbox
 @export var detection_area: Area2D
+@export var status_effects: StatusEffectComponent
+@export var targetable: TargetableComponent
 
 @export_group("Initial Goal")
 @export var primary_target: TargetableComponent
@@ -28,6 +30,15 @@ func _ready() -> void:
 	if _can_take_damage:
 		hurtbox.damaged.connect(health.apply_damage)
 		health.died.connect(_on_died)
+
+	if status_effects != null:
+		if _can_take_damage:
+			hurtbox.dot_received.connect(status_effects.apply_dot)
+			status_effects.dot_tick.connect(health.apply_damage)
+		if targetable != null:
+			targetable.fire_rate_modifier_changed.connect(status_effects.set_fire_rate_modifier)
+		if _can_shoot:
+			status_effects.fire_rate_multiplier_changed.connect(projectile.set_interval_multiplier)
 
 	if _can_target:
 		targeting.bind(detection_area, self)

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://chuyuhbadksdh"]
 
 [ext_resource type="Texture2D" uid="uid://caagp0wn1aykb" path="res://assets/texture/bullet_placeholder.png" id="1_8akwh"]
-[ext_resource type="Script" uid="uid://bvsv1uvi5fuvk" path="res://scenes/turrets/bullets/basic_bullet.gd" id="1_ry6tn"]
+[ext_resource type="Script" uid="uid://bvsv1uvi5fuvk" path="res://scenes/plugins_turrets/bullets/basic_bullet.gd" id="1_ry6tn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 
 [node name="BasicBullet" type="Area2D" unique_id=365967604]
+collision_layer = 8
 collision_mask = 8
 script = ExtResource("1_ry6tn")
 

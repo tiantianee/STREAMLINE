@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"environment_data"
+display_name = "Environment Data"
+description = "Range: +20, Damage: +2"
+damage_bonus = 2.0
+radius = 20.0

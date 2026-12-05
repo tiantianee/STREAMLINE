@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"copper_plate"
+display_name = "Copper Plate"
+description = "Health: +15"
+health_bonus = 15.0

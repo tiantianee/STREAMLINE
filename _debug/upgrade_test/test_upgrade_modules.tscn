@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://_debug/upgrade_test/test_upgrade_modules.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/turrets/basic_turret.tscn" id="2_turret"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic_chase.tscn" id="3_enemy"]
+[ext_resource type="Script" path="res://core/components/combat/targetable_component.gd" id="4_targetable"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_goal"]
+radius = 16.0
+
+[node name="TestUpgradeModules" type="Node2D" node_paths=PackedStringArray("results_label", "live_turret", "live_enemy", "live_status_label")]
+script = ExtResource("1_test")
+results_label = NodePath("ResultsLabel")
+live_turret = NodePath("BasicTurret")
+live_enemy = NodePath("EnemyBasicChase")
+live_status_label = NodePath("LiveStatusLabel")
+
+[node name="ResultsLabel" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="LiveStatusLabel" type="Label" parent="."]
+offset_left = 680.0
+offset_top = 16.0
+offset_right = 1260.0
+offset_bottom = 96.0
+
+[node name="BasicTurret" parent="." instance=ExtResource("2_turret")]
+position = Vector2(920, 420)
+
+[node name="EnemyBasicChase" parent="." node_paths=PackedStringArray("primary_target") instance=ExtResource("3_enemy")]
+position = Vector2(720, 420)
+primary_target = NodePath("../GoalMarker/TargetableComponent")
+
+[node name="GoalMarker" type="Node2D" parent="."]
+position = Vector2(1080, 420)
+
+[node name="TargetableComponent" type="Area2D" parent="GoalMarker"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_targetable")
+target_kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalMarker/TargetableComponent"]
+shape = SubResource("CircleShape2D_goal")

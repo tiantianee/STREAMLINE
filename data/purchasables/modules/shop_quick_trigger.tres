@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PurchasableResource" format=3]
+
+[ext_resource type="Script" path="res://data/purchasables/purchasable_resources.gd" id="1_purch"]
+[ext_resource type="Resource" path="res://data/upgrades/modules/quick_trigger.tres" id="2_item"]
+
+[resource]
+script = ExtResource("1_purch")
+item = ExtResource("2_item")
+price = 2300.0
+category = 4
+max_availability = 2

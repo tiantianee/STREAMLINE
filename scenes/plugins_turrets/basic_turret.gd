@@ -1,4 +1,4 @@
-class_name BasicTurret extends Node2D
+class_name BasicTurret extends Plugins
 ## General-purpose turret whose stats and projectiles are modified by TurretUpgradeData plugins.
 
 signal upgrades_changed
@@ -23,22 +23,25 @@ enum TargetPriority {
 @export var target_priority: TargetPriority = TargetPriority.STRONGEST
 @export var targeting: TargetingComponent
 @export var detection_area: Area2D
+@export var upgrade_handler: UpgradeHandlerComponent
 
-## Currently equipped upgrade resources (newest at the end of the array).
+## Currently equipped upgrade resources (mirrored from upgrade_handler for UI compatibility).
 var upgrades: Array[TurretUpgradeResource] = []
 
 var _fire_timer: float = 0.0
+var _base_max_hp: float = 100.0
+var _detection_circle: CircleShape2D = null
+var _is_powered: bool = false
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
-@onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
-@onready var health: Health = $Health if has_node("Health") else null
 
 
-## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health).
+## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health) and base plugin shield detection.
 ## Triggered by: Godot, once, when the turret enters the scene tree.
-## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); hurtbox (active on).
+## Mutates: tooltip.stats_provider; targetable (kind = TURRET, targetable on); delegates hurtbox/health/shield_detector to super._ready().
 func _ready() -> void:
+	super._ready()
 	if tooltip:
 		tooltip.stats_provider = _get_tooltip_stats
 	if has_node("DraggableBody"):
@@ -47,14 +50,29 @@ func _ready() -> void:
 
 	if targetable:
 		targetable.target_kind = TargetableComponent.TargetKind.TURRET
-		targetable.set_targetable(true)
-	if hurtbox:
-		hurtbox.set_active(true)
-		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	if health:
-		health.died.connect(_on_died)
+		_base_max_hp = health.max_hp
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
+	if detection_area:
+		_init_detection_circle()
+		detection_area.area_entered.connect(_on_detection_area_entered)
+		detection_area.area_exited.connect(_on_detection_area_exited)
+	if upgrade_handler:
+		upgrade_handler.base_damage = base_damage
+		upgrade_handler.base_interval = base_interval
+		upgrade_handler.max_slots = max_slots
+		if _detection_circle != null:
+			upgrade_handler.base_range = _detection_circle.radius
+		upgrade_handler.stats_changed.connect(_on_upgrade_stats_changed)
+		upgrade_handler.heal_requested.connect(_on_heal_requested)
+
+	var mount: SocketMountComponent = socket_mount_component if socket_mount_component else get_node_or_null("SocketMountComponent") as SocketMountComponent
+	if mount:
+		mount.power_changed.connect(_on_power_changed)
+		_on_power_changed(mount.is_powered)
+	else:
+		_on_power_changed(false)
 
 
 ## Purpose: open (or close) the upgrade panel for this turret.
@@ -75,19 +93,27 @@ func _on_drag_started() -> void:
 ## Triggered by: Hurtbox.damaged, when an enemy projectile hits the turret's Hurtbox.
 ## Mutates: health.hp (via health.damage).
 func _on_hurtbox_damaged(amount: int) -> void:
-	if health:
-		health.damage(float(amount))
+	if upgrade_handler != null and upgrade_handler.should_deflect_incoming_hit(amount):
+		return
+	take_damage(float(amount))
+
+
+func _on_power_changed(powered: bool) -> void:
+	_is_powered = powered
+	if targetable:
+		targetable.set_targetable(powered)
+	if hurtbox:
+		hurtbox.set_active(powered)
+	modulate = Color.WHITE if powered else Color(0.65, 0.65, 0.65, 1.0)
 
 
 ## Purpose: remove the turret when its HP reaches 0.
-## Triggered by: Health.died.
-## Mutates: targetable (off), hurtbox (off), then frees the turret.
+## Triggered by: Health.died (connected in Plugins._ready()).
+## Mutates: targetable (off), then delegates hurtbox cleanup and queue_free() to super._on_died().
 func _on_died() -> void:
 	if targetable:
 		targetable.set_targetable(false)
-	if hurtbox:
-		hurtbox.set_active(false)
-	queue_free()
+	super._on_died()
 
 
 ## Purpose: give the tooltip the turret's damage and interval text.
@@ -97,6 +123,8 @@ func _get_tooltip_stats() -> Dictionary:
 	return {
 		"Damage": "%.1f" % get_damage(),
 		"Interval": "%.2fs" % get_interval(),
+		"Range": "%.0f" % get_range(),
+		"Crit": "%.0f%%" % (get_crit_chance() * 100.0),
 	}
 
 
@@ -104,6 +132,8 @@ func _get_tooltip_stats() -> Dictionary:
 ## Triggered by: Godot, every frame.
 ## Mutates: _fire_timer; calls _shoot() when targeting.current_target is valid.
 func _process(delta: float) -> void:
+	if not _is_powered:
+		return
 	if targeting == null or targeting.current_target == null or not is_instance_valid(targeting.current_target):
 		return
 
@@ -122,27 +152,45 @@ func _process(delta: float) -> void:
 ## Purpose: total damage per shot (base + upgrade bonuses, minimum 0).
 ## Triggered by: _shoot(), _get_tooltip_stats().
 ## Mutates: nothing.
-func get_damage() -> float:
+func get_damage(_bullet: Bullet = null) -> float:
+	if upgrade_handler != null:
+		return upgrade_handler.get_damage()
 	var total := base_damage
 	for upgrade in upgrades:
 		total += upgrade.damage_bonus
 	return maxf(total, 0.0)
 
 
-## Purpose: seconds between shots (base minus upgrade reductions, minimum 0.05).
+## Purpose: seconds between shots (base minus upgrade reductions, minimum 0.02).
 ## Triggered by: _process(), _get_tooltip_stats().
 ## Mutates: nothing.
 func get_interval() -> float:
+	if upgrade_handler != null:
+		return upgrade_handler.get_interval()
 	var total := base_interval
 	for upgrade in upgrades:
 		total -= upgrade.interval_reduction
-	return maxf(total, 0.05)
+	return maxf(total, 0.02)
+
+
+func get_range() -> float:
+	if upgrade_handler != null:
+		return upgrade_handler.get_range()
+	return _detection_circle.radius if _detection_circle != null else 175.0
+
+
+func get_crit_chance() -> float:
+	if upgrade_handler != null:
+		return upgrade_handler.get_crit_chance()
+	return 0.0
 
 
 ## Purpose: choose the bullet scene (newest upgrade's, else the default).
 ## Triggered by: _shoot().
 ## Mutates: nothing.
 func get_active_bullet_scene() -> PackedScene:
+	if upgrade_handler != null:
+		return upgrade_handler.get_active_bullet_scene(default_bullet_scene)
 	for i in range(upgrades.size() - 1, -1, -1):
 		if upgrades[i].bullet_scene != null:
 			return upgrades[i].bullet_scene
@@ -153,23 +201,39 @@ func get_active_bullet_scene() -> PackedScene:
 # Upgrade Slot Management
 # ---------------------------------------------------------------------------
 
-## Purpose: equip an upgrade.
+## Purpose: equip an upgrade if compatible and slots allow.
 ## Triggered by: UpgradePanel (inventory slot click or drag-drop).
-## Mutates: upgrades (append); emits SignalBus.turret_upgrades_changed.
-func add_upgrade(upgrade: TurretUpgradeResource) -> void:
+## Mutates: upgrades; emits SignalBus.turret_upgrades_changed. Returns true on success.
+func add_upgrade(upgrade: TurretUpgradeResource) -> bool:
 	if not upgrade:
-		return
-	upgrades.append(upgrade)
+		return false
+	if upgrade_handler != null:
+		if not upgrade_handler.try_add_upgrade(upgrade):
+			return false
+		upgrades = upgrade_handler.equipped
+	else:
+		if upgrades.size() >= max_slots:
+			return false
+		upgrades.append(upgrade)
+	upgrades_changed.emit()
 	SignalBus.turret_upgrades_changed.emit(self)
+	return true
 
 
 ## Purpose: unequip the first upgrade with the given id.
-## Triggered by: nothing yet (unused).
+## Triggered by: external callers.
 ## Mutates: upgrades (remove); emits SignalBus.turret_upgrades_changed.
 func remove_upgrade_by_id(upgrade_id: StringName) -> void:
+	if upgrade_handler != null:
+		if upgrade_handler.remove_upgrade_by_id(upgrade_id):
+			upgrades = upgrade_handler.equipped
+			upgrades_changed.emit()
+			SignalBus.turret_upgrades_changed.emit(self)
+		return
 	for i in range(upgrades.size()):
 		if upgrades[i].id == upgrade_id:
 			upgrades.remove_at(i)
+			upgrades_changed.emit()
 			SignalBus.turret_upgrades_changed.emit(self)
 			return
 
@@ -178,8 +242,15 @@ func remove_upgrade_by_id(upgrade_id: StringName) -> void:
 ## Triggered by: UpgradePanel, when an equipment slot is clicked.
 ## Mutates: upgrades (remove); emits SignalBus.turret_upgrades_changed.
 func remove_upgrade_at(slot_index: int) -> void:
+	if upgrade_handler != null:
+		if upgrade_handler.remove_upgrade_at(slot_index) != null:
+			upgrades = upgrade_handler.equipped
+			upgrades_changed.emit()
+			SignalBus.turret_upgrades_changed.emit(self)
+		return
 	if slot_index >= 0 and slot_index < upgrades.size():
 		upgrades.remove_at(slot_index)
+		upgrades_changed.emit()
 		SignalBus.turret_upgrades_changed.emit(self)
 
 
@@ -195,6 +266,12 @@ func _shoot() -> void:
 	if not bullet_scene:
 		return
 
+	var shot_ctx: ShotContext = null
+	var shot_damage: float = get_damage()
+	if upgrade_handler != null:
+		shot_ctx = upgrade_handler.build_shot_context(targeting.current_target, global_position)
+		shot_damage = shot_ctx.damage
+
 	var bullet := bullet_scene.instantiate()
 	# Spawn in the turret's parent (e.g. the main level/world) so bullets don't move if the turret is dragged
 	var spawn_parent := get_parent() if get_parent() else self
@@ -202,8 +279,59 @@ func _shoot() -> void:
 	bullet.global_position = global_position
 
 	var dir := _get_target_direction()
-	if bullet.has_method("setup"):
-		bullet.setup(get_damage(), dir)
+	if bullet is Bullet:
+		var typed_bullet := bullet as Bullet
+		typed_bullet.hit_hurtbox.connect(_on_bullet_hit)
+		typed_bullet.setup(shot_damage, dir, shot_ctx)
+	elif bullet.has_method("setup"):
+		bullet.setup(shot_damage, dir)
+
+
+func _on_bullet_hit(hit_box: Hurtbox, shot_ctx: ShotContext) -> void:
+	if upgrade_handler != null:
+		upgrade_handler.notify_hit(hit_box, shot_ctx)
+
+
+func _on_upgrade_stats_changed(effective_range: float, health_bonus: float) -> void:
+	if _detection_circle != null:
+		_detection_circle.radius = effective_range
+	if health != null:
+		var old_max := health.max_hp
+		var new_max := maxf(_base_max_hp + health_bonus, 1.0)
+		health.max_hp = new_max
+		var delta := new_max - old_max
+		if delta > 0.0:
+			health.hp = minf(health.hp + delta, new_max)
+		else:
+			health.hp = clampf(health.hp, 1.0, new_max)
+		health.changed.emit(health.hp, health.max_hp)
+
+
+func _on_heal_requested(amount: float) -> void:
+	if health != null:
+		health.heal(amount)
+
+
+func _init_detection_circle() -> void:
+	var col := detection_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col != null and col.shape is CircleShape2D:
+		# Duplicate per turret instance so range upgrades never mutate sibling turrets.
+		col.shape = col.shape.duplicate()
+		_detection_circle = col.shape as CircleShape2D
+
+
+func _on_detection_area_entered(area: Area2D) -> void:
+	if upgrade_handler != null and area is TargetableComponent:
+		var targetable_area := area as TargetableComponent
+		if targetable_area.target_kind == TargetableComponent.TargetKind.ENEMY:
+			upgrade_handler.on_enemy_entered_range(targetable_area)
+
+
+func _on_detection_area_exited(area: Area2D) -> void:
+	if upgrade_handler != null and area is TargetableComponent:
+		var targetable_area := area as TargetableComponent
+		if targetable_area.target_kind == TargetableComponent.TargetKind.ENEMY:
+			upgrade_handler.on_enemy_exited_range(targetable_area)
 
 
 ## Purpose: compute the normalized firing direction toward the current target.

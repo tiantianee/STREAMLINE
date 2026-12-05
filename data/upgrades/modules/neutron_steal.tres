@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Script" path="res://core/upgrade/effects/lifesteal_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+heal_percent = 0.05
+crit_only = false
+
+[resource]
+script = ExtResource("1_upg")
+id = &"neutron_steal"
+display_name = "Neutron Steal"
+description = "Health: -15. Each bullet restores health equal to 5% of damage dealt."
+health_bonus = -15.0
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

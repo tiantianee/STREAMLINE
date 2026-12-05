@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Script" path="res://core/upgrade/effects/periodic_shot_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+shots_required = 5
+damage_multiplier = 1.5
+
+[resource]
+script = ExtResource("1_upg")
+id = &"overcharged_round"
+display_name = "Overcharged Round"
+description = "Damage: +5, Fire-rate: +1s. After 5 bullets, the next round deals 1.5x damage."
+damage_bonus = 5.0
+interval_reduction = -1.0
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

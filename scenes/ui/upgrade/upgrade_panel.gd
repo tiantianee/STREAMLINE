@@ -134,6 +134,8 @@ func _rebuild_equipment_slots() -> void:
 		slot.upgrade_dropped.connect(_on_equipment_slot_dropped)
 
 
+## Caller: bind_target(), _ready(), _on_target_upgrades_changed() (upgrade_panel.gd).
+## Mutates: title_label.text, damage_label.text, reload_label.text.
 func _refresh_stats() -> void:
 	if target == null:
 		title_label.text = "No Target"
@@ -142,6 +144,12 @@ func _refresh_stats() -> void:
 		return
 
 	title_label.text = target.name
+	if target is ShieldPlugin:
+		var shield := target as ShieldPlugin
+		damage_label.text = "Shield: %.1f" % shield.get_shield_protection()
+		reload_label.text = "Recharge: %.2fs" % shield.get_interval()
+		return
+
 	if target.has_method("get_damage"):
 		damage_label.text = "Damage: %.1f" % target.get_damage()
 	if target.has_method("get_interval"):
@@ -204,11 +212,13 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) 
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
 		return
-	# Move the upgrade from inventory onto the target.
-	if inventory:
-		inventory.remove_upgrade_at(inv_index)
+	# Move the upgrade from inventory onto the target only if accepted.
 	if target.has_method("add_upgrade"):
-		target.add_upgrade(upgrade)
+		var accepted = target.add_upgrade(upgrade)
+		if accepted == false:
+			return
+		if inventory:
+			inventory.remove_upgrade_at(inv_index)
 
 
 func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
@@ -218,7 +228,9 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResourc
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
 		return
-	if inventory:
-		inventory.remove_upgrade_at(source_index)
 	if target.has_method("add_upgrade"):
-		target.add_upgrade(upgrade)
+		var accepted = target.add_upgrade(upgrade)
+		if accepted == false:
+			return
+		if inventory:
+			inventory.remove_upgrade_at(source_index)
