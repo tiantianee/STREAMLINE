@@ -6,6 +6,7 @@ signal slot_clicked(slot_index: int, upgrade: Resource)
 signal upgrade_dropped(slot_index: int, upgrade: Resource, source_type: String, source_index: int)
 
 @export var is_equipment_slot: bool = true
+@export var is_ex_slot: bool = false
 
 var slot_index: int = -1
 var upgrade_data: Resource = null
@@ -32,12 +33,15 @@ func _refresh_visuals() -> void:
 	if upgrade_data == null:
 		icon_rect.texture = null
 		icon_rect.visible = false
-		fallback_label.text = ""
-		fallback_label.visible = false
-		tooltip_text = "Empty Slot" if is_equipment_slot else ""
+		fallback_label.text = "EX" if is_ex_slot else ""
+		fallback_label.visible = is_ex_slot
+		tooltip_text = "EX Slot (Module Upgrade I/II/III)" if is_ex_slot else ("Empty Slot" if is_equipment_slot else "")
 		return
 
-	if upgrade_data is TurretUpgradeResource:
+	if upgrade_data is PluginUpgradeResource and not (upgrade_data as PluginUpgradeResource).description.is_empty():
+		var pu := upgrade_data as PluginUpgradeResource
+		tooltip_text = "%s\n%s" % [pu.display_name, pu.description]
+	elif upgrade_data is TurretUpgradeResource:
 		var t_up := upgrade_data as TurretUpgradeResource
 		tooltip_text = "%s\nDamage: %+.1f\nInterval: %+.2fs" % [
 			t_up.display_name,
@@ -89,9 +93,13 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	if not is_equipment_slot:
+	if not (data is Dictionary and data.has("upgrade") and data["upgrade"] is PluginUpgradeResource):
 		return false
-	return data is Dictionary and data.has("upgrade") and data["upgrade"] is TurretUpgradeResource
+	if is_ex_slot:
+		return data["upgrade"] is SlotUpgradeResource
+	if is_equipment_slot:
+		return not (data["upgrade"] is SlotUpgradeResource)
+	return false
 
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:

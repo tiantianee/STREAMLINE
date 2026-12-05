@@ -6,5 +6,5 @@
 script = ExtResource("1_upg")
 id = &"swift_upgrade"
 display_name = "Swift Upgrade"
-description = "Fire-rate: -0.15s"
-interval_reduction = 0.15
+description = "Fire-rate: +15% faster (-15% interval)"
+interval_multiplier = 0.85

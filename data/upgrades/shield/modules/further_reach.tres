@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"further_reach"
+display_name = "Further Reach"
+description = "Range: +20, Shield HP: +70"
+shield_protection = 70.0
+radius = 20.0

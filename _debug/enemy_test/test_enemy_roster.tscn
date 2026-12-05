@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://cti88anutq72g"]
+
+[ext_resource type="Script" uid="uid://c28jlhcb5ghqk" path="res://_debug/enemy_test/test_enemy_roster.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://d2lexqd8uvk7j" path="res://_debug/enemy_test/dummy_target.gd" id="2_dummy"]
+[ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="5_targetable"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_packet.tscn" id="6_packet"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="7_jitter"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_deadlock.tscn" id="8_deadlock"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="9_race"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="10_kernel"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="11_zeroday"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_target"]
+radius = 20.0
+
+[node name="TestEnemyRoster" type="Node2D" unique_id=172401895 node_paths=PackedStringArray("results_label", "core_target")]
+script = ExtResource("1_test")
+results_label = NodePath("ResultsLabel")
+core_target = NodePath("DummyCore/TargetableComponent")
+
+[node name="ResultsLabel" type="Label" parent="." unique_id=693446013]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 680.0
+offset_bottom = 260.0
+
+[node name="DummyCore" type="Node2D" parent="." unique_id=653438569 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(1080, 380)
+script = ExtResource("2_dummy")
+max_hp = 500.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyCore" unique_id=2139346138]
+color = Color(0.2, 0.65, 1, 1)
+polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -24, 24)
+
+[node name="StatusLabel" type="Label" parent="DummyCore" unique_id=1611378789]
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = -26.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyCore" unique_id=1492416573]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyCore" unique_id=106265135]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyCore/Hurtbox" unique_id=617731898]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyCore" unique_id=920951858]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyCore/TargetableComponent" unique_id=529826228]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret" type="Node2D" parent="." unique_id=595351777 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(799, 380)
+script = ExtResource("2_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 300.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret" unique_id=1708030994]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret" unique_id=352354182]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret" unique_id=282897790]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret" unique_id=1345523664]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret/Hurtbox" unique_id=1889117179]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret" unique_id=1677934759]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret/TargetableComponent" unique_id=72407797]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret2" type="Node2D" parent="." unique_id=1434985638 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(921, 380)
+script = ExtResource("2_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 300.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret2" unique_id=121669544]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret2" unique_id=495803869]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret2" unique_id=931701961]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret2" unique_id=894477994]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret2/Hurtbox" unique_id=645522081]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret2" unique_id=838530845]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret2/TargetableComponent" unique_id=248980908]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret3" type="Node2D" parent="." unique_id=250912591 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(720, 439)
+script = ExtResource("2_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 300.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret3" unique_id=125899704]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret3" unique_id=1850872897]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret3" unique_id=676084894]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret3" unique_id=1475493770]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret3/Hurtbox" unique_id=32084212]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret3" unique_id=2096234764]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret3/TargetableComponent" unique_id=1760699519]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret4" type="Node2D" parent="." unique_id=499135688 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(854, 294)
+script = ExtResource("2_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 300.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret4" unique_id=656923906]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret4" unique_id=301484508]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret4" unique_id=1655883105]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret4" unique_id=62349735]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret4/Hurtbox" unique_id=1224368963]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret4" unique_id=1987867105]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret4/TargetableComponent" unique_id=431766329]
+shape = SubResource("CircleShape2D_target")
+
+[node name="DummyTurret5" type="Node2D" parent="." unique_id=233244355 node_paths=PackedStringArray("health", "hurtbox", "targetable", "visual", "status_label")]
+position = Vector2(922, 505)
+script = ExtResource("2_dummy")
+label_name = "Turret"
+target_kind = 2
+max_hp = 300.0
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+targetable = NodePath("TargetableComponent")
+visual = NodePath("Visual")
+status_label = NodePath("StatusLabel")
+
+[node name="Visual" type="Polygon2D" parent="DummyTurret5" unique_id=1898359243]
+color = Color(0.3, 0.9, 0.45, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="StatusLabel" type="Label" parent="DummyTurret5" unique_id=739714130]
+offset_left = -60.0
+offset_top = -56.0
+offset_right = 60.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+
+[node name="Health" type="Node" parent="DummyTurret5" unique_id=1623997928]
+script = ExtResource("3_health")
+
+[node name="Hurtbox" type="Area2D" parent="DummyTurret5" unique_id=436419819]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret5/Hurtbox" unique_id=1238676733]
+shape = SubResource("CircleShape2D_target")
+
+[node name="TargetableComponent" type="Area2D" parent="DummyTurret5" unique_id=623799939]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_targetable")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DummyTurret5/TargetableComponent" unique_id=117639436]
+shape = SubResource("CircleShape2D_target")
+
+[node name="EnemyPacket" parent="." unique_id=2061705766 node_paths=PackedStringArray("primary_target") instance=ExtResource("6_packet")]
+position = Vector2(120, 260)
+primary_target = NodePath("../DummyCore/TargetableComponent")
+
+[node name="EnemyJitter" parent="." unique_id=643668398 node_paths=PackedStringArray("primary_target") instance=ExtResource("7_jitter")]
+position = Vector2(120, 320)
+primary_target = NodePath("../DummyCore/TargetableComponent")
+
+[node name="EnemyDeadlock" parent="." unique_id=158414139 node_paths=PackedStringArray("primary_target") instance=ExtResource("8_deadlock")]
+position = Vector2(120, 380)
+primary_target = NodePath("../DummyCore/TargetableComponent")
+
+[node name="EnemyRaceCondition" parent="." unique_id=480032168 node_paths=PackedStringArray("primary_target") instance=ExtResource("9_race")]
+position = Vector2(120, 440)
+primary_target = NodePath("../DummyCore/TargetableComponent")
+
+[node name="EnemyKernelPanic" parent="." unique_id=1836446566 node_paths=PackedStringArray("primary_target") instance=ExtResource("10_kernel")]
+position = Vector2(120, 500)
+primary_target = NodePath("../DummyCore/TargetableComponent")
+
+[node name="EnemyZeroDay" parent="." unique_id=1243283579 node_paths=PackedStringArray("primary_target") instance=ExtResource("11_zeroday")]
+position = Vector2(120, 560)
+primary_target = NodePath("../DummyCore/TargetableComponent")

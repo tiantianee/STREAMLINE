@@ -6,9 +6,9 @@
 script = ExtResource("1_upg")
 id = &"pump_action_module"
 display_name = "Pump Action Module"
-description = "Fire-rate: +3s, Damage: +150, Range fixed to 30. Max 1 weapon module. Incompatible with AP/HP Round."
+description = "Fire-rate: -80% slower, Damage: +150, Range fixed to 30. Max 1 weapon module. Incompatible with AP/HP Round."
 damage_bonus = 150.0
-interval_reduction = -3.0
+interval_multiplier = 1.8
 range_override = 30.0
 exclusive_group = &"weapon_core"
 incompatible_ids = Array[StringName]([&"ap_round", &"hp_round"])

@@ -63,6 +63,23 @@ func set_primary_target(target: TargetableComponent) -> void:
 			hunt.stop()
 
 
+func apply_wave_scaling(
+	wave: int,
+	hp_growth: float = 1.22,
+	damage_growth: float = 1.12,
+	armor_per_wave: float = 0.01
+) -> void:
+	var steps := maxi(wave - 1, 0)
+	if steps == 0:
+		return
+	if health != null:
+		health.set_max_health(maxi(1, roundi(float(health.max_health) * pow(hp_growth, steps))), true)
+	if projectile != null:
+		projectile.damage = maxi(1, roundi(float(projectile.damage) * pow(damage_growth, steps)))
+	if hurtbox != null and hurtbox.armor_reduction > 0.0:
+		hurtbox.set_armor_reduction(hurtbox.armor_reduction + float(steps) * armor_per_wave)
+
+
 func _validate_wiring() -> void:
 	_can_take_damage = health != null and hurtbox != null
 	if not _can_take_damage:

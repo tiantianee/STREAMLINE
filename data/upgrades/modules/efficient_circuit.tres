@@ -8,7 +8,8 @@
 script = ExtResource("1_upg")
 id = &"efficient_circuit"
 display_name = "Efficient Circuit"
-description = "Health: +10, Fire-rate: -0.3s"
+description = "Health: +10, Fire-rate: -25%"
 icon = ExtResource("2_rw7u6")
-interval_reduction = 0.3
+interval_reduction = 0.25
 health_bonus = 10.0
+interval_multiplier = 0.75

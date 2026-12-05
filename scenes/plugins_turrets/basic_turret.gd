@@ -271,17 +271,18 @@ func get_active_bullet_scene() -> PackedScene:
 ## Purpose: equip an upgrade if compatible and slots allow.
 ## Triggered by: UpgradePanel (inventory slot click or drag-drop).
 ## Mutates: upgrades; emits SignalBus.turret_upgrades_changed. Returns true on success.
-func add_upgrade(upgrade: TurretUpgradeResource) -> bool:
-	if not upgrade:
+func add_upgrade(upgrade: PluginUpgradeResource) -> bool:
+	if not (upgrade is TurretUpgradeResource):
 		return false
+	var turret_upg := upgrade as TurretUpgradeResource
 	if upgrade_handler != null:
-		if not upgrade_handler.try_add_upgrade(upgrade):
+		if not upgrade_handler.try_add_upgrade(turret_upg):
 			return false
 		upgrades = upgrade_handler.equipped
 	else:
 		if upgrades.size() >= max_slots:
 			return false
-		upgrades.append(upgrade)
+		upgrades.append(turret_upg)
 	upgrades_changed.emit()
 	SignalBus.turret_upgrades_changed.emit(self)
 	return true
@@ -303,6 +304,33 @@ func remove_upgrade_by_id(upgrade_id: StringName) -> void:
 			upgrades_changed.emit()
 			SignalBus.turret_upgrades_changed.emit(self)
 			return
+
+
+func get_max_slots() -> int:
+	return upgrade_handler.get_max_slots() if upgrade_handler != null else max_slots
+
+
+func get_ex_upgrade() -> SlotUpgradeResource:
+	return upgrade_handler.ex_upgrade if upgrade_handler != null else null
+
+
+func equip_ex_upgrade(upgrade: SlotUpgradeResource) -> bool:
+	if upgrade_handler == null or not upgrade_handler.try_equip_ex_upgrade(upgrade):
+		return false
+	upgrades_changed.emit()
+	SignalBus.turret_upgrades_changed.emit(self)
+	return true
+
+
+func remove_ex_upgrade() -> Array[PluginUpgradeResource]:
+	if upgrade_handler == null:
+		return []
+	var returned := upgrade_handler.remove_ex_upgrade()
+	if not returned.is_empty():
+		upgrades = upgrade_handler.equipped
+		upgrades_changed.emit()
+		SignalBus.turret_upgrades_changed.emit(self)
+	return returned
 
 
 ## Purpose: unequip the upgrade in a given UI slot.
@@ -360,12 +388,12 @@ func _on_bullet_hit(hit_box: Hurtbox, shot_ctx: ShotContext) -> void:
 		upgrade_handler.notify_hit(hit_box, shot_ctx)
 
 
-func _on_upgrade_stats_changed(effective_range: float, health_bonus: float) -> void:
+func _on_upgrade_stats_changed(effective_range: float, health_bonus: float, health_mult: float) -> void:
 	if _detection_circle != null:
 		_detection_circle.radius = effective_range
 	if health != null:
 		var old_max := health.max_hp
-		var new_max := maxf(_base_max_hp + health_bonus, 1.0)
+		var new_max := maxf((_base_max_hp + health_bonus) * health_mult, 1.0)
 		health.max_hp = new_max
 		var delta := new_max - old_max
 		if delta > 0.0:

@@ -53,8 +53,8 @@ func _run_all_checks() -> void:
 	h.crit_multiplier = 1.5
 	add_child(h)
 
-	# 1. Pure stat deltas
-	_check("Swift Upgrade (-0.15s interval)", h.try_add_upgrade(_load_mod("swift_upgrade")) and is_equal_approx(h.get_interval(), 0.85))
+	# 1. Pure stat deltas & percentage modifiers
+	_check("Swift Upgrade (-15% interval)", h.try_add_upgrade(_load_mod("swift_upgrade")) and is_equal_approx(h.get_interval(), 0.85))
 	_check("Caliber Upscale (+5 dmg)", h.try_add_upgrade(_load_mod("caliber_upscale")) and is_equal_approx(h.get_damage(), 15.0))
 	_check("Upgraded Radar (+5 range, +5% crit)", h.try_add_upgrade(_load_mod("upgraded_radar")) and is_equal_approx(h.get_range(), 105.0) and is_equal_approx(h.get_crit_chance(), 0.05))
 	_check("Copper Plate (+15 HP)", h.try_add_upgrade(_load_mod("copper_plate")) and is_equal_approx(h.get_health_bonus(), 15.0))
@@ -94,11 +94,11 @@ func _run_all_checks() -> void:
 	_check("Overcharged Round 6th shot deals 1.5x", is_equal_approx(charged.damage, 15.0 * 1.5))
 	_clear_handler(h)
 
-	# 6. AP Round & HP Round vs Armored
+	# 6. AP Round & HP Round vs Armored (AP Round: -20% base dmg -> 8.0, +50% vs Armored -> 12.0)
 	dummy_t.is_armored = true
-	h.try_add_upgrade(_load_mod("ap_round")) # 10 - 5 = 5 -> *1.5 = 7.5
+	h.try_add_upgrade(_load_mod("ap_round"))
 	var ap_ctx := h.build_shot_context(dummy_t, Vector2.ZERO)
-	_check("AP Round +50% vs Armored", is_equal_approx(ap_ctx.damage, 7.5))
+	_check("AP Round (-20% dmg, +50% vs Armored -> 12.0)", is_equal_approx(ap_ctx.damage, 12.0))
 	_clear_handler(h)
 
 	h.try_add_upgrade(_load_mod("hp_round"))

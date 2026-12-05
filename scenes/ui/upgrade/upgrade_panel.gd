@@ -8,6 +8,7 @@ class_name UpgradePanel extends PanelContainer
 
 var max_slots: int = 5
 var target: Node = null
+var _ex_slot: UpgradeSlot = null
 
 # @onready variables are only populated after the node enters the scene tree and _ready() runs.
 # Using get_node_or_null() prevents hard crashes if the script is attached to a node missing these children.
@@ -97,9 +98,8 @@ func bind_target(new_target: Node) -> void:
 	visible = true
 	if SignalBus.has_signal("upgrade_panel_toggled"):
 		SignalBus.upgrade_panel_toggled.emit(true, target)
-	# Read slot capacity from the target if it defines max_slots, otherwise use default.
-	var target_slots = target.get("max_slots") if target else null
-	var new_max_slots: int = target_slots if target_slots is int else default_max_slots
+	# Read slot capacity from the target (supports dynamic EX slot expansion).
+	var new_max_slots: int = _resolve_target_max_slots()
 	if new_max_slots != max_slots:
 		max_slots = new_max_slots
 		if is_node_ready():
@@ -110,6 +110,7 @@ func bind_target(new_target: Node) -> void:
 		return
 	_refresh_stats()
 	_refresh_equipment_slots()
+	_refresh_inventory()
 
 
 ## Assigns or swaps the UpgradeInventory source at runtime.
@@ -123,9 +124,18 @@ func set_inventory(new_inventory: UpgradeInventory) -> void:
 
 
 func _rebuild_equipment_slots() -> void:
-	print(slots_container)
 	for child in slots_container.get_children():
 		child.queue_free()
+
+	# Dedicated EX Slot for Module Upgrade I / II / III
+	_ex_slot = slot_scene.instantiate() as UpgradeSlot
+	_ex_slot.is_equipment_slot = false
+	_ex_slot.is_ex_slot = true
+	_ex_slot.modulate = Color(1.0, 0.88, 0.45, 1.0)
+	slots_container.add_child(_ex_slot)
+	_ex_slot.set_upgrade(null, -1)
+	_ex_slot.slot_clicked.connect(_on_ex_slot_clicked)
+	_ex_slot.upgrade_dropped.connect(_on_ex_slot_dropped)
 
 	for i in range(max_slots):
 		var slot: UpgradeSlot = slot_scene.instantiate()
@@ -164,19 +174,29 @@ func _refresh_stats() -> void:
 		range_label.text = "Range: %.0f" % target.get_range()
 
 
-## Syncs the middle equipment slot squares with the target's upgrades array.
+## Syncs the middle equipment slot squares and EX slot with the target's upgrades.
 func _refresh_equipment_slots() -> void:
 	if slots_container == null:
 		return
+	var target_max := _resolve_target_max_slots()
+	if target_max != max_slots:
+		max_slots = target_max
+		_rebuild_equipment_slots()
+
+	if _ex_slot != null:
+		var ex_item: SlotUpgradeResource = target.get_ex_upgrade() if (target != null and target.has_method("get_ex_upgrade")) else null
+		_ex_slot.set_upgrade(ex_item, -1)
+
 	var raw_upgrades = target.get("upgrades") if target else null
 	var equipped: Array = raw_upgrades if raw_upgrades is Array else []
-	var slot_nodes := slots_container.get_children()
-	for i in range(slot_nodes.size()):
-		var slot := slot_nodes[i] as UpgradeSlot
-		if not slot:
+	var eq_idx := 0
+	for child in slots_container.get_children():
+		var slot := child as UpgradeSlot
+		if not slot or slot.is_ex_slot:
 			continue
-		var upgrade: TurretUpgradeResource = equipped[i] if i < equipped.size() else null
-		slot.set_upgrade(upgrade, i)
+		var upgrade: PluginUpgradeResource = equipped[eq_idx] if eq_idx < equipped.size() else null
+		slot.set_upgrade(upgrade, eq_idx)
+		eq_idx += 1
 
 
 ## Rebuilds the right-side available upgrades grid from UpgradeInventory.
@@ -190,11 +210,26 @@ func _refresh_inventory() -> void:
 		return
 
 	for i in range(inventory.available_upgrades.size()):
+		var item: PluginUpgradeResource = inventory.available_upgrades[i]
+		if not _is_compatible_with_target(item):
+			continue
 		var slot: UpgradeSlot = slot_scene.instantiate()
 		slot.is_equipment_slot = false
 		inventory_grid.add_child(slot)
-		slot.set_upgrade(inventory.available_upgrades[i], i)
+		slot.set_upgrade(item, i)
 		slot.slot_clicked.connect(_on_inventory_slot_clicked)
+
+
+func _is_compatible_with_target(upgrade: PluginUpgradeResource) -> bool:
+	if upgrade == null:
+		return false
+	if upgrade is SlotUpgradeResource:
+		return true
+	if target is ShieldPlugin:
+		return upgrade is ShieldUpgradeResource
+	if target is BasicTurret:
+		return upgrade is TurretUpgradeResource
+	return true
 
 
 func _on_target_upgrades_changed(changed_target: Node) -> void:
@@ -204,23 +239,45 @@ func _on_target_upgrades_changed(changed_target: Node) -> void:
 		_refresh_equipment_slots()
 
 
-func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeResource) -> void:
+func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
 	if target == null or upgrade == null:
 		return
-	# Unequip from the target and return the upgrade back to the player's inventory.
 	if target.has_method("remove_upgrade_at"):
 		target.remove_upgrade_at(slot_index)
-		if inventory:
-			inventory.add_upgrade(upgrade)
+		if inventory and upgrade is PluginUpgradeResource:
+			inventory.add_upgrade(upgrade as PluginUpgradeResource)
 
 
-func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) -> void:
+func _on_ex_slot_clicked(_slot_index: int, upgrade: Resource) -> void:
 	if target == null or upgrade == null:
+		return
+	if target.has_method("remove_ex_upgrade"):
+		var returned: Array = target.remove_ex_upgrade()
+		if inventory:
+			for item in returned:
+				if item is PluginUpgradeResource:
+					inventory.add_upgrade(item as PluginUpgradeResource)
+
+
+func _on_ex_slot_dropped(_slot_index: int, upgrade: Resource, source_type: String, source_index: int) -> void:
+	if target == null or source_type != "inventory" or not (upgrade is SlotUpgradeResource):
+		return
+	if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
+		if inventory:
+			inventory.remove_upgrade_at(source_index)
+
+
+func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
+	if target == null or upgrade == null:
+		return
+	if upgrade is SlotUpgradeResource:
+		if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
+			if inventory:
+				inventory.remove_upgrade_at(inv_index)
 		return
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
 		return
-	# Move the upgrade from inventory onto the target only if accepted.
 	if target.has_method("add_upgrade"):
 		var accepted = target.add_upgrade(upgrade)
 		if accepted == false:
@@ -229,9 +286,8 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) 
 			inventory.remove_upgrade_at(inv_index)
 
 
-func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
-	# Only accept drops coming from the inventory list.
-	if target == null or source_type != "inventory":
+func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_type: String, source_index: int) -> void:
+	if target == null or source_type != "inventory" or upgrade is SlotUpgradeResource:
 		return
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
@@ -242,3 +298,12 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResourc
 			return
 		if inventory:
 			inventory.remove_upgrade_at(source_index)
+
+
+func _resolve_target_max_slots() -> int:
+	if target == null:
+		return default_max_slots
+	if target.has_method("get_max_slots"):
+		return int(target.get_max_slots())
+	var target_slots = target.get("max_slots")
+	return target_slots if target_slots is int else default_max_slots

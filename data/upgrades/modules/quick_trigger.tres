@@ -6,5 +6,5 @@
 script = ExtResource("1_upg")
 id = &"quick_trigger"
 display_name = "Quick Trigger"
-description = "Fire-rate: -2s"
-interval_reduction = 2.0
+description = "Fire-rate: +50% faster (0.5x interval)"
+interval_multiplier = 0.5

@@ -77,6 +77,10 @@ func _get_price_tier(price: float) -> String:
 
 
 func _format_item_details(item: Resource) -> String:
+	if item is PluginUpgradeResource:
+		var base := item as PluginUpgradeResource
+		if not base.description.is_empty():
+			return base.description
 	if item is TurretUpgradeResource:
 		var upgrade := item as TurretUpgradeResource
 		if not upgrade.description.is_empty():
@@ -85,6 +89,13 @@ func _format_item_details(item: Resource) -> String:
 			upgrade.damage_bonus,
 			-upgrade.interval_reduction,
 			upgrade.radius,
+		]
+	if item is ShieldUpgradeResource:
+		var shield_upg := item as ShieldUpgradeResource
+		return "Shield HP: %+.0f\nHP: %+.0f\nRange: %+.0f" % [
+			shield_upg.shield_protection,
+			shield_upg.health_bonus,
+			shield_upg.radius,
 		]
 	return ""
 

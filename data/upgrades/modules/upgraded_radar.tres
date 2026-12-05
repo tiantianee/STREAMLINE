@@ -8,7 +8,7 @@
 script = ExtResource("1_upg")
 id = &"upgraded_radar"
 display_name = "Upgraded Radar"
-description = "Range: +5, Crit-chance: +5%"
+description = "Range: +10, Crit-chance: +5%"
+radius = 10.0
 icon = ExtResource("2_hr85c")
-radius = 5.0
 crit_chance_bonus = 0.05

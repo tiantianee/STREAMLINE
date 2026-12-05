@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SlotUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://core/upgrade/slot_upgrade_resource.gd" id="1_ex"]
+
+[resource]
+script = ExtResource("1_ex")
+id = &"module_upgrade_3"
+display_name = "Module Upgrade III"
+description = "EX Slot: Increases upgrade slots by +4. Cannot stack."
+exclusive_group = &"slot_expander"
+bonus_slots = 4

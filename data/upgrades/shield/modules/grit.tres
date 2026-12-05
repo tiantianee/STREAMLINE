@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" path="res://core/upgrade/shield_effect.gd" id="2_base"]
+[ext_resource type="Script" path="res://core/upgrade/shield_effects/out_of_combat_regen_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+regen_per_sec = 5.0
+delay_seconds = 5.0
+
+[resource]
+script = ExtResource("1_upg")
+id = &"grit"
+display_name = "Grit"
+description = "Self HP regeneration (5 HP/s) when not attacked for 5 seconds."
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

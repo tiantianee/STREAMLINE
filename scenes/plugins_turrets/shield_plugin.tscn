@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="15_6n3bn"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
 [ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
+[ext_resource type="Script" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
 [ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
@@ -33,11 +34,12 @@ metadata/_custom_type_script = "uid://dola07fl5w0at"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 radius = 500.0
 
-[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "socket_mount_component")]
+[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component")]
 script = ExtResource("1_3fe8t")
 interval = 5.0
 protection_area = NodePath("ProtectionArea")
 protection_shape = NodePath("ProtectionArea/CollisionShape2D")
+upgrade_handler = NodePath("ShieldUpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
 metadata/_custom_type_script = "uid://squt1oaxafb3"
 
@@ -136,5 +138,7 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProtectionArea" unique_id=3344156]
 shape = SubResource("CircleShape2D_4kxuq")
 
+[node name="ShieldUpgradeHandlerComponent" type="Node" parent="."]
+script = ExtResource("17_shandler")
 [node name="DropShadowComponent" type="Node" parent="."]
 script = ExtResource("20_shadow")
