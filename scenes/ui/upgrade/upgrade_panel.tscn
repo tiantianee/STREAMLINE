@@ -38,6 +38,10 @@ text = "Damage: 1.0"
 layout_mode = 2
 text = "Reload Speed: 1.00s"
 
+[node name="RangeLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn"]
+layout_mode = 2
+text = "Range: 175"
+
 [node name="SlotsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=738843880]
 layout_mode = 2
 size_flags_horizontal = 3

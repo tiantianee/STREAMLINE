@@ -61,6 +61,7 @@ func _ready() -> void:
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
 	SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
+	SignalBus.turret_upgrades_changed.connect(_on_turret_upgrades_changed)
 	if detection_area:
 		_init_detection_circle()
 		detection_area.area_entered.connect(_on_detection_area_entered)
@@ -103,6 +104,14 @@ func _on_upgrade_panel_toggled(is_open: bool, toggled_target: Node) -> void:
 	var next_selected: bool = is_open and toggled_target == self
 	if next_selected != _is_selected:
 		_is_selected = next_selected
+		queue_redraw()
+
+
+## Purpose: refresh the attack range perimeter if upgrades change while this turret is selected.
+## Triggered by: SignalBus.turret_upgrades_changed.
+## Mutates: queues a redraw when _is_selected is true.
+func _on_turret_upgrades_changed(turret: Node) -> void:
+	if turret == self and _is_selected:
 		queue_redraw()
 
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RarityResource" format=3 uid="uid://omcu1op0kd75"]
+
+[ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="1_hpk7j"]
+
+[resource]
+script = ExtResource("1_hpk7j")
+category = 4
+display_name = "EPIC"
+weight = 4.0
+tint = Color(0.6117647, 0.15294118, 0.6901961, 1)
+metadata/_custom_type_script = "uid://cdohmc6yibqqg"

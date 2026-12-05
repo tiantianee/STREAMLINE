@@ -1,17 +1,18 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://dq5wpf41dii27"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
-[ext_resource type="Script" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
-[ext_resource type="Script" path="res://core/upgrade/effects/fire_rate_aura_effect.gd" id="3_fx"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Script" uid="uid://wxy3ksgkr2ge" path="res://core/upgrade/effects/fire_rate_aura_effect.gd" id="3_fx"]
+[ext_resource type="Texture2D" uid="uid://mrx1ufr8trgi" path="res://assets/placeholder/magnet.png" id="3_xdstn"]
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
-slow_percent = 0.15
 
 [resource]
 script = ExtResource("1_upg")
 id = &"electromagnetic_detection"
 display_name = "Electro-magnetic Detection"
 description = "Range: -10. Enemies within range have their fire-rate reduced by 15%."
+icon = ExtResource("3_xdstn")
 radius = -10.0
 effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

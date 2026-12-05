@@ -36,12 +36,13 @@ radius = 175.18275
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
 
-[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "socket_mount_component", "shield_detector")]
+[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler", "socket_mount_component", "shield_detector")]
 z_index = 1
 script = ExtResource("1_xbowg")
 default_bullet_scene = ExtResource("2_btamf")
 targeting = NodePath("TargetingComponent")
 detection_area = NodePath("DetectionArea")
+upgrade_handler = NodePath("UpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
 shield_detector = NodePath("ShieldDetector")
 
