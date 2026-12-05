@@ -36,8 +36,8 @@ func display_item(purchasable: PurchasableResource, can_afford: bool = true) -> 
 	icon_rect.texture = item_icon
 	icon_rect.visible = item_icon != null
 	name_label.text = item_name
-	category_label.text = "Category: %s" % PurchasableResource.Shopping_Category.keys()[purchasable.category]
-	price_label.text = "Price: %.0f" % purchasable.price
+	category_label.text = "Tier: %s" % _get_price_tier(purchasable.price)
+	price_label.text = "Price: $%.0f" % purchasable.price
 	stock_label.text = "In stock: %d" % maxi(purchasable.availability, 0)
 	details_label.text = _format_item_details(item)
 
@@ -68,6 +68,14 @@ func clear() -> void:
 
 # Callers: ShopInfoPanel.display_item (scenes/ui/shop/shop_info_panel.gd).
 # Behavior & Mutations: Formats stat modifiers into a display string for TurretUpgradeData; no state mutations.
+func _get_price_tier(price: float) -> String:
+	if price <= 100.0:
+		return "Early (~$100)"
+	if price <= 500.0:
+		return "Mid (~$500)"
+	return "Late (~$1600+)"
+
+
 func _format_item_details(item: Resource) -> String:
 	if item is PluginUpgradeResource:
 		var base := item as PluginUpgradeResource
@@ -75,6 +83,8 @@ func _format_item_details(item: Resource) -> String:
 			return base.description
 	if item is TurretUpgradeResource:
 		var upgrade := item as TurretUpgradeResource
+		if not upgrade.description.is_empty():
+			return upgrade.description
 		return "Damage: %+.1f\nInterval: %+.2fs\nRadius: %+.1f" % [
 			upgrade.damage_bonus,
 			-upgrade.interval_reduction,

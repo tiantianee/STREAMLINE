@@ -14,36 +14,60 @@ mouse_filter = 2
 script = ExtResource("1_invui")
 card_scene = ExtResource("2_card")
 
-[node name="TerminalContainer" type="Control" parent="." unique_id=2050719754]
-anchors_preset = 0
-offset_left = 238.0
-offset_top = 507.0
-offset_right = 1015.0
-offset_bottom = 714.0
-mouse_filter = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="TerminalContainer" unique_id=232136899]
+[node name="BottomDock" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -132.0
+offset_bottom = -8.0
 grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
 
-[node name="CardContainer" type="HBoxContainer" parent="TerminalContainer/ScrollContainer" unique_id=365241054]
+[node name="DockRow" type="HBoxContainer" parent="BottomDock"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="PluginsSection" type="VBoxContainer" parent="BottomDock/DockRow"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="PluginsLabel" type="Label" parent="BottomDock/DockRow/PluginsSection"]
+layout_mode = 2
+text = "PLUGINS & TURRETS"
+
+[node name="Hotbar" type="HBoxContainer" parent="BottomDock/DockRow/PluginsSection" unique_id=2113555445]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Hotbar" type="HBoxContainer" parent="." unique_id=2113555445]
+[node name="Spacer" type="Control" parent="BottomDock/DockRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="InfraSection" type="VBoxContainer" parent="BottomDock/DockRow"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 4
+
+[node name="InfraLabel" type="Label" parent="BottomDock/DockRow/InfraSection"]
+layout_mode = 2
+text = "TERMINALS & POWER"
+horizontal_alignment = 2
+
+[node name="CardContainer" type="HBoxContainer" parent="BottomDock/DockRow/InfraSection" unique_id=365241054]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 399.0
-offset_top = 428.0
-offset_right = 822.0
-offset_bottom = 484.0
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
-alignment = 1
+alignment = 2

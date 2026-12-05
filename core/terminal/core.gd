@@ -12,6 +12,8 @@ class_name Core extends Node2D
 @onready var energy: EnergyComponent = $EnergyComponent
 @onready var tooltip: TooltipComponent = $TooltipComponent
 @onready var health: Health = $Health
+@onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
+@onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
 @onready var penalty_label: Label = $PenaltyLabel if has_node("PenaltyLabel") else null
 
 var _is_dead: bool = false
@@ -26,6 +28,11 @@ func _ready() -> void:
 		health.died.connect(_on_health_died)
 		if is_main:
 			health.setup(float(base_health))
+	if hurtbox:
+		hurtbox.damaged.connect(_on_hurtbox_damaged)
+	if targetable:
+		targetable.target_kind = TargetableComponent.TargetKind.CORE if is_main else TargetableComponent.TargetKind.MINI_CORE
+		targetable.set_targetable(true)
 
 	if is_main:
 		add_to_group("main_core")
@@ -83,10 +90,19 @@ func _on_core_died(is_main_flag: bool, max_health: int) -> void:
 	health.damage(float(max_health))
 
 
+func _on_hurtbox_damaged(amount: int) -> void:
+	if health:
+		health.damage(float(amount))
+
+
 func _on_health_died() -> void:
 	if _is_dead:
 		return
 	_is_dead = true
+	if targetable:
+		targetable.set_targetable(false)
+	if hurtbox:
+		hurtbox.set_active(false)
 	var max_hp_int: int = int(roundf(health.max_hp)) if health else 0
 	SignalBus.core_died.emit(is_main, max_hp_int)
 	if not is_main:

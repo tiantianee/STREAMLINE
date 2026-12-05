@@ -75,6 +75,7 @@ func _spawn_socket(cell: Vector2i) -> void:
 	var s: Socket = SOCKET_SCENE.instantiate()
 	s.cell = cell
 	s.position = _cell_center(cell)
+	s.set_powered(energy != null and energy.charge > 0)
 	s.plugin_changed.connect(_on_socket_plugin_changed)
 	sockets_container.add_child(s)
 
@@ -94,8 +95,13 @@ func _update_energy_drop() -> void:
 
 
 func _on_charge_changed(new_charge: int) -> void:
+	var is_powered := new_charge > 0
 	if visual:
-		visual.modulate = Color.WHITE if new_charge > 0 else Color(0.8, 0.8, 0.8, 1.0)
+		visual.modulate = Color.WHITE if is_powered else Color(0.8, 0.8, 0.8, 1.0)
+	if sockets_container:
+		for child in sockets_container.get_children():
+			if child is Socket:
+				(child as Socket).set_powered(is_powered)
 
 
 ## Returns the pixel centre of a grid cell, with the whole grid centred on the

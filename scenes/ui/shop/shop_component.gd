@@ -6,6 +6,8 @@ class_name ShopUI extends Control
 @export var currency_component: CurrencyComponent
 @export var upgrade_inventory: UpgradeInventory
 
+@export var rarity_chance: Array[float]
+
 @onready var catalog: ShopCatalog = get_node_or_null("%ShopCatalog")
 @onready var info_panel: ShopInfoPanel = get_node_or_null("%ShopInfoPanel")
 @onready var balance_label: Label = get_node_or_null("%BalanceLabel")

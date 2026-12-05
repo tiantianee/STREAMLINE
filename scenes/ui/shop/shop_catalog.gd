@@ -33,10 +33,14 @@ func populate(special_items: Array[PurchasableResource], basic_items: Array[Purc
 		basic_items_list.append(entry)
 			
 	special_items_list.shuffle()
-	
+
 	var special_count := mini(special_items_list.size(), max_special_items)
-	for i in range(special_count):
-		_spawn_item(special_items_list[i], special_items_container, true)
+	var picked_special: Array[PurchasableResource] = special_items_list.slice(0, special_count)
+	picked_special.sort_custom(func(a: PurchasableResource, b: PurchasableResource) -> bool: return a.price < b.price)
+	basic_items_list.sort_custom(func(a: PurchasableResource, b: PurchasableResource) -> bool: return a.price < b.price)
+
+	for entry in picked_special:
+		_spawn_item(entry, special_items_container, true)
 
 	for basic_item in basic_items_list:
 		_spawn_item(basic_item, common_items_container, false)

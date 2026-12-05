@@ -1,0 +1,136 @@
+class_name MainHUD
+extends Control
+## Thin HUD orchestrator displaying wave/currency/core state and routing Start Wave, Shop, and Restart actions.
+
+@export var wave_handler: WaveHandler
+@export var currency: CurrencyComponent
+@export var spawner: SpawnerHandler
+@export var shop_ui: ShopUI
+@export var main_core: Core
+
+@onready var wave_label: Label = $TopBar/HBox/WaveLabel
+@onready var phase_label: Label = $TopBar/HBox/PhaseLabel
+@onready var enemies_label: Label = $TopBar/HBox/EnemiesLabel
+@onready var core_hp_label: Label = $TopBar/HBox/CoreHPLabel
+@onready var balance_label: Label = $TopBar/HBox/BalanceLabel
+@onready var start_wave_button: Button = $TopBar/HBox/StartWaveButton
+@onready var shop_button: Button = $TopBar/HBox/ShopButton
+@onready var game_over_panel: PanelContainer = $GameOverPanel
+@onready var game_over_wave_label: Label = $GameOverPanel/Margin/VBox/WaveReachedLabel
+@onready var restart_button: Button = $GameOverPanel/Margin/VBox/RestartButton
+
+
+func _ready() -> void:
+	game_over_panel.visible = false
+	start_wave_button.pressed.connect(_on_start_wave_pressed)
+	shop_button.pressed.connect(_on_shop_pressed)
+	restart_button.pressed.connect(_on_restart_pressed)
+
+	SignalBus.wave_started.connect(_on_wave_started)
+	SignalBus.wave_ended.connect(_on_wave_ended)
+	SignalBus.wave_state_changed.connect(_on_wave_state_changed)
+	SignalBus.shop_closed.connect(_on_shop_closed)
+	SignalBus.shop_item_purchased.connect(_on_shop_item_purchased)
+	SignalBus.core_died.connect(_on_core_died)
+
+	if spawner:
+		spawner.enemy_count_changed.connect(_on_enemy_count_changed)
+	if main_core and main_core.health:
+		main_core.health.changed.connect(_on_core_hp_changed)
+		_on_core_hp_changed(main_core.health.hp, main_core.health.max_hp)
+
+	_refresh_state()
+	_refresh_balance()
+
+
+func _exit_tree() -> void:
+	if SignalBus.wave_started.is_connected(_on_wave_started):
+		SignalBus.wave_started.disconnect(_on_wave_started)
+	if SignalBus.wave_ended.is_connected(_on_wave_ended):
+		SignalBus.wave_ended.disconnect(_on_wave_ended)
+	if SignalBus.wave_state_changed.is_connected(_on_wave_state_changed):
+		SignalBus.wave_state_changed.disconnect(_on_wave_state_changed)
+	if SignalBus.shop_closed.is_connected(_on_shop_closed):
+		SignalBus.shop_closed.disconnect(_on_shop_closed)
+	if SignalBus.shop_item_purchased.is_connected(_on_shop_item_purchased):
+		SignalBus.shop_item_purchased.disconnect(_on_shop_item_purchased)
+	if SignalBus.core_died.is_connected(_on_core_died):
+		SignalBus.core_died.disconnect(_on_core_died)
+
+
+func _on_start_wave_pressed() -> void:
+	if wave_handler:
+		wave_handler.start_wave()
+
+
+func _on_shop_pressed() -> void:
+	if shop_ui == null:
+		return
+	if shop_ui.visible:
+		shop_ui.close_shop()
+	else:
+		shop_ui.open_shop()
+
+
+func _on_restart_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_wave_started(wave: int) -> void:
+	wave_label.text = "Wave: %d" % wave
+	_refresh_state()
+
+
+func _on_wave_ended(_wave: int) -> void:
+	_refresh_balance()
+	if shop_ui and not shop_ui.visible:
+		shop_ui.open_shop()
+
+
+func _on_wave_state_changed(_state: int) -> void:
+	_refresh_state()
+
+
+func _on_shop_closed() -> void:
+	if wave_handler and wave_handler.state == WaveHandler.State.SHOP:
+		wave_handler.end_shop()
+	_refresh_state()
+
+
+func _on_shop_item_purchased(_purchasable: PurchasableResource) -> void:
+	_refresh_balance()
+
+
+func _on_enemy_count_changed(alive: int, pending: int) -> void:
+	enemies_label.text = "Enemies: %d" % (alive + pending)
+	_refresh_balance()
+
+
+func _on_core_hp_changed(current: float, maximum: float) -> void:
+	core_hp_label.text = "Core HP: %d/%d" % [int(current), int(maximum)]
+
+
+func _on_core_died(is_main: bool, _max_health: int) -> void:
+	if not is_main:
+		return
+	var reached := wave_handler.wave if wave_handler else 0
+	game_over_wave_label.text = "Wave Reached: %d" % reached
+	game_over_panel.visible = true
+	start_wave_button.disabled = true
+	shop_button.disabled = true
+
+
+func _refresh_state() -> void:
+	if wave_handler == null:
+		return
+	wave_label.text = "Wave: %d" % wave_handler.wave
+	phase_label.text = "Phase: %s" % WaveHandler.State.keys()[wave_handler.state]
+	start_wave_button.disabled = wave_handler.state != WaveHandler.State.PREP
+	shop_button.disabled = wave_handler.state == WaveHandler.State.BATTLE
+	if wave_handler.state != WaveHandler.State.BATTLE:
+		enemies_label.text = "Enemies: 0"
+
+
+func _refresh_balance() -> void:
+	if currency:
+		balance_label.text = "$%.0f" % currency.balance
