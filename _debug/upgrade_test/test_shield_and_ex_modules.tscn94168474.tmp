@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://nlcnevwh7yw5"]
+
+[ext_resource type="Script" uid="uid://p5r8aydldox2" path="res://_debug/upgrade_test/test_shield_and_ex_modules.gd" id="1_test"]
+
+[node name="TestShieldAndExModules" type="Node2D" unique_id=1753780284 node_paths=PackedStringArray("results_label")]
+script = ExtResource("1_test")
+results_label = NodePath("ResultsLabel")
+
+[node name="ResultsLabel" type="Label" parent="." unique_id=204589342]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1100.0
+offset_bottom = 640.0

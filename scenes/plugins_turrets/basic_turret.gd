@@ -226,6 +226,33 @@ func remove_upgrade_by_id(upgrade_id: StringName) -> void:
 			return
 
 
+func get_max_slots() -> int:
+	return upgrade_handler.get_max_slots() if upgrade_handler != null else max_slots
+
+
+func get_ex_upgrade() -> SlotUpgradeResource:
+	return upgrade_handler.ex_upgrade if upgrade_handler != null else null
+
+
+func equip_ex_upgrade(upgrade: SlotUpgradeResource) -> bool:
+	if upgrade_handler == null or not upgrade_handler.try_equip_ex_upgrade(upgrade):
+		return false
+	upgrades_changed.emit()
+	SignalBus.turret_upgrades_changed.emit(self)
+	return true
+
+
+func remove_ex_upgrade() -> Array[PluginUpgradeResource]:
+	if upgrade_handler == null:
+		return []
+	var returned := upgrade_handler.remove_ex_upgrade()
+	if not returned.is_empty():
+		upgrades = upgrade_handler.equipped
+		upgrades_changed.emit()
+		SignalBus.turret_upgrades_changed.emit(self)
+	return returned
+
+
 ## Purpose: unequip the upgrade in a given UI slot.
 ## Triggered by: UpgradePanel, when an equipment slot is clicked.
 ## Mutates: upgrades (remove); emits SignalBus.turret_upgrades_changed.

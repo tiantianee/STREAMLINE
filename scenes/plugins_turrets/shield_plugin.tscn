@@ -10,13 +10,13 @@
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="8_ldurh"]
 [ext_resource type="Script" uid="uid://dsomc1n1g7bsi" path="res://core/components/socket_mount_component.gd" id="9_tnj13"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="10_bikt2"]
-[ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="11_s05ar"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="12_fhj03"]
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="13_3tyyi"]
 [ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="14_1gohk"]
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="15_6n3bn"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
 [ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
+[ext_resource type="Script" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -32,11 +32,12 @@ metadata/_custom_type_script = "uid://dola07fl5w0at"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 radius = 500.0
 
-[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "socket_mount_component")]
+[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component")]
 script = ExtResource("1_3fe8t")
 interval = 5.0
 protection_area = NodePath("ProtectionArea")
 protection_shape = NodePath("ProtectionArea/CollisionShape2D")
+upgrade_handler = NodePath("ShieldUpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
 metadata/_custom_type_script = "uid://squt1oaxafb3"
 
@@ -88,12 +89,6 @@ script = ExtResource("10_bikt2")
 input_action = &"click"
 target_component = NodePath("..")
 
-[node name="UpgradePanel" type="PanelContainer" parent="." unique_id=155511331]
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("11_s05ar")
-metadata/_custom_type_script = "uid://bq34dio5s6747"
-
 [node name="TargetableComponent" type="Area2D" parent="." unique_id=1853312635]
 collision_layer = 4
 collision_mask = 0
@@ -143,3 +138,6 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProtectionArea" unique_id=3344156]
 shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="ShieldUpgradeHandlerComponent" type="Node" parent="."]
+script = ExtResource("17_shandler")

@@ -127,8 +127,8 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 	if result is String:
 		return
 
-	if upgrade_inventory != null and purchasable.item is TurretUpgradeResource:
-		upgrade_inventory.add_upgrade(purchasable.item as TurretUpgradeResource)
+	if upgrade_inventory != null and purchasable.item is PluginUpgradeResource:
+		upgrade_inventory.add_upgrade(purchasable.item as PluginUpgradeResource)
 
 	purchasable.buy()
 	_refresh_balance()

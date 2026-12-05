@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"stronger_aura"
+display_name = "Stronger Aura"
+description = "Shield HP: +50, HP: +20"
+shield_protection = 50.0
+health_bonus = 20.0

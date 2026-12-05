@@ -69,12 +69,23 @@ func clear() -> void:
 # Callers: ShopInfoPanel.display_item (scenes/ui/shop/shop_info_panel.gd).
 # Behavior & Mutations: Formats stat modifiers into a display string for TurretUpgradeData; no state mutations.
 func _format_item_details(item: Resource) -> String:
+	if item is PluginUpgradeResource:
+		var base := item as PluginUpgradeResource
+		if not base.description.is_empty():
+			return base.description
 	if item is TurretUpgradeResource:
 		var upgrade := item as TurretUpgradeResource
 		return "Damage: %+.1f\nInterval: %+.2fs\nRadius: %+.1f" % [
 			upgrade.damage_bonus,
 			-upgrade.interval_reduction,
 			upgrade.radius,
+		]
+	if item is ShieldUpgradeResource:
+		var shield_upg := item as ShieldUpgradeResource
+		return "Shield HP: %+.0f\nHP: %+.0f\nRange: %+.0f" % [
+			shield_upg.shield_protection,
+			shield_upg.health_bonus,
+			shield_upg.radius,
 		]
 	return ""
 

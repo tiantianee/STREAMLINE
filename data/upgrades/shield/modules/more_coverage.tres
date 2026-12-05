@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+
+[resource]
+script = ExtResource("1_upg")
+id = &"more_coverage"
+display_name = "More Coverage"
+description = "Range: +15, HP: +40"
+radius = 15.0
+health_bonus = 40.0

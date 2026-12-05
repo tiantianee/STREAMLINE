@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+
+[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" path="res://core/upgrade/shield_effect.gd" id="2_base"]
+[ext_resource type="Script" path="res://core/upgrade/shield_effects/shield_regen_aura_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+regen_per_sec = 20.0
+include_self = false
+
+[resource]
+script = ExtResource("1_upg")
+id = &"healing_tempo"
+display_name = "Healing Tempo"
+description = "Removes all Shield HP. HP: +700. Regenerates all covered units by 20 HP/s. Incompatible with Contingency Module."
+incompatible_ids = Array[StringName]([&"contingency_module"])
+health_bonus = 700.0
+removes_shield_hp = true
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

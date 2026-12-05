@@ -20,16 +20,21 @@ const MIN_RANGE: float = 15.0
 @export var max_slots: int = 5
 
 var equipped: Array[TurretUpgradeResource] = []
+var ex_upgrade: SlotUpgradeResource = null
 
 ## Parallel array to `equipped`: each slot stores a Dictionary keyed by effect index -> state Dict.
 var _slot_states: Array[Dictionary] = []
 var _enemies_in_range: Array[TargetableComponent] = []
 
 
+func get_max_slots() -> int:
+	return max_slots + (ex_upgrade.bonus_slots if ex_upgrade != null else 0)
+
+
 func can_equip(upgrade: TurretUpgradeResource) -> String:
 	if upgrade == null:
 		return "Invalid upgrade."
-	if equipped.size() >= max_slots:
+	if equipped.size() >= get_max_slots():
 		return "No empty upgrade slots."
 
 	for existing: TurretUpgradeResource in equipped:
@@ -75,6 +80,34 @@ func remove_upgrade_by_id(upgrade_id: StringName) -> bool:
 			remove_upgrade_at(i)
 			return true
 	return false
+
+
+func try_equip_ex_upgrade(upgrade: SlotUpgradeResource) -> bool:
+	if upgrade == null or ex_upgrade != null:
+		equip_rejected.emit("EX slot already occupied.")
+		return false
+	ex_upgrade = upgrade
+	_emit_changes()
+	return true
+
+
+## Removes the EX slot expander and returns [old_ex, ...overflow_modules] to return to inventory.
+func remove_ex_upgrade() -> Array[PluginUpgradeResource]:
+	var returned: Array[PluginUpgradeResource] = []
+	if ex_upgrade == null:
+		return returned
+	returned.append(ex_upgrade)
+	ex_upgrade = null
+
+	var limit := get_max_slots()
+	while equipped.size() > limit:
+		var overflow: TurretUpgradeResource = equipped.pop_back()
+		var slot_state: Dictionary = _slot_states.pop_back()
+		_apply_aura_for_upgrade(overflow, slot_state, false)
+		returned.append(overflow)
+
+	_emit_changes()
+	return returned
 
 
 # ---------------------------------------------------------------------------

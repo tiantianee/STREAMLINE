@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://r2uyitlcoscr"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_sckpj"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
 
 [resource]
 script = ExtResource("1_upg")
 id = &"upgraded_radar"
 display_name = "Upgraded Radar"
-description = "Range: +5, Crit-chance: +5%"
-radius = 5.0
+description = "Range: +10, Crit-chance: +5%"
+radius = 10.0
 crit_chance_bonus = 0.05

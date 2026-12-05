@@ -1,10 +1,5 @@
-class_name TurretUpgradeResource extends Resource
+class_name TurretUpgradeResource extends PluginUpgradeResource
 ## Defines a single plug-in upgrade perk that modifies a turret's stats or projectile.
-
-@export var id: StringName = &""
-@export var display_name: String = ""
-@export_multiline var description: String = ""
-@export var icon: Texture2D
 
 @export_group("Stat Modifiers")
 ## Added to the turret's base damage (can be negative, e.g. -5 for AP Round).
@@ -33,12 +28,6 @@ class_name TurretUpgradeResource extends Resource
 @export var interval_override: float = -1.0
 ## If >= 0, replaces the turret's base range radius (e.g. 30.0 for Pump Action).
 @export var range_override: float = -1.0
-
-@export_group("Equip Rules")
-## If non-empty, only ONE upgrade with this group name may be equipped per turret.
-@export var exclusive_group: StringName = &""
-## IDs of upgrades that cannot be equipped alongside this one.
-@export var incompatible_ids: Array[StringName] = []
 
 @export_group("Special Effects")
 ## Reusable UpgradeEffect Strategy Resources applied by UpgradeHandlerComponent.

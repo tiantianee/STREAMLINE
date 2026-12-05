@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://ba74b7fva2rmb"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_yf4r1"]
 
 [resource]
 script = ExtResource("1_upg")
 id = &"caliber_upscale"
 display_name = "Caliber Upscale"
-description = "Damage: +5"
-damage_bonus = 5.0
+description = "Damage: +10"
+damage_bonus = 10.0
