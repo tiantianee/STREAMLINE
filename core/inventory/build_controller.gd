@@ -55,6 +55,10 @@ func _on_card_pressed(item: Resource) -> void:
 
 	target_parent.add_child(entity)
 
+	var gb := entity.get_node_or_null("GridBody") as GridBody
+	if gb:
+		gb.snap_on_ready = false
+
 	if terminal_data and entity.has_method("setup"):
 		entity.call("setup", terminal_data, terminal_seed)
 

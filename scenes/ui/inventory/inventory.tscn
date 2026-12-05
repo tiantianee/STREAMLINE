@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b5sgp66l4uyrk"]
 
-[ext_resource type="Script" path="res://scenes/ui/inventory/inventory.gd" id="1_invui"]
-[ext_resource type="PackedScene" path="res://scenes/ui/inventory/inventory_card.tscn" id="2_card"]
+[ext_resource type="Script" uid="uid://d2pvp2ir3ov5d" path="res://scenes/ui/inventory/inventory.gd" id="1_invui"]
 
 [node name="Inventory" type="Control" unique_id=1733049768]
 layout_mode = 3
@@ -12,9 +11,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_invui")
-card_scene = ExtResource("2_card")
 
-[node name="BottomDock" type="MarginContainer" parent="."]
+[node name="BottomDock" type="MarginContainer" parent="." unique_id=40211284]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -28,18 +26,18 @@ mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
 
-[node name="DockRow" type="HBoxContainer" parent="BottomDock"]
+[node name="DockRow" type="HBoxContainer" parent="BottomDock" unique_id=1722082712]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="PluginsSection" type="VBoxContainer" parent="BottomDock/DockRow"]
+[node name="PluginsSection" type="VBoxContainer" parent="BottomDock/DockRow" unique_id=546265605]
 layout_mode = 2
 mouse_filter = 2
-alignment = 2
 theme_override_constants/separation = 4
+alignment = 2
 
-[node name="PluginsLabel" type="Label" parent="BottomDock/DockRow/PluginsSection"]
+[node name="PluginsLabel" type="Label" parent="BottomDock/DockRow/PluginsSection" unique_id=1018106484]
 layout_mode = 2
 text = "PLUGINS & TURRETS"
 
@@ -49,18 +47,18 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Spacer" type="Control" parent="BottomDock/DockRow"]
+[node name="Spacer" type="Control" parent="BottomDock/DockRow" unique_id=803094405]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="InfraSection" type="VBoxContainer" parent="BottomDock/DockRow"]
+[node name="InfraSection" type="VBoxContainer" parent="BottomDock/DockRow" unique_id=121250935]
 layout_mode = 2
 mouse_filter = 2
-alignment = 2
 theme_override_constants/separation = 4
+alignment = 2
 
-[node name="InfraLabel" type="Label" parent="BottomDock/DockRow/InfraSection"]
+[node name="InfraLabel" type="Label" parent="BottomDock/DockRow/InfraSection" unique_id=213824926]
 layout_mode = 2
 text = "TERMINALS & POWER"
 horizontal_alignment = 2

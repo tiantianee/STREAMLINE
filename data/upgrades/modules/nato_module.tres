@@ -1,12 +1,15 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://ie2rnf4k2j7x"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_bdly0"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://bipfdmwa8hjvc" path="res://assets/placeholder/nato_module.png" id="2_a6upt"]
 
 [resource]
 script = ExtResource("1_upg")
 id = &"nato_module"
 display_name = "NATO Module"
 description = "Fire-rate fixed to 0.02s, Damage: +60, Range: +20. Max 1 weapon module."
+icon = ExtResource("2_a6upt")
 damage_bonus = 60.0
 radius = 20.0
 interval_override = 0.02

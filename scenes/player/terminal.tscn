@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dw445flljivmc"]
 
+[ext_resource type="Shader" uid="uid://bnwbm0bu7damm" path="res://resources/shaders/drop_shadow.gdshader" id="1_8q62f"]
 [ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="1_ic7pm"]
 [ext_resource type="Script" uid="uid://i7cu32t6tnq8" path="res://core/terminal/terminal.gd" id="1_term"]
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="2_dodu3"]
@@ -9,15 +10,23 @@
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_dodu3"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_4mbfd"]
 [ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="9_4mbfd"]
+[ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="10_shadow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wua3w"]
+shader = ExtResource("1_8q62f")
+shader_parameter/shadow_color = Color(0, 0, 0, 0.45)
+shader_parameter/shadow_offset = Vector2(6, 10)
+shader_parameter/blur_radius = 0.0
+shader_parameter/shadow_only = false
 
 [node name="Terminal" type="Node2D" unique_id=673268015]
+material = SubResource("ShaderMaterial_wua3w")
 script = ExtResource("1_term")
 
 [node name="TooltipComponent" type="Node" parent="." unique_id=1394055741]
 script = ExtResource("2_dodu3")
 title = "Terminal"
-description = "A basic 1 x 1 Terminal. What do you expect?"
-debug_mode = true
+description = "You can charge your phone here."
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp", "get_plugged_socket_count()", "get_socket_count()"])
 
 [node name="Visual" type="NinePatchRect" parent="." unique_id=550366837]
@@ -55,3 +64,6 @@ texture_progress = ExtResource("7_4mbfd")
 [node name="EnergyComponent" type="Node" parent="." unique_id=280847371]
 script = ExtResource("9_4mbfd")
 metadata/_custom_type_script = "uid://bwfpm8q5anq06"
+
+[node name="DropShadowComponent" type="Node" parent="." unique_id=351633489]
+script = ExtResource("10_shadow")

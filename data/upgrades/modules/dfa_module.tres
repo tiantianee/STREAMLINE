@@ -1,20 +1,18 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://cbutvdjvulyej"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
-[ext_resource type="Script" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
-[ext_resource type="Script" path="res://core/upgrade/effects/sub_range_bonus_effect.gd" id="3_fx"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Script" uid="uid://gagpa8wvv26m" path="res://core/upgrade/effects/sub_range_bonus_effect.gd" id="3_fx"]
+[ext_resource type="Texture2D" uid="uid://nboi7kr8qf26" path="res://assets/placeholder/dfa_module.png" id="3_p8d7j"]
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
-sub_range = 20.0
-damage_multiplier = 1.15
-trigger_inside = true
 
 [resource]
 script = ExtResource("1_upg")
 id = &"dfa_module"
 display_name = "DFA Module"
-description = "Fire-rate: -150% slower, Damage: +220, Range: +110. Enemies within sub-range (20) take 115% damage. Max 1 weapon module."
+description = "Fire-rate: +150%, Damage: +220, Range: +110. Enemies within sub-range (20) take 115% damage. Max 1 weapon module."
 damage_bonus = 220.0
 radius = 110.0
 interval_multiplier = 2.5

@@ -1,11 +1,39 @@
 [gd_scene format=3 uid="uid://8i834q1lv36i"]
 
 [ext_resource type="Script" uid="uid://bvntbofnod2hq" path="res://scenes/world/_world_manager.gd" id="1_xl4ca"]
-[ext_resource type="PackedScene" uid="uid://dfd1vm223lxnq" path="res://_debug/_test_area.tscn" id="2_l1n13"]
+[ext_resource type="PackedScene" uid="uid://ca0124q5rvhnw" path="res://scenes/world/main_area.tscn" id="2_l1n13"]
+[ext_resource type="Shader" uid="uid://dnnetqte58dv7" path="res://resources/shaders/crt.gdshader" id="3_dvvda"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t551i"]
+shader = ExtResource("3_dvvda")
+shader_parameter/curvature = 0.0250000011875
+shader_parameter/scanline_strength = 0.0
+shader_parameter/scanline_count = 375.7530154732675
+shader_parameter/scanline_speed = -7.1229998633425
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 1.0
+shader_parameter/chroma_offset = 1.0
+shader_parameter/vignette_strength = 0.6
+shader_parameter/brightness = 1.2150000339625
+shader_parameter/flicker = 0.0050000002375
+shader_parameter/noise_amount = 0.027000001282499998
+shader_parameter/border_color = Color(0, 0, 0, 1)
 
 [node name="WorldManager" type="Node" unique_id=1882383361]
 script = ExtResource("1_xl4ca")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1076642120]
+[node name="Stage" parent="." unique_id=612228410 instance=ExtResource("2_l1n13")]
 
-[node name="TestArea" parent="." unique_id=1049191294 instance=ExtResource("2_l1n13")]
+[node name="Shaders" type="CanvasLayer" parent="." unique_id=69373781]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="Shaders" unique_id=1708663127]
+material = SubResource("ShaderMaterial_t551i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1076642120]

@@ -11,12 +11,30 @@ const SOCKET_SCENE := preload("res://scenes/player/socket.tscn")
 @onready var energy: EnergyComponent = $EnergyComponent if has_node("EnergyComponent") else null
 
 var layout: TerminalLayout = null
+var _dragged_plugins: Array[Dictionary] = []
+var _dragging_plugins_active: bool = false
+var _drag_base_scale: Vector2 = Vector2.ONE
 
 
+# Callers: Godot Engine (on node ready).
+# Behavior & Mutations: Connects EnergyComponent and DraggableBody signals and updates initial energy drop.
 func _ready() -> void:
 	if energy:
 		energy.charge_changed.connect(_on_charge_changed)
 		_update_energy_drop()
+	if draggable_body:
+		draggable_body.drag_started.connect(_on_drag_started)
+
+
+# Callers: Godot Engine (every frame).
+# Behavior & Mutations: Keeps mounted plugins aligned with their sockets while Terminal is dragged or snapping/reverting.
+func _process(_delta: float) -> void:
+	if not _dragging_plugins_active:
+		return
+	_sync_dragged_plugins()
+	var still_moving := draggable_body != null and (draggable_body.is_dragging() or draggable_body.is_animating())
+	if not still_moving:
+		_finish_dragged_plugins()
 
 
 # ---------------------------------------------------------------------------
@@ -82,6 +100,72 @@ func _spawn_socket(cell: Vector2i) -> void:
 
 func _on_socket_plugin_changed(_plugin: Node) -> void:
 	_update_energy_drop()
+
+
+# Callers: DraggableBody.drag_started (core/terminal/draggable_body.gd).
+# Behavior & Mutations: Captures all currently mounted socket plugins and lifts their z_index to follow the Terminal during drag.
+func _on_drag_started() -> void:
+	if _dragging_plugins_active:
+		_finish_dragged_plugins()
+	_dragged_plugins.clear()
+	if not sockets_container:
+		return
+
+	_drag_base_scale = scale if scale != Vector2.ZERO else Vector2.ONE
+	var lifted_z := (draggable_body.drag_z_index + 1) if draggable_body else (z_index + 1)
+	for child in sockets_container.get_children():
+		var socket := child as Socket
+		if not socket or socket.is_empty():
+			continue
+		var plugin := socket.plugin as Node2D
+		if not plugin or not is_instance_valid(plugin):
+			continue
+		_dragged_plugins.append({
+			"plugin": plugin,
+			"socket": socket,
+			"orig_z": plugin.z_index,
+			"orig_scale": plugin.scale,
+			"orig_rot": plugin.rotation,
+		})
+		plugin.z_index = lifted_z
+
+	_dragging_plugins_active = not _dragged_plugins.is_empty()
+	if _dragging_plugins_active:
+		_sync_dragged_plugins()
+
+
+# Callers: Terminal._process, Terminal._on_drag_started (core/terminal/terminal.gd).
+# Behavior & Mutations: Updates global_position, scale, and rotation of each mounted plugin to follow its socket.
+func _sync_dragged_plugins() -> void:
+	var scale_ratio := Vector2(
+		scale.x / maxf(_drag_base_scale.x, 0.0001),
+		scale.y / maxf(_drag_base_scale.y, 0.0001)
+	)
+	for entry in _dragged_plugins:
+		var plugin: Node2D = entry["plugin"]
+		var socket: Socket = entry["socket"]
+		if not is_instance_valid(plugin) or not is_instance_valid(socket):
+			continue
+		plugin.global_position = socket.global_position
+		plugin.scale = entry["orig_scale"] * scale_ratio
+		plugin.rotation = entry["orig_rot"] + rotation
+
+
+# Callers: Terminal._process, Terminal._on_drag_started (core/terminal/terminal.gd).
+# Behavior & Mutations: Restores original z_index, scale, and rotation for each dragged plugin and snaps to final socket position.
+func _finish_dragged_plugins() -> void:
+	for entry in _dragged_plugins:
+		var plugin: Node2D = entry["plugin"]
+		var socket: Socket = entry["socket"]
+		if not is_instance_valid(plugin):
+			continue
+		plugin.z_index = entry["orig_z"]
+		plugin.scale = entry["orig_scale"]
+		plugin.rotation = entry["orig_rot"]
+		if is_instance_valid(socket):
+			plugin.global_position = socket.global_position
+	_dragged_plugins.clear()
+	_dragging_plugins_active = false
 
 
 func _update_energy_drop() -> void:

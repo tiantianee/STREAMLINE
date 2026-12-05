@@ -1,25 +1,36 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bibrdle1hvnd5"]
 
-[ext_resource type="Script" path="res://scenes/ui/inventory/inventory_card.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://c8vn4hjswy7m2" path="res://assets/texture/ui/card_contianer_general.png" id="1_5t8bc"]
+[ext_resource type="Script" uid="uid://bx02xi1qs0a4m" path="res://scenes/ui/inventory/inventory_card.gd" id="1_card"]
 
-[node name="InventoryCard" type="PanelContainer"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_65ii4"]
+texture = ExtResource("1_5t8bc")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="Theme" id="Theme_56c54"]
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_65ii4")
+
+[node name="InventoryCard" type="PanelContainer" unique_id=1319322075]
 custom_minimum_size = Vector2(72, 72)
-mouse_filter = 0
+theme = SubResource("Theme_56c54")
 script = ExtResource("1_card")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1762619538]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="PreviewArea" type="Control" parent="VBoxContainer"]
+[node name="PreviewArea" type="Control" parent="VBoxContainer" unique_id=1871789372]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(68, 68)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="TerminalPreview" type="Control" parent="VBoxContainer/PreviewArea"]
+[node name="TerminalPreview" type="Control" parent="VBoxContainer/PreviewArea" unique_id=425190395]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -30,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="IconRect" type="TextureRect" parent="VBoxContainer/PreviewArea"]
+[node name="IconRect" type="TextureRect" parent="VBoxContainer/PreviewArea" unique_id=1003719003]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -42,7 +53,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FallbackLabel" type="Label" parent="VBoxContainer/PreviewArea"]
+[node name="FallbackLabel" type="Label" parent="VBoxContainer/PreviewArea" unique_id=1687763431]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -50,23 +61,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="InfoLabel" type="Label" parent="VBoxContainer"]
+[node name="InfoLabel" type="Label" parent="VBoxContainer" unique_id=1682988351]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CountLabel" type="Label" parent="."]
+[node name="CountLabel" type="Label" parent="." unique_id=1615529989]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-mouse_filter = 2
 horizontal_alignment = 2
 vertical_alignment = 2

@@ -1,14 +1,12 @@
-[gd_resource type="Resource" script_class="InventoryItem" format=3]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://b2lr7snnqyw57"]
 
-[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
-[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://dgluad4xxhnpb" path="res://scenes/turrets/basic_turret.tscn" id="3_scene"]
+[ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://dshu52khyub1j" path="res://assets/texture/shooter_plugin.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://dgluad4xxhnpb" path="res://scenes/plugins_turrets/basic_turret.tscn" id="3_scene"]
 
 [resource]
 script = ExtResource("1_invitem")
 id = &"basic_turret"
 display_name = "Basic Turret"
-category = 1
-stackable = true
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")

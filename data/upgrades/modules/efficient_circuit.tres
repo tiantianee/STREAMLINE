@@ -1,11 +1,15 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://b4uhpuv6jph4w"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_3p4g6"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://cae2gx2ato0j1" path="res://assets/placeholder/circuit_board.png" id="2_rw7u6"]
 
 [resource]
 script = ExtResource("1_upg")
 id = &"efficient_circuit"
 display_name = "Efficient Circuit"
-description = "Health: +10, Fire-rate: +25% faster (-25% interval)"
+description = "Health: +10, Fire-rate: -25%"
+icon = ExtResource("2_rw7u6")
+interval_reduction = 0.25
 health_bonus = 10.0
 interval_multiplier = 0.75

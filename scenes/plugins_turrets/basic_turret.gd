@@ -24,6 +24,8 @@ enum TargetPriority {
 @export var targeting: TargetingComponent
 @export var detection_area: Area2D
 @export var upgrade_handler: UpgradeHandlerComponent
+## Rotation speed (rad/s) for the shooter Visual sprite; 0 or less snaps instantly.
+@export var visual_turn_speed: float = 16.0
 
 @export_group("Range Visuals")
 @export var range_fill_color: Color = Color(1.0, 0.4, 0.2, 0.12)
@@ -41,6 +43,7 @@ var _is_powered: bool = false
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
+@onready var visual: Sprite2D = get_node_or_null("Visual") as Sprite2D
 
 
 ## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health) and base plugin shield detection.
@@ -61,6 +64,7 @@ func _ready() -> void:
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
 	SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
+	SignalBus.turret_upgrades_changed.connect(_on_turret_upgrades_changed)
 	if detection_area:
 		_init_detection_circle()
 		detection_area.area_entered.connect(_on_detection_area_entered)
@@ -80,6 +84,17 @@ func _ready() -> void:
 		_on_power_changed(true) #mount.is_powered
 	else:
 		_on_power_changed(false)
+
+	_update_upgrade_visual_frame()
+
+
+# Callers: Godot Engine (when node exits scene tree).
+# Behavior & Mutations: Disconnects SignalBus listeners to prevent dangling calls after turret removal.
+func _exit_tree() -> void:
+	if SignalBus.upgrade_panel_toggled.is_connected(_on_upgrade_panel_toggled):
+		SignalBus.upgrade_panel_toggled.disconnect(_on_upgrade_panel_toggled)
+	if SignalBus.turret_upgrades_changed.is_connected(_on_turret_upgrades_changed):
+		SignalBus.turret_upgrades_changed.disconnect(_on_turret_upgrades_changed)
 
 
 ## Purpose: open (or close) the upgrade panel for this turret.
@@ -104,6 +119,27 @@ func _on_upgrade_panel_toggled(is_open: bool, toggled_target: Node) -> void:
 	if next_selected != _is_selected:
 		_is_selected = next_selected
 		queue_redraw()
+
+
+## Purpose: refresh the attack range perimeter and upgrade sprite frame when upgrades change on this turret.
+## Triggered by: SignalBus.turret_upgrades_changed.
+## Mutates: visual.frame; queues a redraw when _is_selected is true.
+func _on_turret_upgrades_changed(turret: Node) -> void:
+	if turret != self:
+		return
+	_update_upgrade_visual_frame()
+	if _is_selected:
+		queue_redraw()
+
+
+# Callers: BasicTurret._ready, BasicTurret._on_turret_upgrades_changed (scenes/plugins_turrets/basic_turret.gd).
+# Behavior & Mutations: Sets visual.frame based on equipped upgrade count, clamped to available spritesheet frames.
+func _update_upgrade_visual_frame() -> void:
+	if visual == null:
+		return
+	var upgrade_count := upgrade_handler.equipped.size() if upgrade_handler != null else upgrades.size()
+	var max_frame := maxi(visual.hframes * visual.vframes - 1, 0)
+	visual.frame = clampi(upgrade_count, 0, max_frame)
 
 
 ## Purpose: draw the semi-transparent attack range fill and perimeter when selected.
@@ -134,7 +170,6 @@ func _on_power_changed(powered: bool) -> void:
 		targetable.set_targetable(powered)
 	if hurtbox:
 		hurtbox.set_active(powered)
-	modulate = Color.WHITE if powered else Color(0.65, 0.65, 0.65, 1.0)
 
 
 ## Purpose: remove the turret when its HP reaches 0.
@@ -158,14 +193,16 @@ func _get_tooltip_stats() -> Dictionary:
 	}
 
 
-## Purpose: count time and shoot every time the interval passes while a target is in range.
+## Purpose: count time, aim visual toward target, and shoot every time the interval passes while a target is in range.
 ## Triggered by: Godot, every frame.
-## Mutates: _fire_timer; calls _shoot() when targeting.current_target is valid.
+## Mutates: _fire_timer, visual.rotation; calls _shoot() when targeting.current_target is valid.
 func _process(delta: float) -> void:
 	if not _is_powered:
 		return
 	if targeting == null or targeting.current_target == null or not is_instance_valid(targeting.current_target):
 		return
+
+	_aim_visual_toward(_get_target_direction(), delta)
 
 	_fire_timer += delta
 	var current_interval := get_interval()
@@ -337,6 +374,7 @@ func _shoot() -> void:
 	bullet.global_position = global_position
 
 	var dir := _get_target_direction()
+	_aim_visual_toward(dir, 0.0, true)
 	if bullet is Bullet:
 		var typed_bullet := bullet as Bullet
 		typed_bullet.hit_hurtbox.connect(_on_bullet_hit)
@@ -393,9 +431,21 @@ func _on_detection_area_exited(area: Area2D) -> void:
 
 
 ## Purpose: compute the normalized firing direction toward the current target.
-## Triggered by: _shoot() in basic_turret.gd.
+## Triggered by: _process(), _shoot() in basic_turret.gd.
 ## Mutates: nothing.
 func _get_target_direction() -> Vector2:
 	if targeting != null and targeting.current_target != null and is_instance_valid(targeting.current_target):
 		return (targeting.current_target.global_position - global_position).normalized()
 	return Vector2.UP
+
+
+# Callers: BasicTurret._process, BasicTurret._shoot (scenes/plugins_turrets/basic_turret.gd).
+# Behavior & Mutations: Rotates the shooter Visual sprite (barrel pointing UP at 0 rad) toward dir.
+func _aim_visual_toward(dir: Vector2, delta: float, instant: bool = false) -> void:
+	if visual == null or dir == Vector2.ZERO:
+		return
+	var target_angle := dir.angle() + PI * 0.5
+	if instant or visual_turn_speed <= 0.0:
+		visual.rotation = target_angle
+	else:
+		visual.rotation = lerp_angle(visual.rotation, target_angle, minf(visual_turn_speed * delta, 1.0))

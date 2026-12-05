@@ -1,14 +1,16 @@
-[gd_resource type="Resource" script_class="InventoryItem" format=3]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dyt0rr2l1eel3"]
 
-[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
-[ext_resource type="Texture2D" uid="uid://l3pg6cfu3hsd" path="res://assets/texture/wire_placeholder.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://o6m18rsjrwuq" path="res://assets/texture/wires.png" id="2_sheet"]
 [ext_resource type="PackedScene" uid="uid://l01ped0haud8" path="res://scenes/player/wire.tscn" id="3_scene"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wire"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 0, 32, 32)
 
 [resource]
 script = ExtResource("1_invitem")
 id = &"wire"
 display_name = "Wire"
-category = 1
-stackable = true
-icon = ExtResource("2_icon")
+icon = SubResource("AtlasTexture_wire")
 scene = ExtResource("3_scene")

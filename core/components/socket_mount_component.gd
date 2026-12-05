@@ -4,6 +4,12 @@ class_name SocketMountComponent extends Node
 
 signal power_changed(is_powered: bool)
 
+@export_group("Unpowered Visual")
+## If true, darkens the plugin while it is mounted on an unpowered socket.
+@export var darken_when_unpowered: bool = true
+## Modulate applied to the plugin while its socket is unpowered.
+@export var unpowered_modulate: Color = Color(0.55, 0.55, 0.6, 1.0)
+
 var current_socket: Socket = null
 var is_powered: bool = false
 
@@ -54,10 +60,22 @@ func _on_socket_power_changed(powered: bool) -> void:
 
 
 func _set_powered(value: bool) -> void:
+	_apply_power_visual(value)
 	if is_powered == value:
 		return
 	is_powered = value
 	power_changed.emit(is_powered)
+
+
+# Callers: SocketMountComponent._set_powered (core/components/socket_mount_component.gd).
+# Behavior & Mutations: Darkens the plugin root while it is on an unpowered socket and not being dragged; restores it otherwise.
+func _apply_power_visual(powered: bool) -> void:
+	var plugin_root := get_parent() as CanvasItem
+	if not plugin_root:
+		return
+	var is_dragging := _draggable != null and _draggable.is_dragging()
+	var should_darken := darken_when_unpowered and current_socket != null and not powered and not is_dragging
+	plugin_root.modulate = unpowered_modulate if should_darken else Color.WHITE
 
 
 func _can_drop_at_cell(target_cell: Vector2i) -> bool:
@@ -85,8 +103,10 @@ func _on_drag_ended(success: bool) -> void:
 	_pending_socket = null
 
 
+# Callers: SocketMountComponent._can_drop_at_cell (core/components/socket_mount_component.gd).
+# Behavior & Mutations: Finds an empty Socket at target_cell when inside the scene tree; no state mutations.
 func _find_empty_socket_at_cell(target_cell: Vector2i) -> Socket:
-	if not _grid_body or not _grid_body.grid_world:
+	if not _grid_body or not _grid_body.grid_world or not is_inside_tree():
 		return null
 
 	var world := _grid_body.grid_world

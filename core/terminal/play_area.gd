@@ -22,10 +22,14 @@ func _ready() -> void:
 		grid_world = get_tree().get_first_node_in_group("grid_world") as GridWorld
 	else:
 		_connect_grid_signals()
+	if not SignalBus.grid_expanded.is_connected(_on_grid_expanded):
+		SignalBus.grid_expanded.connect(_on_grid_expanded)
 
 
 func _exit_tree() -> void:
 	_disconnect_grid_signals()
+	if SignalBus.grid_expanded.is_connected(_on_grid_expanded):
+		SignalBus.grid_expanded.disconnect(_on_grid_expanded)
 
 
 func get_rect() -> Rect2i:
@@ -150,4 +154,10 @@ func _disconnect_grid_signals() -> void:
 
 
 func _on_grid_changed(_cell: Vector2i, _body: GridBody) -> void:
+	_dirty = true
+
+
+# Callers: SignalBus.grid_expanded (_global/signal_bus.gd).
+# Behavior & Mutations: Invalidates cached PlayArea rect after GridWorld expands and shifts cell indices.
+func _on_grid_expanded(_new_size: Vector2i) -> void:
 	_dirty = true

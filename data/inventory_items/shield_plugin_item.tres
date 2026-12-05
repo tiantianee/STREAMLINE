@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3]
+
+[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://cetbjc7kcvnhc" path="res://assets/texture/shield_plugin.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://cesx30sah1k40" path="res://scenes/plugins_turrets/shield_plugin.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_invitem")
+id = &"shield_plugin"
+display_name = "Shield Plugin"
+category = 1
+stackable = true
+icon = ExtResource("2_icon")
+scene = ExtResource("3_scene")

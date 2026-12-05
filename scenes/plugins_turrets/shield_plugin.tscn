@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://crjntgdjc017p" path="res://scenes/plugins_turrets/shield_plugin.gd" id="1_3fe8t"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="2_k5gf5"]
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="3_ond75"]
-[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="4_75j50"]
+[ext_resource type="Texture2D" uid="uid://bcswkeh4mm28b" path="res://assets/texture/shield_upgrades.png" id="4_3fe8t"]
+[ext_resource type="Texture2D" uid="uid://b71r5xkavu3jg" path="res://assets/texture/shield_mount.png" id="5_ond75"]
 [ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="5_w6gj8"]
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_61f8k"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_uxffy"]
@@ -17,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
 [ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
 [ext_resource type="Script" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
+[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -53,16 +55,13 @@ debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "Health.hp", "Health.max_hp", "base_damage", "get_damage()", "base_interval", "get_interval()", "target_priority", "upgrades.size()"])
 metadata/_custom_type_script = "uid://dminavbn8nc7m"
 
-[node name="Visual" type="NinePatchRect" parent="." unique_id=386812990]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-texture = ExtResource("4_75j50")
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
+[node name="Visual" type="Sprite2D" parent="." unique_id=1865685738]
+z_index = 1
+texture = ExtResource("4_3fe8t")
+hframes = 6
+
+[node name="Mount" type="Sprite2D" parent="." unique_id=678561005]
+texture = ExtResource("5_ond75")
 
 [node name="DraggableBody" type="Node" parent="." unique_id=1120223370 node_paths=PackedStringArray("progress_bar")]
 script = ExtResource("5_w6gj8")
@@ -141,3 +140,5 @@ shape = SubResource("CircleShape2D_4kxuq")
 
 [node name="ShieldUpgradeHandlerComponent" type="Node" parent="."]
 script = ExtResource("17_shandler")
+[node name="DropShadowComponent" type="Node" parent="."]
+script = ExtResource("20_shadow")
