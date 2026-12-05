@@ -10,6 +10,8 @@ const SHIELD_PROVIDER_META: StringName = &"shield_provider"
 @export var socket_mount_component: SocketMountComponent
 ## Small Area2D (with a CollisionShape2D) that detects shield areas. Layer/mask are set in code.
 @export var shield_detector: Area2D
+## Optional sell behaviour. UpgradePanel reads this to show the Sell button and value.
+@export var sell_component: SellComponent
 
 @onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
 @onready var health: Health = $Health if has_node("Health") else null
@@ -26,6 +28,8 @@ var _under_shield_protection: bool:
 ## Caller: Godot, when the plugin enters the tree (subclasses MUST call super._ready()).
 ## Mutates: shield_detector layer/mask + signals; hurtbox (active on); connects hurtbox.damaged and health.died.
 func _ready() -> void:
+	if sell_component == null:
+		sell_component = get_node_or_null("SellComponent") as SellComponent
 	if shield_detector:
 		shield_detector.collision_layer = 0
 		shield_detector.collision_mask = SHIELD_LAYER_MASK
@@ -88,3 +92,17 @@ func _on_died() -> void:
 	if hurtbox:
 		hurtbox.set_active(false)
 	queue_free()
+
+
+## Caller: SellComponent.sell() (core/shop_and_currency/sell_component.gd).
+## Mutates: hurtbox (off); frees the plugin without running death side effects.
+func dismantle() -> void:
+	if hurtbox:
+		hurtbox.set_active(false)
+	queue_free()
+
+
+## Caller: SellComponent.sell() (core/shop_and_currency/sell_component.gd), before dismantle().
+## Mutates: nothing here. Subclasses override to drain and return their equipped upgrades.
+func take_all_upgrades() -> Array:
+	return []

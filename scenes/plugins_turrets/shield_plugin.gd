@@ -75,6 +75,14 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, r, 0.0, TAU, 64, perimeter_line_color, perimeter_line_width, true)
 
 
+## Caller: SellComponent.sell() (core/shop_and_currency/sell_component.gd), before dismantle().
+## Mutates: `upgrades` (cleared); returns the drained shield upgrades for the inventory.
+func take_all_upgrades() -> Array:
+	var drained: Array = upgrades.duplicate()
+	upgrades.clear()
+	return drained
+
+
 ## Caller: UpgradePanel._refresh_stats() and ShieldPlugin._ready()/_process().
 ## Mutates: nothing.
 func get_shield_protection() -> float:

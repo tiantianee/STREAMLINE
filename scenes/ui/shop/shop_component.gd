@@ -119,7 +119,18 @@ func _refresh_balance() -> void:
 		balance_label.text = "Balance: --"
 
 
-# Callers: ShopUI._on_item_selected, ShopUI._on_buy_requested.
+# Caller: UpgradeSellComponent.get_sell_price (core/shop_and_currency/upgrade_sell_component.gd).
+# Mutates: nothing. Returns the shop price for an item resource, or 0 when it is not sold here.
+func get_price_for(item: Resource) -> float:
+	if item == null:
+		return 0.0
+	for purchasable in _all_items:
+		if purchasable != null and purchasable.item == item:
+			return purchasable.price
+	return 0.0
+
+
+# Caller: ShopUI._on_item_selected, ShopUI._on_buy_requested.
 # Behavior & Mutations: Returns whether currency_component.balance >= purchasable.price; no state mutations.
 func _can_afford(purchasable: PurchasableResource) -> bool:
 	if currency_component == null or purchasable == null:
@@ -151,8 +162,8 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 	if result is String:
 		return
 
-	if upgrade_inventory != null and purchasable.item is TurretUpgradeResource:
-		upgrade_inventory.add_upgrade(purchasable.item as TurretUpgradeResource)
+	if upgrade_inventory != null and (purchasable.item is TurretUpgradeResource or purchasable.item is ShieldUpgradeResource):
+		upgrade_inventory.add_upgrade(purchasable.item)
 	elif build_inventory != null and purchasable.item is InventoryItem:
 		build_inventory.add_item(purchasable.item as InventoryItem)
 

@@ -39,6 +39,7 @@ func _ready() -> void:
 	SignalBus.shop_closed.connect(_on_shop_closed)
 	SignalBus.shop_item_purchased.connect(_on_shop_item_purchased)
 	SignalBus.core_died.connect(_on_core_died)
+	SignalBus.balance_changed.connect(_on_balance_changed)
 
 	if spawner:
 		spawner.enemy_count_changed.connect(_on_enemy_count_changed)
@@ -63,6 +64,8 @@ func _exit_tree() -> void:
 		SignalBus.shop_item_purchased.disconnect(_on_shop_item_purchased)
 	if SignalBus.core_died.is_connected(_on_core_died):
 		SignalBus.core_died.disconnect(_on_core_died)
+	if SignalBus.balance_changed.is_connected(_on_balance_changed):
+		SignalBus.balance_changed.disconnect(_on_balance_changed)
 
 
 ## Caller: top_bar.resized, or _ready() (deferred, after layout settles).
@@ -96,7 +99,6 @@ func _on_wave_started(wave: int) -> void:
 
 
 func _on_wave_ended(_wave: int) -> void:
-	_refresh_balance()
 	if shop_ui and not shop_ui.visible:
 		shop_ui.open_shop()
 
@@ -112,12 +114,11 @@ func _on_shop_closed() -> void:
 
 
 func _on_shop_item_purchased(_purchasable: PurchasableResource) -> void:
-	_refresh_balance()
+	pass
 
 
 func _on_enemy_count_changed(alive: int, pending: int) -> void:
 	enemies_label.text = "Enemies: %d" % (alive + pending)
-	_refresh_balance()
 
 
 func _on_core_hp_changed(current: float, maximum: float) -> void:
@@ -143,6 +144,12 @@ func _refresh_state() -> void:
 	shop_button.disabled = wave_handler.state == WaveHandler.State.BATTLE
 	if wave_handler.state != WaveHandler.State.BATTLE:
 		enemies_label.text = "Enemies: 0"
+
+
+## Caller: SignalBus.balance_changed (emitted by currency_component.gd).
+## Mutates: balance_label.text only.
+func _on_balance_changed(balance: float) -> void:
+	balance_label.text = "$%.0f" % balance
 
 
 func _refresh_balance() -> void:

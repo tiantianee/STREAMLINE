@@ -132,8 +132,9 @@ base_health = 150
 
 [node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
 
-[node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory") instance=ExtResource("24_r7o8q")]
+[node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory", "shop") instance=ExtResource("24_r7o8q")]
 inventory = NodePath("../../Managers/UpgradeInventory")
+shop = NodePath("../ShopUI")
 
 [node name="Inventory" parent="HUD" index="1" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
 inventory = NodePath("../../Managers/BuildInventory")

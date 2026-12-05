@@ -17,6 +17,8 @@ var target: Node = null
 @onready var range_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/RangeLabel")
 @onready var slots_container: HBoxContainer = get_node_or_null("MarginContainer/MainHBox/SlotsColumn/SlotsContainer")
 @onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/MainHBox/InventoryColumn/ScrollContainer/InventoryGrid")
+@onready var sell_value_label: Label = get_node_or_null("%SellValueLabel")
+@onready var sell_button: Button = get_node_or_null("%SellButton")
 
 
 func _ready() -> void:
@@ -42,8 +44,11 @@ func _ready() -> void:
 		SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
 	if inventory:
 		inventory.inventory_changed.connect(_refresh_inventory)
+	if sell_button:
+		sell_button.pressed.connect(_on_sell_pressed)
 	_rebuild_equipment_slots()
 	_refresh_inventory()
+	_refresh_sell()
 	# If bind_target() was called before _ready() ran, apply the stats and slots now.
 	if target != null:
 		_refresh_stats()
@@ -109,6 +114,7 @@ func bind_target(new_target: Node) -> void:
 		return
 	_refresh_stats()
 	_refresh_equipment_slots()
+	_refresh_sell()
 
 
 ## Assigns or swaps the UpgradeInventory source at runtime.
@@ -174,7 +180,7 @@ func _refresh_equipment_slots() -> void:
 		var slot := slot_nodes[i] as UpgradeSlot
 		if not slot:
 			continue
-		var upgrade: TurretUpgradeResource = equipped[i] if i < equipped.size() else null
+		var upgrade: Resource = equipped[i] if i < equipped.size() else null
 		slot.set_upgrade(upgrade, i)
 
 
@@ -196,14 +202,55 @@ func _refresh_inventory() -> void:
 		slot.slot_clicked.connect(_on_inventory_slot_clicked)
 
 
+## Caller: bind_target(), _ready(), _on_target_upgrades_changed() (upgrade_panel.gd).
+## Mutates: sell_button.visible/disabled/tooltip_text, sell_value_label.text/visible.
+func _refresh_sell() -> void:
+	if sell_button == null or sell_value_label == null:
+		return
+	var sell := _get_sell_component()
+	if sell == null:
+		sell_button.visible = false
+		sell_value_label.visible = false
+		return
+	var can_sell := sell.can_sell()
+	sell_button.visible = true
+	sell_value_label.visible = true
+	sell_value_label.text = "Sell: $%.0f" % sell.get_sell_value()
+	sell_button.disabled = not can_sell
+	sell_button.tooltip_text = "" if can_sell else sell.get_block_reason()
+
+
+## Caller: _refresh_sell() and _on_sell_pressed() (upgrade_panel.gd).
+## Mutates: nothing. Returns the bound target's SellComponent, or null when it has none.
+func _get_sell_component() -> SellComponent:
+	if target == null or not is_instance_valid(target):
+		return null
+	var from_target = target.get("sell_component")
+	if from_target is SellComponent:
+		return from_target
+	return target.get_node_or_null("SellComponent") as SellComponent
+
+
+## Caller: sell_button.pressed (upgrade_panel.tscn).
+## Mutates: the target (freed by SellComponent.sell()); closes the panel on success.
+func _on_sell_pressed() -> void:
+	var sell := _get_sell_component()
+	if sell == null or not sell.can_sell():
+		_refresh_sell()
+		return
+	if sell.sell():
+		close_panel()
+
+
 func _on_target_upgrades_changed(changed_target: Node) -> void:
 	# Ignore signals from other turrets/objects that aren't currently selected.
 	if changed_target == target:
 		_refresh_stats()
 		_refresh_equipment_slots()
+		_refresh_sell()
 
 
-func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeResource) -> void:
+func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
 	if target == null or upgrade == null:
 		return
 	# Unequip from the target and return the upgrade back to the player's inventory.
@@ -213,8 +260,10 @@ func _on_equipment_slot_clicked(slot_index: int, upgrade: TurretUpgradeResource)
 			inventory.add_upgrade(upgrade)
 
 
-func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) -> void:
+func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
 	if target == null or upgrade == null:
+		return
+	if not _target_accepts(upgrade):
 		return
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
@@ -228,9 +277,11 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: TurretUpgradeResource) 
 			inventory.remove_upgrade_at(inv_index)
 
 
-func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResource, source_type: String, source_index: int) -> void:
+func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_type: String, source_index: int) -> void:
 	# Only accept drops coming from the inventory list.
 	if target == null or source_type != "inventory":
+		return
+	if not _target_accepts(upgrade):
 		return
 	var equipped: Array = target.get("upgrades")
 	if equipped != null and equipped.size() >= max_slots:
@@ -241,3 +292,11 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: TurretUpgradeResourc
 			return
 		if inventory:
 			inventory.remove_upgrade_at(source_index)
+
+
+## Caller: _on_inventory_slot_clicked(), _on_equipment_slot_dropped() (upgrade_panel.gd).
+## Mutates: nothing. Prevents feeding a shield module to a turret (and vice versa).
+func _target_accepts(upgrade: Resource) -> bool:
+	if target is ShieldPlugin:
+		return upgrade is ShieldUpgradeResource
+	return upgrade is TurretUpgradeResource

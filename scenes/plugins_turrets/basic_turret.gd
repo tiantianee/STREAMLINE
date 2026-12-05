@@ -155,6 +155,35 @@ func _on_died() -> void:
 	super._on_died()
 
 
+## Purpose: sell/dismantle the turret without running the death path.
+## Triggered by: SellComponent.sell() (core/shop_and_currency/sell_component.gd).
+## Mutates: targetable (off), then delegates hurtbox cleanup and queue_free() to super.dismantle().
+func dismantle() -> void:
+	if targetable:
+		targetable.set_targetable(false)
+	super.dismantle()
+
+
+## Purpose: drain every equipped upgrade so the seller can return them to the inventory.
+## Triggered by: SellComponent.sell(), before dismantle().
+## Mutates: upgrade_handler.equipped (via remove_upgrade_at so effects/auras are cleaned up),
+##          the mirrored `upgrades` array; emits upgrades_changed. Returns the drained upgrades.
+func take_all_upgrades() -> Array:
+	var drained: Array = []
+	if upgrade_handler != null:
+		while not upgrade_handler.equipped.is_empty():
+			var removed := upgrade_handler.remove_upgrade_at(upgrade_handler.equipped.size() - 1)
+			if removed == null:
+				break
+			drained.append(removed)
+		upgrades = upgrade_handler.equipped
+	else:
+		drained = upgrades.duplicate()
+		upgrades.clear()
+	upgrades_changed.emit()
+	return drained
+
+
 ## Purpose: give the tooltip the turret's damage and interval text.
 ## Triggered by: TooltipComponent, through stats_provider.
 ## Mutates: nothing.

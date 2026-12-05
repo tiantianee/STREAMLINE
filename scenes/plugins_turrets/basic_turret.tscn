@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_30b6h"]
 [ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_ujpv2"]
 [ext_resource type="Script" uid="uid://coeh7uuukolx5" path="res://core/upgrade/upgrade_handler_component.gd" id="19_btamf"]
+[ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="20_sell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -36,7 +37,7 @@ radius = 175.18275
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
 
-[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler", "socket_mount_component", "shield_detector")]
+[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler", "socket_mount_component", "shield_detector", "sell_component")]
 z_index = 1
 script = ExtResource("1_xbowg")
 default_bullet_scene = ExtResource("2_btamf")
@@ -45,6 +46,7 @@ detection_area = NodePath("DetectionArea")
 upgrade_handler = NodePath("UpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
 shield_detector = NodePath("ShieldDetector")
+sell_component = NodePath("SellComponent")
 
 [node name="GridBody" type="Node" parent="." unique_id=1234369890]
 script = ExtResource("3_tvija")
@@ -88,6 +90,10 @@ script = ExtResource("9_ye7if")
 
 [node name="SocketMountComponent" type="Node" parent="." unique_id=1892604673]
 script = ExtResource("10_iqcnx")
+
+[node name="SellComponent" type="Node" parent="."]
+script = ExtResource("20_sell")
+base_value = 150.0
 
 [node name="InteractComponent" type="Node" parent="." unique_id=487983538 node_paths=PackedStringArray("target_component")]
 script = ExtResource("11_20iay")

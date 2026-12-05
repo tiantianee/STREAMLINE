@@ -12,6 +12,7 @@ var _countdown_timer: Timer = null
 
 
 func _ready() -> void:
+	add_to_group("wave_handler")
 	_ensure_timer()
 
 

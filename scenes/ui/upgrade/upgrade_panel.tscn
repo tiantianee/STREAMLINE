@@ -3,6 +3,30 @@
 [ext_resource type="Theme" uid="uid://cguil2k5elj2s" path="res://resources/theme/shop_theme.tres" id="1_fgs0t"]
 [ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="1_panel"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sell_normal"]
+bg_color = Color(0.55, 0.12, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.25, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sell_hover"]
+bg_color = Color(0.7, 0.18, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.4, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="UpgradePanel" type="PanelContainer" unique_id=999885731]
 custom_minimum_size = Vector2(560, 120)
 theme = ExtResource("1_fgs0t")
@@ -41,6 +65,19 @@ text = "Reload Speed: 1.00s"
 [node name="RangeLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn"]
 layout_mode = 2
 text = "Range: 175"
+
+[node name="SellValueLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sell: $0"
+
+[node name="SellButton" type="Button" parent="MarginContainer/MainHBox/StatsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.85, 1)
+theme_override_styles/hover = SubResource("StyleBoxFlat_sell_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_sell_normal")
+text = "Sell"
 
 [node name="SlotsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=738843880]
 layout_mode = 2
