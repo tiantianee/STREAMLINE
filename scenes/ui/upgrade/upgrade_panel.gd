@@ -14,6 +14,7 @@ var target: Node = null
 @onready var title_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/TitleLabel")
 @onready var damage_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/DamageLabel")
 @onready var reload_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/ReloadLabel")
+@onready var range_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/RangeLabel")
 @onready var slots_container: HBoxContainer = get_node_or_null("MarginContainer/MainHBox/SlotsColumn/SlotsContainer")
 @onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/MainHBox/InventoryColumn/ScrollContainer/InventoryGrid")
 
@@ -141,6 +142,8 @@ func _refresh_stats() -> void:
 		title_label.text = "No Target"
 		damage_label.text = "Damage: -"
 		reload_label.text = "Reload Speed: -"
+		if range_label:
+			range_label.text = "Range: -"
 		return
 
 	title_label.text = target.name
@@ -148,12 +151,16 @@ func _refresh_stats() -> void:
 		var shield := target as ShieldPlugin
 		damage_label.text = "Shield: %.1f" % shield.get_shield_protection()
 		reload_label.text = "Recharge: %.2fs" % shield.get_interval()
+		if range_label:
+			range_label.text = "Range: %.0f" % shield.get_range()
 		return
 
 	if target.has_method("get_damage"):
 		damage_label.text = "Damage: %.1f" % target.get_damage()
 	if target.has_method("get_interval"):
 		reload_label.text = "Reload Speed: %.2fs" % target.get_interval()
+	if range_label and target.has_method("get_range"):
+		range_label.text = "Range: %.0f" % target.get_range()
 
 
 ## Syncs the middle equipment slot squares with the target's upgrades array.

@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://coto1kkfufa4p"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_c2sc8"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://drglq06eeu8tk" path="res://assets/placeholder/copper_plate.png" id="2_ysnuj"]
 
 [resource]
 script = ExtResource("1_upg")
 id = &"copper_plate"
 display_name = "Copper Plate"
 description = "Health: +15"
+icon = ExtResource("2_ysnuj")
 health_bonus = 15.0

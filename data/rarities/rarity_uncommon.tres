@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RarityResource" format=3 uid="uid://cnneeurpvv7jr"]
+
+[ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="1_hgcoy"]
+
+[resource]
+script = ExtResource("1_hgcoy")
+category = 2
+display_name = "Uncommon"
+weight = 25.0
+tint = Color(0.29803923, 0.6862745, 0.3137255, 1)
+metadata/_custom_type_script = "uid://cdohmc6yibqqg"

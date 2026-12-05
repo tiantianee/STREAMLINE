@@ -6,6 +6,14 @@ class_name ShopUI extends Control
 @export var currency_component: CurrencyComponent
 @export var upgrade_inventory: UpgradeInventory
 
+@export var rarities: Array[RarityResource]
+@export var special_slot_count: int = 4
+
+# Current SPECIAL offer; stays fixed until the next cycle.
+var _current_offer: Array[PurchasableResource] = []
+# category -> RarityResource lookup for ShopItem styling.
+var _rarity_by_category: Dictionary = {}
+
 @onready var catalog: ShopCatalog = get_node_or_null("%ShopCatalog")
 @onready var info_panel: ShopInfoPanel = get_node_or_null("%ShopInfoPanel")
 @onready var balance_label: Label = get_node_or_null("%BalanceLabel")
@@ -20,17 +28,21 @@ func start_interaction() -> void:
 	open_shop()
 
 
-# Callers: Godot Engine (on node ready).
-# Behavior & Mutations: Loads items from shop_folder, hides the shop, connects SignalBus shop signals and close_button.pressed.
+# Caller: Godot Engine (on node ready).
+# Mutates: _all_items, _rarity_by_category, _current_offer, visibility, SignalBus connections.
 func _ready() -> void:
 	_all_items = _load_items(shop_folder)
+	for rarity in rarities:
+		if rarity != null:
+			_rarity_by_category[rarity.category] = rarity
+	roll_offer()
 	visible = false
 	SignalBus.shop_item_selected.connect(_on_item_selected)
 	SignalBus.shop_buy_requested.connect(_on_buy_requested)
 	if close_button != null:
 		close_button.pressed.connect(close_shop)
-	# Example: restock whenever a wave ends (use your own signal name).
-	# SignalBus.wave_ended.connect(restock_all)
+	# Example: start a new shop cycle whenever a wave ends (use your own signal name).
+	# SignalBus.wave_ended.connect(new_cycle)
 
 
 # Callers: ShopUI._ready.
@@ -63,33 +75,33 @@ func categorize_item(
 			special_items.append(item)
 
 
-# Callers: External game/wave/UI scripts.
-# Behavior & Mutations: Refills every item's stock; re-populates the catalog if the shop is open.
+# Caller: ShopUI.new_cycle, external scripts.
+# Mutates: every item's stock only. It no longer re-populates the UI or re-rolls.
 func restock_all() -> void:
 	for item in _all_items:
 		item.restock()
-	if visible:
-		open_shop()
 
 
-# Callers: External game/wave/UI scripts, ShopUI.start_interaction.
-# Behavior & Mutations: Shows the shop, populates catalog, clears info_panel, refreshes balance_label, and emits SignalBus.shop_opened.
+# Caller: External game/wave/UI scripts, ShopUI.start_interaction, ShopUI.new_cycle.
+# Mutates: visible, catalog rows, info_panel, balance_label; emits SignalBus.shop_opened.
 func open_shop() -> void:
-	var special_shop_items: Array[PurchasableResource] = []
-	var basic_shop_items: Array[PurchasableResource] = []
-	categorize_item(_all_items, special_shop_items, basic_shop_items)
+	var special_items: Array[PurchasableResource] = []
+	var basic_items: Array[PurchasableResource] = []
+	categorize_item(_all_items, special_items, basic_items)
+
+	if _current_offer.is_empty():
+		roll_offer()
 
 	visible = true
-	catalog.populate(special_shop_items, basic_shop_items)
+	catalog.populate(_current_offer, basic_items)
 	info_panel.clear()
 	_refresh_balance()
 	SignalBus.shop_opened.emit()
 
 
-# Callers: close_button.pressed (scenes/ui/shop/shop_ui.tscn) or external scripts.
-# Behavior & Mutations: Hides the shop and emits SignalBus.shop_closed. Then it also restock all items
+# Caller: close_button.pressed (scenes/ui/shop/shop_ui.tscn) or external scripts.
+# Mutates: visible; emits SignalBus.shop_closed. Does not restock or re-roll.
 func close_shop() -> void:
-	restock_all()
 	visible = false
 	SignalBus.shop_closed.emit()
 
@@ -134,3 +146,26 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 	_refresh_balance()
 	info_panel.display_item(purchasable, _can_afford(purchasable))
 	SignalBus.shop_item_purchased.emit(purchasable)
+
+# Caller: ShopUI._ready, ShopUI.new_cycle.
+# Mutates: _current_offer (replaced with a fresh weighted pick of special_slot_count items).
+func roll_offer() -> void:
+	var special_items: Array[PurchasableResource] = []
+	var basic_items: Array[PurchasableResource] = []
+	categorize_item(_all_items, special_items, basic_items)
+	_current_offer = ShopRoller.pick(special_items, rarities, special_slot_count)
+
+
+# Caller: wave-end signal (once you connect it), external game scripts.
+# Mutates: every item's stock, _current_offer; re-populates the catalog if the shop is open.
+func new_cycle() -> void:
+	restock_all()
+	roll_offer()
+	if visible:
+		open_shop()
+
+
+# Caller: ShopItem / ShopCatalog when styling a card.
+# Mutates: nothing. Returns the RarityResource for a category, or null (BASIC has none).
+func get_rarity(category: PurchasableResource.Shopping_Category) -> RarityResource:
+	return _rarity_by_category.get(category) as RarityResource

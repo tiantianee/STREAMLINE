@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RarityResource" format=3 uid="uid://4t3cjvgw1abm"]
+
+[ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="1_fajgy"]
+
+[resource]
+script = ExtResource("1_fajgy")
+category = 5
+display_name = "LEGENDARY"
+weight = 1.0
+tint = Color(1, 0.7019608, 0, 1)
+metadata/_custom_type_script = "uid://cdohmc6yibqqg"

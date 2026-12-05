@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_ujpv2"]
 [ext_resource type="Texture2D" uid="uid://dshu52khyub1j" path="res://assets/texture/shooter_plugin.png" id="18_xbowg"]
 [ext_resource type="Texture2D" uid="uid://mb5dlmsujbb2" path="res://assets/texture/plugin_mount.png" id="19_btamf"]
+[ext_resource type="Script" uid="uid://coeh7uuukolx5" path="res://core/upgrade/upgrade_handler_component.gd" id="19_btamf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -36,12 +37,13 @@ radius = 175.18275
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
 
-[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "socket_mount_component", "shield_detector")]
+[node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler", "socket_mount_component", "shield_detector")]
 z_index = 1
 script = ExtResource("1_xbowg")
 default_bullet_scene = ExtResource("2_btamf")
 targeting = NodePath("TargetingComponent")
 detection_area = NodePath("DetectionArea")
+upgrade_handler = NodePath("UpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
 shield_detector = NodePath("ShieldDetector")
 
@@ -145,3 +147,6 @@ offset = Vector2(0, -6)
 
 [node name="Mount" type="Sprite2D" parent="." unique_id=1156934560]
 texture = ExtResource("19_btamf")
+[node name="UpgradeHandlerComponent" type="Node" parent="." unique_id=1054147054]
+script = ExtResource("19_btamf")
+metadata/_custom_type_script = "uid://coeh7uuukolx5"
