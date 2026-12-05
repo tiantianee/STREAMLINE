@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_hx3l8"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_30b6h"]
 [ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_ujpv2"]
+[ext_resource type="Script" uid="uid://coeh7uuukolx5" path="res://core/upgrade/upgrade_handler_component.gd" id="19_btamf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -147,3 +148,7 @@ collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldDetector" unique_id=2000438658]
 shape = SubResource("CapsuleShape2D_4kxuq")
+
+[node name="UpgradeHandlerComponent" type="Node" parent="." unique_id=1054147054]
+script = ExtResource("19_btamf")
+metadata/_custom_type_script = "uid://coeh7uuukolx5"

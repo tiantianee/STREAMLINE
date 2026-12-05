@@ -25,11 +25,17 @@ enum TargetPriority {
 @export var detection_area: Area2D
 @export var upgrade_handler: UpgradeHandlerComponent
 
+@export_group("Range Visuals")
+@export var range_fill_color: Color = Color(1.0, 0.4, 0.2, 0.12)
+@export var range_line_color: Color = Color(1.0, 0.5, 0.2, 0.85)
+@export var range_line_width: float = 2.0
+
 ## Currently equipped upgrade resources (mirrored from upgrade_handler for UI compatibility).
 var upgrades: Array[TurretUpgradeResource] = []
 
 var _fire_timer: float = 0.0
 var _base_max_hp: float = 100.0
+var _is_selected: bool = false
 var _detection_circle: CircleShape2D = null
 var _is_powered: bool = false
 
@@ -54,6 +60,7 @@ func _ready() -> void:
 		_base_max_hp = health.max_hp
 	if targeting and detection_area:
 		targeting.bind(detection_area, self)
+	SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
 	if detection_area:
 		_init_detection_circle()
 		detection_area.area_entered.connect(_on_detection_area_entered)
@@ -70,7 +77,7 @@ func _ready() -> void:
 	var mount: SocketMountComponent = socket_mount_component if socket_mount_component else get_node_or_null("SocketMountComponent") as SocketMountComponent
 	if mount:
 		mount.power_changed.connect(_on_power_changed)
-		_on_power_changed(mount.is_powered)
+		_on_power_changed(true) #mount.is_powered
 	else:
 		_on_power_changed(false)
 
@@ -87,6 +94,29 @@ func start_interaction() -> void:
 ## Mutates: nothing here; emits SignalBus.upgrade_panel_toggled(false).
 func _on_drag_started() -> void:
 	SignalBus.upgrade_panel_toggled.emit(false, self)
+
+
+## Purpose: show or hide the attack range perimeter when this turret is selected in UpgradePanel.
+## Triggered by: SignalBus.upgrade_panel_toggled.
+## Mutates: _is_selected; queues a redraw.
+func _on_upgrade_panel_toggled(is_open: bool, toggled_target: Node) -> void:
+	var next_selected: bool = is_open and toggled_target == self
+	if next_selected != _is_selected:
+		_is_selected = next_selected
+		queue_redraw()
+
+
+## Purpose: draw the semi-transparent attack range fill and perimeter when selected.
+## Triggered by: Godot, when queue_redraw() is called.
+## Mutates: canvas draw commands.
+func _draw() -> void:
+	if not _is_selected:
+		return
+	var r: float = get_range()
+	if r <= 0.0:
+		return
+	draw_circle(Vector2.ZERO, r, range_fill_color)
+	draw_arc(Vector2.ZERO, r, 0.0, TAU, 64, range_line_color, range_line_width, true)
 
 
 ## Purpose: reduce the turret's HP by the damage an enemy bullet dealt.

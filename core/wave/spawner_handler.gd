@@ -74,7 +74,7 @@ func _spawn_one() -> void:
 
 	var enemy := enemy_scene.instantiate() as Enemy
 	spawn_parent.add_child(enemy)
-	enemy.global_position = grid_world.grid_to_world_center(play_area.random_edge_cell())
+	enemy.global_position = _pick_off_arena_spawn_pos()
 
 	var scaled_hp := roundi(base_enemy_hp * pow(hp_growth, _current_wave - 1))
 	var scaled_dmg := roundi(base_enemy_damage * pow(damage_growth, _current_wave - 1))
@@ -107,6 +107,26 @@ func _on_core_died(is_main: bool, _max_health: int) -> void:
 	if is_main:
 		_spawn_timer.stop()
 		_pending_spawns = 0
+
+
+func _pick_off_arena_spawn_pos() -> Vector2:
+	var pad := 2
+	var min_x := -pad
+	var max_x := grid_world.cell_x_amount - 1 + pad
+	var min_y := -pad
+	var max_y := grid_world.cell_y_amount - 1 + pad
+
+	var cell := Vector2i.ZERO
+	match randi_range(0, 3):
+		0:
+			cell = Vector2i(randi_range(min_x, max_x), min_y)
+		1:
+			cell = Vector2i(max_x, randi_range(min_y, max_y))
+		2:
+			cell = Vector2i(randi_range(min_x, max_x), max_y)
+		_:
+			cell = Vector2i(min_x, randi_range(min_y, max_y))
+	return grid_world.grid_to_world_center(cell)
 
 
 func _find_core_target() -> TargetableComponent:
