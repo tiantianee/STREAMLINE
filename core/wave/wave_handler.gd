@@ -1,6 +1,8 @@
 class_name WaveHandler extends Node
 ## Tracks the current wave and phase state, broadcasting transitions via SignalBus.
 
+@export var shop_component: ShopUI
+
 enum State { PREP, BATTLE, SHOP }
 
 var wave: int = 0
@@ -34,6 +36,7 @@ func end_wave() -> void:
 
 	_set_state(State.SHOP)
 	SignalBus.wave_ended.emit(wave)
+	shop_component.new_cycle()
 
 
 func end_shop() -> void:

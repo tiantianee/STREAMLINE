@@ -64,6 +64,8 @@ func clear() -> void:
 	details_label.text = ""
 	buy_button.disabled = true
 	buy_button.text = "Buy"
+	buy_button.text = "Buy"
+	apply_rarity(null)
 
 
 # Callers: ShopInfoPanel.display_item (scenes/ui/shop/shop_info_panel.gd).
@@ -86,6 +88,11 @@ func _format_item_details(item: Resource) -> String:
 			-upgrade.interval_reduction,
 			upgrade.radius,
 		]
+	if item is InventoryItem:
+		var inv_item := item as InventoryItem
+		if not inv_item.description.is_empty():
+			return inv_item.description
+		return "Placeable. Goes to your build inventory."
 	return ""
 
 
@@ -94,3 +101,21 @@ func _format_item_details(item: Resource) -> String:
 func _on_buy_button_pressed() -> void:
 	if current_purchasable != null:
 		SignalBus.shop_buy_requested.emit(current_purchasable)
+
+
+# Caller: ShopInfoPanel.clear, ShopUI._on_item_selected (scenes/ui/shop/shop_ui.gd).
+# Mutates: name_label font colour, this panel's "panel" stylebox override.
+func apply_rarity(rarity: RarityResource) -> void:
+	# Reset first so BASIC items and an empty selection get the default look.
+	remove_theme_stylebox_override("panel")
+	name_label.remove_theme_color_override("font_color")
+	if rarity == null:
+		return
+
+	name_label.add_theme_color_override("font_color", rarity.name_color)
+
+	var base := get_theme_stylebox("panel") as StyleBoxFlat
+	var style: StyleBoxFlat = base.duplicate() if base != null else StyleBoxFlat.new()
+	style.border_color = rarity.tint
+	style.set_border_width_all(2)
+	add_theme_stylebox_override("panel", style)

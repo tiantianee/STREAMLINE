@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cdwbrvawibort" path="res://scenes/ui/shop/shop_component.tscn" id="10_shop"]
 [ext_resource type="PackedScene" uid="uid://b5sgp66l4uyrk" path="res://scenes/ui/inventory/inventory.tscn" id="11_invui"]
 [ext_resource type="PackedScene" uid="uid://pgmaasmetxvj" path="res://scenes/ui/upgrade/upgrade_panel.tscn" id="12_upgpanel"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/main_hud.tscn" id="13_hud"]
+[ext_resource type="PackedScene" uid="uid://bsvdhurx8owql" path="res://scenes/ui/hud/main_hud.tscn" id="13_hud"]
 [ext_resource type="Script" uid="uid://lbnjk38j6tjx" path="res://core/wave/spawner_handler.gd" id="14_spawner"]
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="15_core"]
 [ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="16_invitem"]
@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="21_icon"]
 [ext_resource type="Texture2D" uid="uid://l3pg6cfu3hsd" path="res://assets/texture/wire_placeholder.png" id="22_wire_icon"]
 [ext_resource type="PackedScene" path="res://scenes/player/lever.tscn" id="23_lever"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="29_2um5e"]
 [ext_resource type="Resource" uid="uid://dbf8p24h7qpuv" path="res://data/rarities/rarity_common.tres" id="30_r7o8q"]
@@ -71,6 +72,7 @@ scene = ExtResource("20_shield")
 
 [node name="CurrencyComponent" type="Node" parent="Managers" index="0" unique_id=1203091370]
 script = ExtResource("2_bqppj")
+balance = 500.0
 metadata/_custom_type_script = "uid://cwf6c15blcgg0"
 
 [node name="PowerNetwork" type="Node" parent="Managers" index="1" unique_id=1624879644 node_paths=PackedStringArray("grid_world")]
@@ -78,8 +80,9 @@ script = ExtResource("2_em4sg")
 grid_world = NodePath("../GridWorld")
 metadata/_custom_type_script = "uid://didl6gsdj1jog"
 
-[node name="WaveHandler" type="Node" parent="Managers" index="2" unique_id=909794948]
+[node name="WaveHandler" type="Node" parent="Managers" index="2" unique_id=909794948 node_paths=PackedStringArray("shop_component")]
 script = ExtResource("3_ey2i6")
+shop_component = NodePath("../../HUD/ShopUI")
 metadata/_custom_type_script = "uid://dwwsguvlp2wfp"
 
 [node name="GridWorld" type="Node2D" parent="Managers" index="3" unique_id=389464582]
@@ -125,26 +128,32 @@ spawn_parent = NodePath("../../EntityContainer")
 
 [node name="Core" parent="EntityContainer" parent_id_path=PackedInt32Array(107437663) index="0" unique_id=1281955207 instance=ExtResource("15_core")]
 position = Vector2(640, 328)
+base_health = 150
 
 [node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
 
-[node name="Inventory" parent="HUD" index="0" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
+[node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory") instance=ExtResource("24_r7o8q")]
+inventory = NodePath("../../Managers/UpgradeInventory")
+
+[node name="Inventory" parent="HUD" index="1" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
 inventory = NodePath("../../Managers/BuildInventory")
 
-[node name="MainHUD" parent="HUD" index="1" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "main_core") instance=ExtResource("13_hud")]
+[node name="MainHUD" parent="HUD" index="2" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core") instance=ExtResource("13_hud")]
 wave_handler = NodePath("../../Managers/WaveHandler")
 currency = NodePath("../../Managers/CurrencyComponent")
 spawner = NodePath("../../Managers/SpawnerHandler")
 shop_ui = NodePath("../ShopUI")
+upgrade_inventory_sidebar = NodePath("../UpgradeInventorySidebar")
 main_core = NodePath("../../EntityContainer/Core")
 
-[node name="UpgradePanel" parent="HUD" index="2" unique_id=40572184 node_paths=PackedStringArray("inventory") instance=ExtResource("12_upgpanel")]
+[node name="UpgradePanel" parent="HUD" index="3" unique_id=40572184 node_paths=PackedStringArray("inventory") instance=ExtResource("12_upgpanel")]
 default_max_slots = 5
 slot_scene = ExtResource("25_538hs")
 inventory = NodePath("../../Managers/UpgradeInventory")
 
-[node name="ShopUI" parent="HUD" index="3" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory") instance=ExtResource("10_shop")]
+[node name="ShopUI" parent="HUD" index="4" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory", "build_inventory") instance=ExtResource("10_shop")]
 shop_folder = "res://data/purchasables/modules"
 currency_component = NodePath("../../Managers/CurrencyComponent")
 upgrade_inventory = NodePath("../../Managers/UpgradeInventory")
+build_inventory = NodePath("../../Managers/BuildInventory")
 rarities = Array[ExtResource("29_2um5e")]([ExtResource("30_r7o8q"), ExtResource("31_4spcr"), ExtResource("32_u81kx"), ExtResource("33_c1gu1"), ExtResource("34_7uolo")])

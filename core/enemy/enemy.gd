@@ -100,10 +100,13 @@ func _on_primary_targetability_changed(is_targetable: bool) -> void:
 		hunt.stop()
 
 
+## Caller: HealthComponent.died (enemy.tscn).
+## Mutates: stops hunt/projectile, emits local died and SignalBus.enemy_died, then frees the enemy.
 func _on_died() -> void:
 	if _can_hunt:
 		hunt.stop()
 	if _can_shoot:
 		projectile.stop_firing()
 	died.emit(self)
+	SignalBus.enemy_died.emit(self, health.max_health if health else 0.0)
 	queue_free()

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bphse3injacur"]
+
+[ext_resource type="Texture2D" uid="uid://bnagd01n34f1u" path="res://assets/placeholder/swift_upgrade.png" id="1_41cv1"]
+[ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_ej3ua"]
+[ext_resource type="PackedScene" uid="uid://cesx30sah1k40" path="res://scenes/plugins_turrets/shield_plugin.tscn" id="2_1pri5"]
+
+[resource]
+script = ExtResource("1_ej3ua")
+id = &"shield"
+display_name = "Shield"
+icon = ExtResource("1_41cv1")
+scene = ExtResource("2_1pri5")
+description = "A plugin that provides protection to all nearby plugins (except core)."
+metadata/_custom_type_script = "uid://m1tbefrnm8wm"

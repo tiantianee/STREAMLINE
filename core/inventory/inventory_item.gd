@@ -21,6 +21,9 @@ enum Category {
 ## Deterministic seed passed to TerminalGenerator; 0 auto-rolls when added to inventory.
 @export var terminal_seed: int = 0
 
+@export_group("Information")
+@export_multiline var description: String
+
 ## Cached randomized layout matching terminal_data + terminal_seed.
 var terminal_layout: TerminalLayout = null
 

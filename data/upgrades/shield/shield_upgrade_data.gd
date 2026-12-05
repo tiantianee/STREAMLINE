@@ -12,10 +12,6 @@ class_name ShieldUpgradeResource extends Resource
 @export var interval_reduction: float = 0.0
 @export var radius: float = 0.0
 
-@export_group("Projectile Override")
-## Optional: Replaces the bullet scene fired by the turret (leave empty if this upgrade only changes stats).
-@export var bullet_scene: PackedScene
-
 # For a special behaviour upgrades, make a function here. 
 func on_before_fire():
 	pass
