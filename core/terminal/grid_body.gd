@@ -16,6 +16,8 @@ signal removed_from_grid(origin: Vector2i)
 	set(val):
 		grid_world = val
 		sync_with_grid_world()
+## If true, entities freely placed in a scene automatically snap and occupy their nearest GridWorld cell on ready.
+@export var snap_on_ready: bool = true
 
 ## True while cells are reserved in a GridWorld.
 var placed: bool = false
@@ -29,8 +31,47 @@ var grid_size: Vector2i:
 		cell_y_amount = val.y
 
 
+# Callers: Godot Engine (on node ready).
+# Behavior & Mutations: Resolves GridWorld and schedules deferred auto-snap for editor-placed entities.
 func _ready() -> void:
 	_resolve_grid_world()
+	if snap_on_ready:
+		call_deferred("_auto_snap_to_grid")
+
+
+# Callers: GridBody._ready (deferred, core/terminal/grid_body.gd).
+# Behavior & Mutations: Snaps an unplaced Node2D parent to the nearest GridWorld cell and occupies it if valid.
+func _auto_snap_to_grid() -> void:
+	if not snap_on_ready or placed or not is_inside_tree():
+		return
+	_resolve_grid_world()
+	if not grid_world:
+		return
+	var parent_2d := get_parent() as Node2D
+	if not parent_2d:
+		return
+
+	var drag := _find_draggable_body(parent_2d)
+	if drag and (drag.is_dragging() or not drag.occupy_grid_on_drop):
+		return
+
+	var cs := float(grid_world.cell_size)
+	var top_left := parent_2d.global_position - Vector2(cell_x_amount, cell_y_amount) * cs * 0.5
+	var target_cell := grid_world.world_to_grid(top_left + Vector2(cs, cs) * 0.5)
+	if occupy_at(target_cell):
+		parent_2d.global_position = grid_world.grid_to_world_center(target_cell, cell_x_amount, cell_y_amount)
+
+
+# Callers: GridBody._auto_snap_to_grid (core/terminal/grid_body.gd).
+# Behavior & Mutations: Finds a sibling DraggableBody on parent_node if present; no state mutations.
+func _find_draggable_body(parent_node: Node) -> DraggableBody:
+	var direct := parent_node.get_node_or_null("DraggableBody") as DraggableBody
+	if direct:
+		return direct
+	for child in parent_node.get_children():
+		if child is DraggableBody:
+			return child as DraggableBody
+	return null
 
 
 func _exit_tree() -> void:

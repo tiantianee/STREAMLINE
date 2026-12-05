@@ -24,6 +24,8 @@ enum TargetPriority {
 @export var targeting: TargetingComponent
 @export var detection_area: Area2D
 @export var upgrade_handler: UpgradeHandlerComponent
+## Rotation speed (rad/s) for the shooter Visual sprite; 0 or less snaps instantly.
+@export var visual_turn_speed: float = 16.0
 
 ## Currently equipped upgrade resources (mirrored from upgrade_handler for UI compatibility).
 var upgrades: Array[TurretUpgradeResource] = []
@@ -35,6 +37,7 @@ var _is_powered: bool = false
 
 @onready var tooltip: TooltipComponent = $TooltipComponent if has_node("TooltipComponent") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
+@onready var visual: Sprite2D = get_node_or_null("Visual") as Sprite2D
 
 
 ## Purpose: connect the turret to its child components (tooltip, drag, enemy targeting, health) and base plugin shield detection.
@@ -128,14 +131,16 @@ func _get_tooltip_stats() -> Dictionary:
 	}
 
 
-## Purpose: count time and shoot every time the interval passes while a target is in range.
+## Purpose: count time, aim visual toward target, and shoot every time the interval passes while a target is in range.
 ## Triggered by: Godot, every frame.
-## Mutates: _fire_timer; calls _shoot() when targeting.current_target is valid.
+## Mutates: _fire_timer, visual.rotation; calls _shoot() when targeting.current_target is valid.
 func _process(delta: float) -> void:
 	if not _is_powered:
 		return
 	if targeting == null or targeting.current_target == null or not is_instance_valid(targeting.current_target):
 		return
+
+	_aim_visual_toward(_get_target_direction(), delta)
 
 	_fire_timer += delta
 	var current_interval := get_interval()
@@ -279,6 +284,7 @@ func _shoot() -> void:
 	bullet.global_position = global_position
 
 	var dir := _get_target_direction()
+	_aim_visual_toward(dir, 0.0, true)
 	if bullet is Bullet:
 		var typed_bullet := bullet as Bullet
 		typed_bullet.hit_hurtbox.connect(_on_bullet_hit)
@@ -335,9 +341,21 @@ func _on_detection_area_exited(area: Area2D) -> void:
 
 
 ## Purpose: compute the normalized firing direction toward the current target.
-## Triggered by: _shoot() in basic_turret.gd.
+## Triggered by: _process(), _shoot() in basic_turret.gd.
 ## Mutates: nothing.
 func _get_target_direction() -> Vector2:
 	if targeting != null and targeting.current_target != null and is_instance_valid(targeting.current_target):
 		return (targeting.current_target.global_position - global_position).normalized()
 	return Vector2.UP
+
+
+# Callers: BasicTurret._process, BasicTurret._shoot (scenes/plugins_turrets/basic_turret.gd).
+# Behavior & Mutations: Rotates the shooter Visual sprite (barrel pointing UP at 0 rad) toward dir.
+func _aim_visual_toward(dir: Vector2, delta: float, instant: bool = false) -> void:
+	if visual == null or dir == Vector2.ZERO:
+		return
+	var target_angle := dir.angle() + PI * 0.5
+	if instant or visual_turn_speed <= 0.0:
+		visual.rotation = target_angle
+	else:
+		visual.rotation = lerp_angle(visual.rotation, target_angle, minf(visual_turn_speed * delta, 1.0))

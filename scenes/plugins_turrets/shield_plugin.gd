@@ -37,6 +37,7 @@ func _ready() -> void:
 	if protection_area:
 		protection_area.collision_layer = SHIELD_LAYER_MASK
 		protection_area.collision_mask = 0
+		protection_area.input_pickable = false
 		protection_area.set_meta(SHIELD_PROVIDER_META, self)
 	if has_node("DraggableBody"):
 		$DraggableBody.drag_started.connect(_on_drag_started)

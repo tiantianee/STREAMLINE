@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="InventoryItem" format=3]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cox2dbv5f2jvl"]
 
-[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
-[ext_resource type="Texture2D" path="res://assets/texture/lever.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Texture2D" uid="uid://dxtlfupcyit2u" path="res://assets/texture/lever.png" id="2_sheet"]
 [ext_resource type="PackedScene" path="res://scenes/player/lever.tscn" id="3_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lever"]
@@ -12,7 +12,5 @@ region = Rect2(0, 0, 32, 32)
 script = ExtResource("1_invitem")
 id = &"lever"
 display_name = "Lever"
-category = 1
-stackable = true
 icon = SubResource("AtlasTexture_lever")
 scene = ExtResource("3_scene")

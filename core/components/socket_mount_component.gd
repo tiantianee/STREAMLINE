@@ -85,8 +85,10 @@ func _on_drag_ended(success: bool) -> void:
 	_pending_socket = null
 
 
+# Callers: SocketMountComponent._can_drop_at_cell (core/components/socket_mount_component.gd).
+# Behavior & Mutations: Finds an empty Socket at target_cell when inside the scene tree; no state mutations.
 func _find_empty_socket_at_cell(target_cell: Vector2i) -> Socket:
-	if not _grid_body or not _grid_body.grid_world:
+	if not _grid_body or not _grid_body.grid_world or not is_inside_tree():
 		return null
 
 	var world := _grid_body.grid_world

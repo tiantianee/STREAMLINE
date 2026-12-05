@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://chuyuhbadksdh" path="res://scenes/plugins_turrets/bullets/basic_bullet.tscn" id="2_btamf"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="3_tvija"]
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="4_4m5t0"]
-[ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="5_flwlu"]
 [ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="6_h1bad"]
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="7_7mtnq"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="8_ynq4f"]
@@ -18,6 +17,8 @@
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="16_hx3l8"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="17_30b6h"]
 [ext_resource type="Script" uid="uid://d14bst0ruh80k" path="res://scenes/enemy/detection_area.gd" id="18_ujpv2"]
+[ext_resource type="Texture2D" uid="uid://dshu52khyub1j" path="res://assets/texture/shooter_plugin.png" id="18_xbowg"]
+[ext_resource type="Texture2D" uid="uid://mb5dlmsujbb2" path="res://assets/texture/plugin_mount.png" id="19_btamf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -55,17 +56,6 @@ description = "A general-purpose turret."
 debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "Health.hp", "Health.max_hp", "base_damage", "get_damage()", "base_interval", "get_interval()", "target_priority", "upgrades.size()"])
 metadata/_custom_type_script = "uid://dminavbn8nc7m"
-
-[node name="Visual" type="NinePatchRect" parent="." unique_id=771115330]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
-texture = ExtResource("5_flwlu")
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
 
 [node name="DraggableBody" type="Node" parent="." unique_id=1758267989 node_paths=PackedStringArray("progress_bar")]
 script = ExtResource("6_h1bad")
@@ -147,3 +137,11 @@ collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldDetector" unique_id=2000438658]
 shape = SubResource("CapsuleShape2D_4kxuq")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=594956321]
+z_index = 1
+texture = ExtResource("18_xbowg")
+offset = Vector2(0, -6)
+
+[node name="Mount" type="Sprite2D" parent="." unique_id=1156934560]
+texture = ExtResource("19_btamf")
