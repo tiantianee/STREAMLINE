@@ -108,6 +108,7 @@ func bind_target(new_target: Node) -> void:
 		return
 	_refresh_stats()
 	_refresh_equipment_slots()
+	_refresh_inventory()
 
 
 ## Assigns or swaps the UpgradeInventory source at runtime.
@@ -201,11 +202,26 @@ func _refresh_inventory() -> void:
 		return
 
 	for i in range(inventory.available_upgrades.size()):
+		var item: PluginUpgradeResource = inventory.available_upgrades[i]
+		if not _is_compatible_with_target(item):
+			continue
 		var slot: UpgradeSlot = slot_scene.instantiate()
 		slot.is_equipment_slot = false
 		inventory_grid.add_child(slot)
-		slot.set_upgrade(inventory.available_upgrades[i], i)
+		slot.set_upgrade(item, i)
 		slot.slot_clicked.connect(_on_inventory_slot_clicked)
+
+
+func _is_compatible_with_target(upgrade: PluginUpgradeResource) -> bool:
+	if upgrade == null:
+		return false
+	if upgrade is SlotUpgradeResource:
+		return true
+	if target is ShieldPlugin:
+		return upgrade is ShieldUpgradeResource
+	if target is BasicTurret:
+		return upgrade is TurretUpgradeResource
+	return true
 
 
 func _on_target_upgrades_changed(changed_target: Node) -> void:

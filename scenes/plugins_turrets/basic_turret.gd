@@ -234,17 +234,18 @@ func get_active_bullet_scene() -> PackedScene:
 ## Purpose: equip an upgrade if compatible and slots allow.
 ## Triggered by: UpgradePanel (inventory slot click or drag-drop).
 ## Mutates: upgrades; emits SignalBus.turret_upgrades_changed. Returns true on success.
-func add_upgrade(upgrade: TurretUpgradeResource) -> bool:
-	if not upgrade:
+func add_upgrade(upgrade: PluginUpgradeResource) -> bool:
+	if not (upgrade is TurretUpgradeResource):
 		return false
+	var turret_upg := upgrade as TurretUpgradeResource
 	if upgrade_handler != null:
-		if not upgrade_handler.try_add_upgrade(upgrade):
+		if not upgrade_handler.try_add_upgrade(turret_upg):
 			return false
 		upgrades = upgrade_handler.equipped
 	else:
 		if upgrades.size() >= max_slots:
 			return false
-		upgrades.append(upgrade)
+		upgrades.append(turret_upg)
 	upgrades_changed.emit()
 	SignalBus.turret_upgrades_changed.emit(self)
 	return true
