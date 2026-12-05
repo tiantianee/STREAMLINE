@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/plugins_turrets/shield_plugin.tscn" id="20_shield"]
 [ext_resource type="Texture2D" uid="uid://bmxatpke83l50" path="res://icon.png" id="21_icon"]
 [ext_resource type="Texture2D" path="res://assets/texture/wire_placeholder.png" id="22_wire_icon"]
+[ext_resource type="PackedScene" path="res://scenes/player/lever.tscn" id="23_lever"]
 
 [sub_resource type="Resource" id="Resource_item_turret"]
 script = ExtResource("16_invitem")
@@ -53,6 +54,16 @@ icon = ExtResource("21_icon")
 icon_tint = Color(0.35, 0.8, 1, 1)
 scene = ExtResource("20_shield")
 
+[sub_resource type="Resource" id="Resource_item_lever"]
+script = ExtResource("16_invitem")
+id = &"lever"
+display_name = "Lever"
+category = 1
+stackable = true
+icon = ExtResource("21_icon")
+icon_tint = Color(0.35, 1, 0.5, 1)
+scene = ExtResource("23_lever")
+
 [node name="Stage" unique_id=612228410 instance=ExtResource("1_3pgxk")]
 
 [node name="Managers" type="Node2D" parent="." index="0" unique_id=1136045683]
@@ -75,6 +86,7 @@ metadata/_custom_type_script = "uid://dwwsguvlp2wfp"
 script = ExtResource("4_ginp1")
 cell_x_amount = 14
 cell_y_amount = 12
+grid_offset = Vector2(0, -32)
 metadata/_custom_type_script = "uid://up7d0hv72axw"
 
 [node name="PlayArea" type="Node" parent="Managers" index="4" unique_id=1271408575 node_paths=PackedStringArray("grid_world")]
@@ -95,7 +107,7 @@ parent = NodePath("../../EntityContainer")
 
 [node name="BuildInventory" type="Node" parent="Managers" index="7"]
 script = ExtResource("8_binv")
-items = Array[Resource]([ExtResource("17_term2x2"), ExtResource("17_term2x2"), SubResource("Resource_item_turret"), SubResource("Resource_item_turret"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_shield")])
+items = Array[Resource]([ExtResource("17_term2x2"), ExtResource("17_term2x2"), SubResource("Resource_item_turret"), SubResource("Resource_item_turret"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_wire"), SubResource("Resource_item_lever"), SubResource("Resource_item_shield")])
 
 [node name="BuildController" type="Node" parent="Managers" index="8" node_paths=PackedStringArray("inventory", "spawn_parent")]
 script = ExtResource("9_bctrl")
@@ -111,7 +123,7 @@ currency = NodePath("../CurrencyComponent")
 spawn_parent = NodePath("../../EntityContainer")
 
 [node name="Core" parent="EntityContainer" index="0" instance=ExtResource("15_core")]
-position = Vector2(640, 360)
+position = Vector2(640, 328)
 
 [node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
 

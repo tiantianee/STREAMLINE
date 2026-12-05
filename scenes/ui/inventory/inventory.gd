@@ -57,13 +57,26 @@ func _refresh_cards() -> void:
 	if not inventory or not card_scene:
 		return
 
+	# Right dock (CardContainer): Terminals + Power infrastructure (wires, levers).
 	if card_container:
 		for item in inventory.get_terminal_items():
 			_spawn_card(card_container, item, 1)
 
-	if hotbar_container:
-		for item in inventory.get_hotbar_items():
-			_spawn_card(hotbar_container, item, inventory.get_item_count(item))
+	for item in inventory.get_hotbar_items():
+		var count := inventory.get_item_count(item)
+		if _is_infra_item(item):
+			if card_container:
+				_spawn_card(card_container, item, count)
+		else:
+			if hotbar_container:
+				_spawn_card(hotbar_container, item, count)
+
+
+func _is_infra_item(item: Resource) -> bool:
+	if item is InventoryItem:
+		var inv_item := item as InventoryItem
+		return inv_item.is_terminal() or inv_item.id == &"wire" or inv_item.id == &"lever"
+	return item is TerminalData
 
 
 # Callers: InventoryUI._refresh_cards (scenes/ui/inventory/inventory.gd).
