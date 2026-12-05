@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b5qx6g2tbuu88"]
+
+[ext_resource type="Script" uid="uid://drg024qybb6sr" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.gd" id="1_sidebar_gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="2_slot_tscn"]
+[ext_resource type="Script" uid="uid://b47a6up7mrvr2" path="res://core/shop_and_currency/upgrade_sell_component.gd" id="3_sell_gd"]
+
+[node name="UpgradeInventorySidebar" type="PanelContainer" unique_id=813077123]
+anchors_preset = -1
+anchor_bottom = 0.7
+offset_top = 48.0
+offset_right = 260.0
+grow_vertical = 2
+script = ExtResource("1_sidebar_gd")
+slot_scene = ExtResource("2_slot_tscn")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1916231119]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1526316789]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1942685540]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderHBox" unique_id=265931146]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Upgrade Inventory"
+
+[node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/HeaderHBox" unique_id=1106884305]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=2083420027]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1596596250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+
+[node name="SellHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=363453373]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SellPriceLabel" type="Label" parent="MarginContainer/VBoxContainer/SellHBox" unique_id=1216228414]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Select an upgrade"
+
+[node name="SellButton" type="Button" parent="MarginContainer/VBoxContainer/SellHBox" unique_id=265652942]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.85, 1)
+disabled = true
+text = "Sell"
+
+[node name="UpgradeSellComponent" type="Node" parent="." unique_id=122442429]
+unique_name_in_owner = true
+script = ExtResource("3_sell_gd")

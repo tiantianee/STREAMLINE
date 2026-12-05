@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bsvdhurx8owql"]
 
-[ext_resource type="Script" path="res://scenes/ui/hud/main_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://bmxxiqej3sy87" path="res://scenes/ui/hud/main_hud.gd" id="1_hud"]
 
-[node name="MainHUD" type="Control"]
+[node name="MainHUD" type="Control" unique_id=1596802326]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,51 +12,55 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hud")
 
-[node name="TopBar" type="PanelContainer" parent="."]
+[node name="TopBar" type="PanelContainer" parent="." unique_id=499354796]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 48.0
 grow_horizontal = 2
 
-[node name="HBox" type="HBoxContainer" parent="TopBar"]
+[node name="HBox" type="HBoxContainer" parent="TopBar" unique_id=1156772963]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="WaveLabel" type="Label" parent="TopBar/HBox"]
+[node name="UpgradeInventoryButton" type="Button" parent="TopBar/HBox" unique_id=616167237]
+layout_mode = 2
+text = "Upgrade Inventory"
+
+[node name="WaveLabel" type="Label" parent="TopBar/HBox" unique_id=1967325017]
 layout_mode = 2
 text = "Wave: 0"
 
-[node name="PhaseLabel" type="Label" parent="TopBar/HBox"]
+[node name="PhaseLabel" type="Label" parent="TopBar/HBox" unique_id=592805475]
 layout_mode = 2
 text = "Phase: PREP"
 
-[node name="EnemiesLabel" type="Label" parent="TopBar/HBox"]
+[node name="EnemiesLabel" type="Label" parent="TopBar/HBox" unique_id=630188799]
 layout_mode = 2
 text = "Enemies: 0"
 
-[node name="CoreHPLabel" type="Label" parent="TopBar/HBox"]
+[node name="CoreHPLabel" type="Label" parent="TopBar/HBox" unique_id=1178676676]
 layout_mode = 2
 text = "Core HP: 100/100"
 
-[node name="BalanceLabel" type="Label" parent="TopBar/HBox"]
+[node name="BalanceLabel" type="Label" parent="TopBar/HBox" unique_id=1555199076]
 layout_mode = 2
 text = "$100"
 
-[node name="Spacer" type="Control" parent="TopBar/HBox"]
+[node name="Spacer" type="Control" parent="TopBar/HBox" unique_id=484518231]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="ShopButton" type="Button" parent="TopBar/HBox"]
+[node name="ShopButton" type="Button" parent="TopBar/HBox" unique_id=1522363292]
 layout_mode = 2
 text = "Shop"
 
-[node name="StartWaveButton" type="Button" parent="TopBar/HBox"]
+[node name="StartWaveButton" type="Button" parent="TopBar/HBox" unique_id=2139954159]
 layout_mode = 2
 text = "Start Wave"
 
-[node name="GameOverPanel" type="PanelContainer" parent="."]
+[node name="GameOverPanel" type="PanelContainer" parent="." unique_id=279276600]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -71,28 +75,28 @@ offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="GameOverPanel"]
+[node name="Margin" type="MarginContainer" parent="GameOverPanel" unique_id=479067661]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBox" type="VBoxContainer" parent="GameOverPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="GameOverPanel/Margin" unique_id=760584670]
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 12
+alignment = 1
 
-[node name="Title" type="Label" parent="GameOverPanel/Margin/VBox"]
+[node name="Title" type="Label" parent="GameOverPanel/Margin/VBox" unique_id=29347617]
 layout_mode = 2
 text = "CORE DESTROYED"
 horizontal_alignment = 1
 
-[node name="WaveReachedLabel" type="Label" parent="GameOverPanel/Margin/VBox"]
+[node name="WaveReachedLabel" type="Label" parent="GameOverPanel/Margin/VBox" unique_id=1378213862]
 layout_mode = 2
 text = "Wave Reached: 0"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="GameOverPanel/Margin/VBox"]
+[node name="RestartButton" type="Button" parent="GameOverPanel/Margin/VBox" unique_id=691717677]
 layout_mode = 2
 text = "Restart"

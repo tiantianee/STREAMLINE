@@ -23,6 +23,11 @@ signal level_started(level_id: StringName)
 signal level_completed(level_id: StringName)
 #endregion
 
+#region Enemy
+## Emitted when an Enemy dies; carries the enemy node and its max_health for currency/wave rewards.
+signal enemy_died(enemy: Node, max_health: float)
+#endregion
+
 #region Interaction
 signal interact_pressed
 signal interactable_focused(interactable: Node)
@@ -43,6 +48,8 @@ signal shield_restored(provider: Node)
 #region Upgrade
 signal upgradable_clicked(target: Node)
 signal upgrade_panel_toggled(is_open: bool, target: Node)
+## Emitted when the Upgrade Inventory sidebar is opened or closed.
+signal upgrade_inventory_toggled(is_open: bool)
 #endregion
 
 #region Shop System
@@ -51,6 +58,16 @@ signal shop_buy_requested(purchasable: PurchasableResource)
 signal shop_opened
 signal shop_closed
 signal shop_item_purchased(purchasable: PurchasableResource)
+#endregion
+
+#region Economy
+## Emitted by SellComponent when a placed object is sold; carries the refund and the upgrades it had equipped.
+signal object_sold(object: Node, value: float, returned_upgrades: Array)
+## Emitted when an upgrade is sold from the inventory; carries the refund.
+signal upgrade_sold(upgrade: Resource, value: float)
+## Emitted by CurrencyComponent whenever the balance changes.
+signal balance_changed(balance: float)
+#endregion
 
 #region Waves
 signal wave_started(wave: int)

@@ -1,12 +1,26 @@
 class_name UpgradeInventory extends Node
-## Stores available (unequipped) TurretUpgradeData resources for the player.
+## Stores available (unequipped) upgrade resources for the player.
 ## Can be used as an Autoload or a shared node in the scene tree.
 
 signal inventory_changed
 
 ## Upgrades currently available to be plugged into any upgradable object.
+## Typed as Resource so both TurretUpgradeResource and ShieldUpgradeResource fit.
 ## Seed this in the Inspector for testing, or populate via the Shop later.
 @export var available_upgrades: Array[PluginUpgradeResource] = []
+
+
+## Caller: Godot, when the node enters the scene tree.
+## Mutates: connects SignalBus.object_sold so sold objects return their upgrades here.
+func _ready() -> void:
+	SignalBus.object_sold.connect(_on_object_sold)
+
+
+## Caller: SignalBus.object_sold (emitted by sell_component.gd).
+## Mutates: available_upgrades (appends every returned upgrade).
+func _on_object_sold(_object: Node, _value: float, returned_upgrades: Array) -> void:
+	for upgrade in returned_upgrades:
+		add_upgrade(upgrade)
 
 
 ## Adds an upgrade to the inventory and notifies listeners.
