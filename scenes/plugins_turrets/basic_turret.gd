@@ -280,12 +280,12 @@ func _on_bullet_hit(hit_box: Hurtbox, shot_ctx: ShotContext) -> void:
 		upgrade_handler.notify_hit(hit_box, shot_ctx)
 
 
-func _on_upgrade_stats_changed(effective_range: float, health_bonus: float) -> void:
+func _on_upgrade_stats_changed(effective_range: float, health_bonus: float, health_mult: float) -> void:
 	if _detection_circle != null:
 		_detection_circle.radius = effective_range
 	if health != null:
 		var old_max := health.max_hp
-		var new_max := maxf(_base_max_hp + health_bonus, 1.0)
+		var new_max := maxf((_base_max_hp + health_bonus) * health_mult, 1.0)
 		health.max_hp = new_max
 		var delta := new_max - old_max
 		if delta > 0.0:

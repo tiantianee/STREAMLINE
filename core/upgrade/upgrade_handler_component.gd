@@ -4,7 +4,7 @@ extends Node
 ## and dispatches reusable UpgradeEffect Strategy Resources.
 
 signal upgrades_changed
-signal stats_changed(effective_range: float, health_bonus: float)
+signal stats_changed(effective_range: float, health_bonus: float, health_multiplier: float)
 signal heal_requested(amount: float)
 signal equip_rejected(reason: String)
 
@@ -33,6 +33,8 @@ func can_equip(upgrade: TurretUpgradeResource) -> String:
 		return "No empty upgrade slots."
 
 	for existing: TurretUpgradeResource in equipped:
+		if not upgrade.id.is_empty() and existing.id == upgrade.id:
+			return "%s is already equipped." % upgrade.display_name
 		if not upgrade.exclusive_group.is_empty() and existing.exclusive_group == upgrade.exclusive_group:
 			return "Cannot equip more than 1 %s module." % String(upgrade.exclusive_group)
 		if upgrade.incompatible_ids.has(existing.id) or existing.incompatible_ids.has(upgrade.id):
@@ -81,29 +83,35 @@ func remove_upgrade_by_id(upgrade_id: StringName) -> bool:
 
 func get_damage() -> float:
 	var total := base_damage
+	var mult := 1.0
 	for upgrade: TurretUpgradeResource in equipped:
 		total += upgrade.damage_bonus
-	return maxf(total, 0.0)
+		mult *= upgrade.damage_multiplier
+	return maxf(total * mult, 0.0)
 
 
 func get_interval() -> float:
 	var total := base_interval
+	var mult := 1.0
 	for upgrade: TurretUpgradeResource in equipped:
 		if upgrade.interval_override >= 0.0:
 			total = upgrade.interval_override
 	for upgrade: TurretUpgradeResource in equipped:
 		total -= upgrade.interval_reduction
-	return maxf(total, MIN_INTERVAL)
+		mult *= upgrade.interval_multiplier
+	return maxf(total * mult, MIN_INTERVAL)
 
 
 func get_range() -> float:
 	var total := base_range
+	var mult := 1.0
 	for upgrade: TurretUpgradeResource in equipped:
 		if upgrade.range_override >= 0.0:
 			total = upgrade.range_override
 	for upgrade: TurretUpgradeResource in equipped:
 		total += upgrade.radius
-	return maxf(total, MIN_RANGE)
+		mult *= upgrade.range_multiplier
+	return maxf(total * mult, MIN_RANGE)
 
 
 func get_health_bonus() -> float:
@@ -111,6 +119,13 @@ func get_health_bonus() -> float:
 	for upgrade: TurretUpgradeResource in equipped:
 		total += upgrade.health_bonus
 	return total
+
+
+func get_health_multiplier() -> float:
+	var mult := 1.0
+	for upgrade: TurretUpgradeResource in equipped:
+		mult *= upgrade.health_multiplier
+	return maxf(mult, 0.05)
 
 
 func get_crit_chance() -> float:
@@ -241,4 +256,4 @@ func _get_fx_state(slot_state: Dictionary, fx_idx: int) -> Dictionary:
 
 func _emit_changes() -> void:
 	upgrades_changed.emit()
-	stats_changed.emit(get_range(), get_health_bonus())
+	stats_changed.emit(get_range(), get_health_bonus(), get_health_multiplier())

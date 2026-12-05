@@ -6,6 +6,6 @@
 script = ExtResource("1_upg")
 id = &"better_reinforcement"
 display_name = "Better Reinforcement"
-description = "Health: +45, Fire-rate: +0.05s"
-interval_reduction = -0.05
+description = "Health: +45, Fire-rate: -5% slower (+5% interval)"
 health_bonus = 45.0
+interval_multiplier = 1.05

@@ -18,6 +18,16 @@ class_name TurretUpgradeResource extends Resource
 ## Added to the turret's critical hit chance as a 0..1 fraction (e.g. 0.05 = +5%).
 @export var crit_chance_bonus: float = 0.0
 
+@export_group("Percentage Multipliers")
+## Multiplies total damage (e.g. 0.80 = -20% damage).
+@export var damage_multiplier: float = 1.0
+## Multiplies shoot interval (e.g. 0.85 = 15% faster, 1.20 = 20% slower).
+@export var interval_multiplier: float = 1.0
+## Multiplies total max health (e.g. 0.85 = -15% max HP).
+@export var health_multiplier: float = 1.0
+## Multiplies total range radius (e.g. 0.90 = -10% range).
+@export var range_multiplier: float = 1.0
+
 @export_group("Stat Overrides")
 ## If >= 0, replaces the turret's base interval (e.g. 0.02 for NATO Module).
 @export var interval_override: float = -1.0

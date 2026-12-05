@@ -6,6 +6,6 @@
 script = ExtResource("1_upg")
 id = &"raed"
 display_name = "RAED"
-description = "Crit-chance: +15%, Fire-rate: +0.15s"
-interval_reduction = -0.15
+description = "Crit-chance: +15%, Fire-rate: -15% slower"
 crit_chance_bonus = 0.15
+interval_multiplier = 1.15
