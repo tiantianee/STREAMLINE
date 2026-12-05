@@ -123,19 +123,27 @@ func all_entities() -> Array[GridBody]:
 	return entities
 
 
-## Returns all adjacent GridBody entities touching any cell occupied by `body`.
+# Callers: PowerNetwork.recompute (core/terminal/PowerNetwork.gd).
+# Behavior & Mutations: Returns all adjacent GridBody entities whose directional connection_masks mutually align with body; no state mutations.
 func get_neighbors_of(body: GridBody) -> Array[GridBody]:
 	var neighbors: Array[GridBody] = []
 	if not grid_world or not body.placed:
 		return neighbors
 
+	var body_energy := _find_energy_component(body)
 	var dirs := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 	for cell in body.get_occupied_cells():
 		for dir in dirs:
+			if body_energy and not body_energy.can_connect_dir(dir):
+				continue
 			var adj_cell = cell + dir
 			var other_body := grid_world.get_body_at(adj_cell)
-			if other_body and other_body != body and not neighbors.has(other_body):
-				neighbors.append(other_body)
+			if not other_body or other_body == body or neighbors.has(other_body):
+				continue
+			var other_energy := _find_energy_component(other_body)
+			if other_energy and not other_energy.can_connect_dir(-dir):
+				continue
+			neighbors.append(other_body)
 	return neighbors
 
 

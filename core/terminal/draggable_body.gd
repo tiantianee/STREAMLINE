@@ -22,6 +22,8 @@ static var _active_body: DraggableBody = null
 @export_group("Progress Bar")
 ## Assign a ProgressBar or TextureProgressBar from the scene.
 @export var progress_bar: Range
+## Seconds to wait before showing the hold progress bar so quick clicks don't flash it.
+@export var progress_bar_delay: float = 0.15
 ## Offset from mouse cursor when displaying progress bar like a tooltip.
 @export var progress_bar_offset: Vector2 = Vector2(16, -16)
 ## If true, centers the progress bar directly on the mouse cursor instead of using offset.
@@ -107,6 +109,8 @@ func _unhandled_input(event: InputEvent) -> void:
 # Hold Logic & Progress Bar (Tooltip Style on Mouse)
 # ---------------------------------------------------------------------------
 
+# Callers: DraggableBody._unhandled_input (core/terminal/draggable_body.gd).
+# Behavior & Mutations: Enters hold state and resets progress_bar without showing it until progress_bar_delay elapses.
 func _start_hold() -> void:
 	if _active_tween and _active_tween.is_valid():
 		_active_tween.kill()
@@ -119,11 +123,17 @@ func _start_hold() -> void:
 	if progress_bar:
 		progress_bar.value = 0.0
 		_update_progress_bar_position()
-		progress_bar.visible = true
+		progress_bar.visible = progress_bar_delay <= 0.0
 	hold_started.emit()
 
 
+# Callers: DraggableBody._process (core/terminal/draggable_body.gd).
+# Behavior & Mutations: Advances hold timer, cancels on release or mouse drift, reveals progress_bar only after progress_bar_delay, and starts drag at hold_timer.
 func _process_hold(delta: float) -> void:
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_cancel_hold()
+		return
+
 	var cur_pos := _parent_2d.get_global_mouse_position()
 	# Cancel if mouse drifts away while holding
 	if cur_pos.distance_to(_press_start_pos) > 16.0:
@@ -131,11 +141,16 @@ func _process_hold(delta: float) -> void:
 		return
 
 	_hold_time += delta
-	var progress := clampf((_hold_time / maxf(hold_timer, 0.001)) * 100.0, 0.0, 100.0)
 
 	if progress_bar:
-		progress_bar.value = progress
-		_update_progress_bar_position()
+		var delay := minf(progress_bar_delay, maxf(hold_timer - 0.01, 0.0))
+		if _hold_time >= delay:
+			var progress := clampf(((_hold_time - delay) / maxf(hold_timer - delay, 0.001)) * 100.0, 0.0, 100.0)
+			progress_bar.value = progress
+			_update_progress_bar_position()
+			progress_bar.visible = true
+		else:
+			progress_bar.visible = false
 
 	if _hold_time >= hold_timer:
 		_start_drag()

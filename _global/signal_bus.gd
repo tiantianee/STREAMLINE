@@ -59,6 +59,10 @@ signal card_pressed(item: Resource)
 signal inventory_changed
 #endregion
 
+#region Power
+signal grid_connection_changed(cell: Vector2i)
+#endregion
+
 #region Dynamic Events
 signal dynamic_event(event_name: StringName, payload: Dictionary)
 #endregion
