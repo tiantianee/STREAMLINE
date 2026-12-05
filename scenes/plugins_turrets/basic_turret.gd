@@ -70,7 +70,7 @@ func _ready() -> void:
 	var mount: SocketMountComponent = socket_mount_component if socket_mount_component else get_node_or_null("SocketMountComponent") as SocketMountComponent
 	if mount:
 		mount.power_changed.connect(_on_power_changed)
-		_on_power_changed(mount.is_powered)
+		_on_power_changed(true) #mount.is_powered
 	else:
 		_on_power_changed(false)
 
