@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4mgmnies0bfj"]
 
-[ext_resource type="Script" path="res://core/enemy/enemy.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://core/components/health/health_component.gd" id="2_health"]
-[ext_resource type="Script" path="res://core/components/movement/hunt_component.gd" id="3_hunt"]
-[ext_resource type="Script" path="res://core/enemy/strategies/direct_chase_strategy.gd" id="4_hunt_s"]
-[ext_resource type="Script" path="res://core/components/combat/targeting_component.gd" id="5_targeting"]
-[ext_resource type="Script" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="6_target_s"]
-[ext_resource type="Script" path="res://core/components/combat/projectile_component.gd" id="7_proj_comp"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_projectile.tscn" id="8_proj_scene"]
-[ext_resource type="Script" path="res://core/enemy/strategies/single_shot_strategy.gd" id="9_fire_s"]
-[ext_resource type="Script" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
-[ext_resource type="Script" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
-[ext_resource type="Script" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
+[ext_resource type="Script" uid="uid://dcaboamdo3yat" path="res://core/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://c4xntcb86rmr4" path="res://core/components/health/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://cvymjvdsyqn43" path="res://core/components/movement/hunt_component.gd" id="3_hunt"]
+[ext_resource type="Script" uid="uid://bt5ioohqchq8x" path="res://core/enemy/strategies/direct_chase_strategy.gd" id="4_hunt_s"]
+[ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="5_targeting"]
+[ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="6_target_s"]
+[ext_resource type="Script" uid="uid://dmeat45cte86x" path="res://core/components/combat/projectile_component.gd" id="7_proj_comp"]
+[ext_resource type="PackedScene" uid="uid://516lotsklqwa" path="res://scenes/enemy/enemy_projectile.tscn" id="8_proj_scene"]
+[ext_resource type="Script" uid="uid://do1anb46yjr10" path="res://core/enemy/strategies/single_shot_strategy.gd" id="9_fire_s"]
+[ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
+[ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
+[ext_resource type="Script" uid="uid://jpxi1dywahik" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -31,7 +31,7 @@ radius = 70.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
 radius = 16.0
 
-[node name="EnemyDeadlock" type="CharacterBody2D" node_paths=PackedStringArray("health", "hunt", "targeting", "projectile", "hurtbox", "detection_area", "status_effects", "targetable")]
+[node name="EnemyDeadlock" type="CharacterBody2D" unique_id=1667825812 node_paths=PackedStringArray("health", "hunt", "targeting", "projectile", "hurtbox", "detection_area", "status_effects", "targetable")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
@@ -44,61 +44,60 @@ detection_area = NodePath("DetectionArea")
 status_effects = NodePath("StatusEffectComponent")
 targetable = NodePath("TargetableComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502612366]
 shape = SubResource("CircleShape2D_body")
 
-[node name="Visual" type="Polygon2D" parent="."]
+[node name="Visual" type="Polygon2D" parent="." unique_id=1510059178]
 color = Color(0.55, 0.62, 0.72, 1)
 polygon = PackedVector2Array(-14, -8, -7, -14, 7, -14, 14, -8, 14, 8, 7, 14, -7, 14, -14, 8)
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=2059007401]
 script = ExtResource("2_health")
 max_health = 80
 
-[node name="HuntComponent" type="Node" parent="."]
+[node name="HuntComponent" type="Node" parent="." unique_id=705887626]
 script = ExtResource("3_hunt")
 speed = 42.0
 stop_distance = 25.0
 strategy = SubResource("Resource_hunt")
 
-[node name="TargetingComponent" type="Node" parent="."]
+[node name="TargetingComponent" type="Node" parent="." unique_id=763613693]
 script = ExtResource("5_targeting")
 strategy = SubResource("Resource_target")
 
-[node name="ProjectileComponent" type="Node2D" parent="."]
+[node name="ProjectileComponent" type="Node2D" parent="." unique_id=2052438680]
 script = ExtResource("7_proj_comp")
 projectile_scene = ExtResource("8_proj_scene")
 fire_pattern = SubResource("Resource_fire")
 fire_interval = 1.5
-damage = 10
 projectile_speed = 200.0
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1409212699]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1109585633]
 shape = SubResource("CircleShape2D_detect")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=969244796]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("10_hurtbox")
 armor_reduction = 0.8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1174612644]
 shape = SubResource("CircleShape2D_hurtbox")
 
-[node name="TargetableComponent" type="Area2D" parent="."]
+[node name="TargetableComponent" type="Area2D" parent="." unique_id=1933843690]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("11_targetable")
 target_kind = 3
 is_armored = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetableComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetableComponent" unique_id=403485942]
 shape = SubResource("CircleShape2D_hurtbox")
 
-[node name="StatusEffectComponent" type="Node" parent="."]
+[node name="StatusEffectComponent" type="Node" parent="." unique_id=697948876]
 script = ExtResource("12_status")

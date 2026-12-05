@@ -57,12 +57,18 @@ func _ready() -> void:
 		_refresh_equipment_slots()
 
 
+## Caller: Godot Engine (every frame).
+## Mutates: global_position; closes the panel if the target was freed.
 func _process(_delta: float) -> void:
-	# Keep the panel positioned above the target in screen/canvas space.
-	if visible and target is Node2D:
+	if not visible:
+		return
+	# Target was destroyed (e.g. killed by an enemy) while the panel was open.
+	if target != null and not is_instance_valid(target):
+		close_panel()
+		return
+	if target is Node2D:
 		var screen_pos: Vector2 = (target as Node2D).get_global_transform_with_canvas().origin
 		global_position = screen_pos + Vector2(-size.x * 0.5, -size.y - 32.0)
-
 
 func _on_upgrade_panel_toggled(is_open: bool, _toggled_target: Node) -> void:
 	if not is_open and visible:
@@ -278,6 +284,10 @@ func _on_sell_pressed() -> void:
 
 func _on_target_upgrades_changed(changed_target: Node) -> void:
 	# Ignore signals from other turrets/objects that aren't currently selected.
+	if target != null and not is_instance_valid(target):
+		close_panel()
+		return
+	
 	if changed_target == target:
 		_refresh_stats()
 		_refresh_equipment_slots()
