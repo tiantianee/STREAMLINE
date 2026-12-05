@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="9_hlth"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="9_tn0a7"]
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="10_1ia11"]
+[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="11_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(95, 96)
@@ -23,7 +24,6 @@ is_main = true
 script = ExtResource("4_tn0a7")
 title = "Core"
 description = "POWERRR"
-debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp"])
 
 [node name="GridBody" type="Node" parent="." unique_id=1130383149]
@@ -62,3 +62,6 @@ metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1419331740]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="DropShadowComponent" type="Node" parent="."]
+script = ExtResource("11_shadow")

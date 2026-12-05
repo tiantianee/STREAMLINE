@@ -69,6 +69,7 @@ signal inventory_changed
 
 #region Power
 signal grid_connection_changed(cell: Vector2i)
+signal grid_expanded(new_size: Vector2i)
 #endregion
 
 #region Dynamic Events

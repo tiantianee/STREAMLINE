@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="7_energy"]
 [ext_resource type="Texture2D" path="res://assets/texture/lever.png" id="8_tex"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="9_interact"]
+[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="10_shadow"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_on"]
 atlas = ExtResource("8_tex")
@@ -96,3 +97,6 @@ metadata/_custom_type_script = "uid://bwfpm8q5anq06"
 script = ExtResource("9_interact")
 input_action = &"click"
 target_component = NodePath("..")
+
+[node name="DropShadowComponent" type="Node" parent="."]
+script = ExtResource("10_shadow")

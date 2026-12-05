@@ -23,6 +23,8 @@ signal tooltip_hidden()
 @export_group("Custom UI")
 ## Optional custom Control node. If provided, displays this instead of the built-in panel.
 @export var custom_tooltip: Control
+## Optional Theme resource applied to the built-in tooltip panel (defaults to project/Godot Theme when unset).
+@export var tooltip_theme: Theme
 
 @export_group("Behavior")
 @export var enabled: bool = true
@@ -30,6 +32,8 @@ signal tooltip_hidden()
 @export var hover_delay: float = 0.1
 ## Offset from mouse cursor in screen pixels.
 @export var offset: Vector2 = Vector2(16, 16)
+## Horizontal/vertical spacing in pixels when multiple tooltips are visible at once.
+@export var multi_tooltip_gap: float = 8.0
 ## If true, tooltip position follows mouse movement continuously while hovered.
 @export var follow_mouse: bool = true
 ## Optional interactive node that triggers hover. Auto-detected if null.
@@ -42,10 +46,14 @@ var stats_provider: Callable
 # Internal State
 # ---------------------------------------------------------------------------
 
+static var _active_tooltips: Array[TooltipComponent] = []
+static var _next_show_order: int = 0
+
 var _parent_node: Node = null
 var _is_hovered: bool = false
 var _hover_timer: float = 0.0
 var _is_displaying: bool = false
+var _show_order: int = 0
 var _dynamic_debug_watches: Dictionary = {}
 
 # Built-in UI nodes
@@ -70,7 +78,10 @@ func _ready() -> void:
 	_resolve_trigger()
 
 
+# Callers: Godot Engine (when node exits scene tree).
+# Behavior & Mutations: Unregisters from _active_tooltips, relays layout to remaining tooltips, and frees _canvas_layer.
 func _exit_tree() -> void:
+	_unregister_active_tooltip()
 	if _canvas_layer and is_instance_valid(_canvas_layer):
 		_canvas_layer.queue_free()
 
@@ -143,22 +154,30 @@ func remove_debug_watch(key: String) -> void:
 		_debug_labels.erase(key)
 
 
+# Callers: TooltipComponent._process or external callers.
+# Behavior & Mutations: Displays tooltip, registers in _active_tooltips, and lays out active tooltips side by side.
 func show_tooltip() -> void:
 	tooltip_about_to_show.emit()
 	_is_displaying = true
+	_next_show_order += 1
+	_show_order = _next_show_order
 	_refresh_content()
 	_update_live_stats()
+	var target_ctrl := _get_tooltip_control()
+	if target_ctrl:
+		target_ctrl.visible = true
+		target_ctrl.reset_size()
+	_register_active_tooltip()
 	_update_position()
-	if custom_tooltip:
-		custom_tooltip.visible = true
-	elif _tooltip_panel:
-		_tooltip_panel.visible = true
 	tooltip_shown.emit()
 
 
+# Callers: TooltipComponent._process, TooltipComponent._on_hover_exited (core/components/tooltip_component.gd).
+# Behavior & Mutations: Hides tooltip, removes from _active_tooltips, and reflows remaining tooltips.
 func hide_tooltip() -> void:
 	_is_displaying = false
 	_hover_timer = 0.0
+	_unregister_active_tooltip()
 	if custom_tooltip:
 		custom_tooltip.visible = false
 	elif _tooltip_panel:
@@ -227,6 +246,8 @@ func _check_node2d_mouse_over() -> bool:
 # Built-in UI Setup & Positioning
 # ---------------------------------------------------------------------------
 
+# Callers: TooltipComponent._ready (core/components/tooltip_component.gd).
+# Behavior & Mutations: Builds the TooltipPanel CanvasLayer using tooltip_theme or Godot's default Theme.
 func _setup_canvas() -> void:
 	_canvas_layer = CanvasLayer.new()
 	_canvas_layer.name = "_TooltipCanvas"
@@ -240,38 +261,24 @@ func _setup_canvas() -> void:
 		custom_tooltip.visible = false
 		return
 
-	# Built-in sleek dark panel
 	_tooltip_panel = PanelContainer.new()
 	_tooltip_panel.name = "TooltipPanel"
 	_tooltip_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tooltip_panel.visible = false
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.1, 0.14, 0.94)
-	style.border_color = Color(0.25, 0.35, 0.5, 0.8)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 10
-	style.content_margin_top = 8
-	style.content_margin_right = 10
-	style.content_margin_bottom = 8
-	_tooltip_panel.add_theme_stylebox_override("panel", style)
+	if tooltip_theme:
+		_tooltip_panel.theme = tooltip_theme
 
 	var vbox := VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 4)
 	_tooltip_panel.add_child(vbox)
 
 	# Title
 	_title_label = Label.new()
 	_title_label.name = "TitleLabel"
-	_title_label.add_theme_color_override("font_color", Color(0.38, 0.78, 1.0))
-	_title_label.add_theme_font_size_override("font_size", 13)
 	vbox.add_child(_title_label)
 
 	# Divider
 	_divider = HSeparator.new()
-	_divider.add_theme_constant_override("separation", 2)
 	vbox.add_child(_divider)
 
 	# Description
@@ -279,20 +286,16 @@ func _setup_canvas() -> void:
 	_desc_label.name = "DescLabel"
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc_label.custom_minimum_size = Vector2(160, 0)
-	_desc_label.add_theme_color_override("font_color", Color(0.85, 0.88, 0.92))
-	_desc_label.add_theme_font_size_override("font_size", 11)
 	vbox.add_child(_desc_label)
 
 	# Stats Container
 	_stats_container = VBoxContainer.new()
 	_stats_container.name = "StatsContainer"
-	_stats_container.add_theme_constant_override("separation", 2)
 	vbox.add_child(_stats_container)
 
 	# Debug Container
 	_debug_container = VBoxContainer.new()
 	_debug_container.name = "DebugContainer"
-	_debug_container.add_theme_constant_override("separation", 2)
 	vbox.add_child(_debug_container)
 
 	_debug_sep = HSeparator.new()
@@ -301,37 +304,131 @@ func _setup_canvas() -> void:
 
 	_debug_header = Label.new()
 	_debug_header.text = "[DEBUG INFO]"
-	_debug_header.add_theme_color_override("font_color", Color(0.9, 0.5, 0.2))
-	_debug_header.add_theme_font_size_override("font_size", 10)
 	_debug_header.visible = false
 	_debug_container.add_child(_debug_header)
 
 	_canvas_layer.add_child(_tooltip_panel)
 
 
+# Callers: TooltipComponent.show_tooltip, TooltipComponent._process (core/components/tooltip_component.gd).
+# Behavior & Mutations: Triggers shared side-by-side layout for all active tooltips (or single-tooltip layout when follow_mouse is off).
 func _update_position() -> void:
-	var target_ctrl := custom_tooltip if custom_tooltip else _tooltip_panel
-	if not target_ctrl:
-		return
-
 	var vp := get_viewport()
 	if not vp:
 		return
+	if follow_mouse:
+		_layout_active_tooltips(vp)
+		return
 
+	var target_ctrl := _get_tooltip_control()
+	if not target_ctrl:
+		return
 	var mouse_screen := vp.get_mouse_position()
 	var pos := mouse_screen + offset
 	var vp_size := vp.get_visible_rect().size
-	var tt_size := target_ctrl.size
-
-	# Clamp to viewport bounds
+	var tt_size := _get_control_size(target_ctrl)
 	if pos.x + tt_size.x > vp_size.x - 4.0:
 		pos.x = mouse_screen.x - tt_size.x - offset.x
 	if pos.y + tt_size.y > vp_size.y - 4.0:
 		pos.y = mouse_screen.y - tt_size.y - offset.y
-
 	pos.x = maxf(pos.x, 4.0)
 	pos.y = maxf(pos.y, 4.0)
 	target_ctrl.position = pos
+
+
+# Callers: TooltipComponent.show_tooltip, TooltipComponent._update_position (core/components/tooltip_component.gd).
+# Behavior & Mutations: Returns the active custom_tooltip or built-in _tooltip_panel; no state mutations.
+func _get_tooltip_control() -> Control:
+	return custom_tooltip if custom_tooltip else _tooltip_panel
+
+
+# Callers: TooltipComponent._update_position, TooltipComponent._layout_active_tooltips.
+# Behavior & Mutations: Returns current Control size, falling back to combined minimum size before first layout; no state mutations.
+func _get_control_size(ctrl: Control) -> Vector2:
+	var sz := ctrl.size
+	if sz.x <= 0.0 or sz.y <= 0.0:
+		sz = ctrl.get_combined_minimum_size()
+	return sz
+
+
+# Callers: TooltipComponent.show_tooltip (core/components/tooltip_component.gd).
+# Behavior & Mutations: Adds this tooltip to _active_tooltips if not already registered.
+func _register_active_tooltip() -> void:
+	if not _active_tooltips.has(self):
+		_active_tooltips.append(self)
+
+
+# Callers: TooltipComponent.hide_tooltip, TooltipComponent._exit_tree (core/components/tooltip_component.gd).
+# Behavior & Mutations: Removes this tooltip from _active_tooltips and reflows remaining tooltips.
+func _unregister_active_tooltip() -> void:
+	if _active_tooltips.has(self):
+		_active_tooltips.erase(self)
+	if is_inside_tree():
+		var vp := get_viewport()
+		if vp:
+			_layout_active_tooltips(vp)
+
+
+# Callers: TooltipComponent._update_position, TooltipComponent._unregister_active_tooltip.
+# Behavior & Mutations: Positions all active follow_mouse tooltips side-by-side without overlapping and within viewport bounds.
+static func _layout_active_tooltips(vp: Viewport) -> void:
+	var valid: Array[TooltipComponent] = []
+	for tt in _active_tooltips:
+		if is_instance_valid(tt) and tt.is_inside_tree() and tt._is_displaying and tt.follow_mouse:
+			if tt._get_tooltip_control() != null:
+				valid.append(tt)
+	_active_tooltips = valid
+	if valid.is_empty():
+		return
+
+	valid.sort_custom(func(a: TooltipComponent, b: TooltipComponent) -> bool:
+		var az := (a._parent_node as CanvasItem).z_index if a._parent_node is CanvasItem else 0
+		var bz := (b._parent_node as CanvasItem).z_index if b._parent_node is CanvasItem else 0
+		if az != bz:
+			return az > bz
+		return a._show_order < b._show_order
+	)
+
+	var vp_size := vp.get_visible_rect().size
+	var mouse_screen := vp.get_mouse_position()
+	var anchor := valid[0]
+	var gap := anchor.multi_tooltip_gap
+
+	var sizes: Array[Vector2] = []
+	var total_w := 0.0
+	var max_h := 0.0
+	for i in range(valid.size()):
+		var ctrl := valid[i]._get_tooltip_control()
+		var sz := valid[i]._get_control_size(ctrl)
+		sizes.append(sz)
+		total_w += sz.x
+		if i > 0:
+			total_w += gap
+		max_h = maxf(max_h, sz.y)
+
+	var start_x := mouse_screen.x + anchor.offset.x
+	if start_x + total_w > vp_size.x - 4.0:
+		start_x = maxf(4.0, mouse_screen.x - anchor.offset.x - total_w)
+
+	var start_y := mouse_screen.y + anchor.offset.y
+	if start_y + max_h > vp_size.y - 4.0:
+		start_y = maxf(4.0, mouse_screen.y - anchor.offset.y - max_h)
+
+	var cur_x := start_x
+	var cur_y := start_y
+	var row_h := 0.0
+	for i in range(valid.size()):
+		var ctrl := valid[i]._get_tooltip_control()
+		var sz := sizes[i]
+		if cur_x > start_x and cur_x + sz.x > vp_size.x - 4.0:
+			cur_x = 4.0
+			cur_y += row_h + gap
+			row_h = 0.0
+		var clamped_x := clampf(cur_x, 4.0, maxf(4.0, vp_size.x - sz.x - 4.0))
+		var clamped_y := clampf(cur_y, 4.0, maxf(4.0, vp_size.y - sz.y - 4.0))
+		ctrl.position = Vector2(clamped_x, clamped_y)
+		cur_x += sz.x + gap
+		row_h = maxf(row_h, sz.y)
 
 
 # ---------------------------------------------------------------------------
@@ -389,8 +486,6 @@ func _refresh_stats() -> void:
 		if not lbl:
 			lbl = Label.new()
 			lbl.name = "Stat_" + str(k).validate_node_name()
-			lbl.add_theme_color_override("font_color", Color(0.7, 0.82, 0.95))
-			lbl.add_theme_font_size_override("font_size", 10)
 			_stats_container.add_child(lbl)
 			_stat_labels[k] = lbl
 		lbl.text = "%s: %s" % [k, str(custom_stats[k])]
@@ -416,8 +511,6 @@ func _refresh_debug_info() -> void:
 			var lbl: Label = _debug_labels.get(prop, null)
 			if not lbl:
 				lbl = Label.new()
-				lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.4))
-				lbl.add_theme_font_size_override("font_size", 10)
 				_debug_container.add_child(lbl)
 				_debug_labels[prop] = lbl
 			lbl.text = "• %s: %s" % [prop, str(val)]
@@ -429,8 +522,6 @@ func _refresh_debug_info() -> void:
 		var lbl: Label = _debug_labels.get(key, null)
 		if not lbl:
 			lbl = Label.new()
-			lbl.add_theme_color_override("font_color", Color(0.5, 0.9, 0.6))
-			lbl.add_theme_font_size_override("font_size", 10)
 			_debug_container.add_child(lbl)
 			_debug_labels[key] = lbl
 		lbl.text = "• %s: %s" % [key, str(val)]

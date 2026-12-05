@@ -85,6 +85,17 @@ func _ready() -> void:
 	else:
 		_on_power_changed(false)
 
+	_update_upgrade_visual_frame()
+
+
+# Callers: Godot Engine (when node exits scene tree).
+# Behavior & Mutations: Disconnects SignalBus listeners to prevent dangling calls after turret removal.
+func _exit_tree() -> void:
+	if SignalBus.upgrade_panel_toggled.is_connected(_on_upgrade_panel_toggled):
+		SignalBus.upgrade_panel_toggled.disconnect(_on_upgrade_panel_toggled)
+	if SignalBus.turret_upgrades_changed.is_connected(_on_turret_upgrades_changed):
+		SignalBus.turret_upgrades_changed.disconnect(_on_turret_upgrades_changed)
+
 
 ## Purpose: open (or close) the upgrade panel for this turret.
 ## Triggered by: InteractComponent, when the turret is clicked.
@@ -110,12 +121,25 @@ func _on_upgrade_panel_toggled(is_open: bool, toggled_target: Node) -> void:
 		queue_redraw()
 
 
-## Purpose: refresh the attack range perimeter if upgrades change while this turret is selected.
+## Purpose: refresh the attack range perimeter and upgrade sprite frame when upgrades change on this turret.
 ## Triggered by: SignalBus.turret_upgrades_changed.
-## Mutates: queues a redraw when _is_selected is true.
+## Mutates: visual.frame; queues a redraw when _is_selected is true.
 func _on_turret_upgrades_changed(turret: Node) -> void:
-	if turret == self and _is_selected:
+	if turret != self:
+		return
+	_update_upgrade_visual_frame()
+	if _is_selected:
 		queue_redraw()
+
+
+# Callers: BasicTurret._ready, BasicTurret._on_turret_upgrades_changed (scenes/plugins_turrets/basic_turret.gd).
+# Behavior & Mutations: Sets visual.frame based on equipped upgrade count, clamped to available spritesheet frames.
+func _update_upgrade_visual_frame() -> void:
+	if visual == null:
+		return
+	var upgrade_count := upgrade_handler.equipped.size() if upgrade_handler != null else upgrades.size()
+	var max_frame := maxi(visual.hframes * visual.vframes - 1, 0)
+	visual.frame = clampi(upgrade_count, 0, max_frame)
 
 
 ## Purpose: draw the semi-transparent attack range fill and perimeter when selected.
@@ -146,7 +170,6 @@ func _on_power_changed(powered: bool) -> void:
 		targetable.set_targetable(powered)
 	if hurtbox:
 		hurtbox.set_active(powered)
-	modulate = Color.WHITE if powered else Color(0.65, 0.65, 0.65, 1.0)
 
 
 ## Purpose: remove the turret when its HP reaches 0.

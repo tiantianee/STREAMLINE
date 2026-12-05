@@ -1,0 +1,136 @@
+[gd_resource type="Theme" format=3 uid="uid://7bejotvpijes"]
+
+[ext_resource type="Texture2D" uid="uid://tmhwy3toivgi" path="res://assets/texture/ui/buttons.png" id="1_8n3oo"]
+[ext_resource type="Texture2D" uid="uid://cffvpgu5gpl3t" path="res://assets/texture/ui/contianer.png" id="2_orw62"]
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.17, 0.22, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.27, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="btn_focus"]
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.26, 0.5, 0.86, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.7, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8tjqa"]
+texture = ExtResource("1_8n3oo")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.33, 0.6, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.58, 0.92, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id="sep_line"]
+color = Color(0.32, 0.36, 0.5, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bqu5r"]
+texture = ExtResource("2_orw62")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="panel_slot"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.18, 0.2, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.45, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="panel_sub"]
+bg_color = Color(0.125, 0.14, 0.195, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.27, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.53, 0.6, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.85, 0.9, 1, 1)
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("btn_focus")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_8tjqa")
+Button/styles/pressed = SubResource("btn_pressed")
+CountLabel/base_type = &"Label"
+CountLabel/colors/font_color = Color(1, 1, 1, 1)
+CountLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+CountLabel/constants/outline_size = 5
+CountLabel/font_sizes/font_size = 15
+HSeparator/constants/separation = 8
+HSeparator/styles/separator = SubResource("sep_line")
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(0.96, 0.8, 0.32, 1)
+HeaderLabel/font_sizes/font_size = 20
+Label/colors/font_color = Color(0.86, 0.89, 0.96, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_bqu5r")
+PriceLabel/base_type = &"Label"
+PriceLabel/colors/font_color = Color(0.96, 0.8, 0.32, 1)
+PriceLabel/font_sizes/font_size = 16
+SectionLabel/base_type = &"Label"
+SectionLabel/colors/font_color = Color(0.6, 0.65, 0.78, 1)
+SectionLabel/font_sizes/font_size = 14
+ShopSlot/base_type = &"PanelContainer"
+ShopSlot/styles/panel = SubResource("panel_slot")
+ShopSubPanel/base_type = &"PanelContainer"
+ShopSubPanel/styles/panel = SubResource("panel_sub")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(1, 1, 1, 1)
+TitleLabel/font_sizes/font_size = 18

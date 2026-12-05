@@ -19,7 +19,11 @@ var target: Node = null
 @onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/MainHBox/InventoryColumn/ScrollContainer/InventoryGrid")
 
 
+# Callers: Godot Engine (on node ready).
+# Behavior & Mutations: Hides the panel until an upgradable target is clicked, validates UI children, and connects SignalBus + inventory signals.
 func _ready() -> void:
+	# Start hidden immediately even if required child nodes are missing.
+	visible = false
 	if slots_container == null or inventory_grid == null:
 		push_error("UpgradePanel: Missing UI child nodes. Make sure you instantiate upgrade_panel.tscn instead of attaching upgrade_panel.gd to an empty node.")
 		return
@@ -30,9 +34,6 @@ func _ready() -> void:
 	if slot_scene == null:
 		push_error("UpgradePanel: Could not load res://scenes/ui/upgrade/upgrade_slot.tscn.")
 		return
-
-	# Start hidden until the player clicks an upgradable object.
-	visible = false
 
 	if SignalBus.has_signal("turret_upgrades_changed"):
 		SignalBus.turret_upgrades_changed.connect(_on_target_upgrades_changed)

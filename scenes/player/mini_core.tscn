@@ -1,28 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://f0khe3lyk6ts"]
 
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="1_core"]
+[ext_resource type="Texture2D" uid="uid://bpg0qhsplttjo" path="res://assets/texture/mini_core.png" id="2_yy0hr"]
 
-[node name="MiniCore" instance=ExtResource("1_core")]
+[node name="MiniCore" unique_id=1125067514 instance=ExtResource("1_core")]
 is_main = false
 
-[node name="TooltipComponent" parent="." index="1"]
+[node name="TooltipComponent" parent="." index="0" unique_id=1351340258]
 title = "Mini Core"
 description = "Secondary power source. Deals its max HP to Main Core if destroyed."
 
-[node name="GridBody" parent="." index="2"]
+[node name="GridBody" parent="." index="1" unique_id=1130383149]
 cell_x_amount = 1
 cell_y_amount = 1
 
-[node name="EnergyComponent" parent="." index="3"]
-source_strength = 3
+[node name="Sprite2D" parent="." index="3" unique_id=655113183]
+texture = ExtResource("2_yy0hr")
 
-[node name="Sprite2D" parent="." index="4"]
-scale = Vector2(0.33333334, 0.33333334)
-
-[node name="PenaltyLabel" type="Label" parent="."]
+[node name="PenaltyLabel" type="Label" parent="." index="7" unique_id=2008918862]
 offset_left = -20.0
 offset_top = -32.0
 offset_right = 20.0
 offset_bottom = -12.0
-horizontal_alignment = 1
 text = "-10"
+horizontal_alignment = 1

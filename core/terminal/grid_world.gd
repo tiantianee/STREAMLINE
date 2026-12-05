@@ -46,6 +46,11 @@ signal cell_freed(cell: Vector2i, body: GridBody)
 		debug_draw_grid = val
 		queue_redraw()
 
+@export_group("Wave Expansion")
+@export var expand_on_wave: bool = true
+@export var expand_every_n_waves: int = 5
+@export var expand_factor: float = 1.5
+
 ## Maps Vector2i cell -> GridBody occupying it.
 var _cells: Dictionary = {}
 
@@ -54,6 +59,8 @@ func _enter_tree() -> void:
 	add_to_group("grid_world")
 
 
+# Callers: Godot Engine (on node ready).
+# Behavior & Mutations: Registers group, centers on viewport if enabled, and connects SignalBus.wave_ended.
 func _ready() -> void:
 	add_to_group("grid_world")
 	if center_on_viewport:
@@ -61,6 +68,55 @@ func _ready() -> void:
 		var vp := get_viewport()
 		if vp and not vp.size_changed.is_connected(_center_in_viewport):
 			vp.size_changed.connect(_center_in_viewport)
+	if not SignalBus.wave_ended.is_connected(_on_wave_ended):
+		SignalBus.wave_ended.connect(_on_wave_ended)
+
+
+# Callers: Godot Engine (when node exits scene tree).
+# Behavior & Mutations: Disconnects SignalBus.wave_ended.
+func _exit_tree() -> void:
+	if SignalBus.wave_ended.is_connected(_on_wave_ended):
+		SignalBus.wave_ended.disconnect(_on_wave_ended)
+
+
+# Callers: SignalBus.wave_ended (_global/signal_bus.gd).
+# Behavior & Mutations: Expands grid dimensions by expand_factor every expand_every_n_waves waves.
+func _on_wave_ended(wave: int) -> void:
+	if expand_on_wave and wave > 0 and expand_every_n_waves > 0 and wave % expand_every_n_waves == 0:
+		expand_by_factor(expand_factor)
+
+
+# Callers: GridWorld._on_wave_ended (core/terminal/grid_world.gd) or external systems.
+# Behavior & Mutations: Grows cell_x_amount and cell_y_amount by even deltas (~factor), shifts _cells and GridBody.grid_origin so placed entities stay in place, and emits SignalBus.grid_expanded.
+func expand_by_factor(factor: float = 1.5) -> void:
+	if factor <= 1.0:
+		return
+	var target_x := roundi(float(cell_x_amount) * factor)
+	var target_y := roundi(float(cell_y_amount) * factor)
+	var add_x := maxi(target_x - cell_x_amount, 2)
+	var add_y := maxi(target_y - cell_y_amount, 2)
+	if add_x % 2 != 0:
+		add_x += 1
+	if add_y % 2 != 0:
+		add_y += 1
+
+	var shift := Vector2i(add_x / 2, add_y / 2)
+	var new_cells: Dictionary = {}
+	var shifted_bodies: Array[GridBody] = []
+	for cell: Vector2i in _cells:
+		var body: GridBody = _cells[cell]
+		new_cells[cell + shift] = body
+		if body and not shifted_bodies.has(body):
+			shifted_bodies.append(body)
+
+	_cells = new_cells
+	for body in shifted_bodies:
+		body.grid_origin += shift
+
+	cell_x_amount += add_x
+	cell_y_amount += add_y
+	queue_redraw()
+	SignalBus.grid_expanded.emit(Vector2i(cell_x_amount, cell_y_amount))
 
 
 func _center_in_viewport() -> void:

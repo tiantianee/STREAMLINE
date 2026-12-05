@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="1_panel"]
 
 [node name="UpgradePanel" type="PanelContainer" unique_id=999885731]
+visible = false
 custom_minimum_size = Vector2(560, 120)
 theme = ExtResource("1_fgs0t")
 script = ExtResource("1_panel")

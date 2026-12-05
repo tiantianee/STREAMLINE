@@ -43,6 +43,10 @@ func _ready() -> void:
 		grid_body.moved_in_grid.connect(_on_body_moved)
 		grid_body.removed_from_grid.connect(_on_body_grid_event)
 
+	if draggable_body:
+		draggable_body.drag_started.connect(_refresh_charge_visual)
+		draggable_body.drag_ended.connect(_on_drag_ended)
+
 	_resolve_world_refs()
 	_update_connections()
 	if not SignalBus.grid_connection_changed.is_connected(_on_grid_connection_changed):
@@ -57,11 +61,27 @@ func _exit_tree() -> void:
 		SignalBus.grid_connection_changed.disconnect(_on_grid_connection_changed)
 
 
-# Callers: EnergyComponent.charge_changed (core/components/energy_component.gd).
-# Behavior & Mutations: Updates sprite modulate to show powered vs unpowered state.
+# Callers: EnergyComponent.charge_changed (core/components/energy_component.gd), Wire._refresh_charge_visual (core/terminal/wire.gd).
+# Behavior & Mutations: Updates sprite modulate to show powered vs unpowered state; only darkens while placed on the grid and not being dragged.
 func _on_charge_changed(new_charge: int) -> void:
-	if sprite:
-		sprite.modulate = Color.WHITE if new_charge > 0 else Color(0.55, 0.55, 0.6, 1.0)
+	if not sprite:
+		return
+	var is_dragging := draggable_body != null and draggable_body.is_dragging()
+	var settled := grid_body != null and grid_body.placed and not is_dragging
+	sprite.modulate = Color.WHITE if new_charge > 0 or not settled else Color(0.55, 0.55, 0.6, 1.0)
+
+
+# Callers: GridBody placement signals, DraggableBody.drag_started (core/terminal/wire.gd).
+# Behavior & Mutations: Re-applies the charge visual after placement or drag state changes.
+func _refresh_charge_visual() -> void:
+	if energy:
+		_on_charge_changed(energy.charge)
+
+
+# Callers: DraggableBody.drag_ended (core/terminal/draggable_body.gd).
+# Behavior & Mutations: Re-applies the charge visual once the drop settles.
+func _on_drag_ended(_success: bool) -> void:
+	_refresh_charge_visual()
 
 
 # Callers: GridBody.placed_in_grid, GridBody.removed_from_grid (core/terminal/grid_body.gd).
@@ -69,6 +89,7 @@ func _on_charge_changed(new_charge: int) -> void:
 func _on_body_grid_event(_origin: Vector2i) -> void:
 	_resolve_world_refs()
 	_update_connections()
+	_refresh_charge_visual()
 
 
 # Callers: GridBody.moved_in_grid (core/terminal/grid_body.gd).
@@ -76,6 +97,7 @@ func _on_body_grid_event(_origin: Vector2i) -> void:
 func _on_body_moved(_from_origin: Vector2i, _to_origin: Vector2i) -> void:
 	_resolve_world_refs()
 	_update_connections()
+	_refresh_charge_visual()
 
 
 # Callers: GridWorld.cell_occupied, GridWorld.cell_freed (core/terminal/grid_world.gd).
