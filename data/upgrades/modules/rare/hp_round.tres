@@ -12,11 +12,11 @@ armored_multiplier = 0.0
 [resource]
 script = ExtResource("1_upg")
 damage_bonus = 20.0
-radius = 15.0
+radius = 25.0
 interval_multiplier = 1.1
 effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"hp_round"
 display_name = "HP Round"
-description = "Damage: +20, Range: +15, Fire-rate: +10%. Cannot damage Armored enemies. Incompatible with Pump Action."
+description = "Damage: +20, Range: +25, Fire-rate: +10%. Cannot damage Armored enemies. Incompatible with Pump Action & AP Round."
 icon = ExtResource("3_wjxf0")
-incompatible_ids = Array[StringName]([&"pump_action_module"])
+incompatible_ids = Array[StringName]([&"pump_action_module", &"ap_round"])

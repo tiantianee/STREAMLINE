@@ -11,9 +11,9 @@ script = ExtResource("3_fx")
 [resource]
 script = ExtResource("1_upg")
 damage_bonus = 5.0
-interval_multiplier = 1.5
+interval_multiplier = 1.35
 effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"overcharged_round"
 display_name = "Overcharged Round"
-description = "Damage: +5, Fire-rate: +50%. After 5 bullets, the next round deals 1.5x damage."
+description = "Damage: +5, Fire-rate: +35%. After 5 bullets, the next round deals 1.5x damage."
 icon = ExtResource("3_hbrr1")

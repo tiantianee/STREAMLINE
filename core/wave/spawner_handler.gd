@@ -26,7 +26,7 @@ signal enemy_count_changed(alive: int, pending: int)
 @export var base_enemy_damage: float = 4.0
 @export var damage_growth: float = 1.12
 @export var base_coin_per_kill: float = 10.0
-@export var base_wave_bonus: float = 25.0
+@export var base_wave_bonus: float = 50.0
 
 var _spawn_timer: Timer = null
 var _current_wave: int = 0
@@ -200,7 +200,7 @@ func _try_finish_wave() -> void:
 		return
 	if wave_handler.state != WaveHandler.State.BATTLE:
 		return
-	var bonus := roundf(base_wave_bonus * pow(1.22, _current_wave - 1))
+	var bonus := roundf(base_wave_bonus * pow(1.44, _current_wave - 1))
 	currency.add_balance(bonus)
 	wave_handler.end_wave()
 

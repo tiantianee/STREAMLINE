@@ -386,6 +386,11 @@ func remove_upgrade_at(slot_index: int) -> void:
 ## Triggered by: _process(), each time the interval passes.
 ## Mutates: adds a bullet to the turret's parent and sets its position, damage and direction.
 func _shoot() -> void:
+	if targeting != null:
+		targeting.reevaluate()
+	if targeting == null or targeting.current_target == null or not is_instance_valid(targeting.current_target):
+		return
+
 	var bullet_scene := get_active_bullet_scene()
 	if not bullet_scene:
 		return

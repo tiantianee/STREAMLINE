@@ -19,8 +19,9 @@
 [ext_resource type="Texture2D" uid="uid://dbqph2fj7nmyf" path="res://assets/texture/turret_upgrades.png" id="18_xbowg"]
 [ext_resource type="Texture2D" uid="uid://mb5dlmsujbb2" path="res://assets/texture/plugin_mount.png" id="19_btamf"]
 [ext_resource type="Script" uid="uid://coeh7uuukolx5" path="res://core/upgrade/upgrade_handler_component.gd" id="19_tvija"]
-[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
 [ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="20_sell"]
+[ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
 
@@ -40,7 +41,7 @@ radius = 175.18275
 [node name="BasicTurret" type="Node2D" unique_id=506412818 node_paths=PackedStringArray("targeting", "detection_area", "upgrade_handler", "socket_mount_component", "shield_detector", "sell_component")]
 z_index = 1
 script = ExtResource("1_xbowg")
-base_damage = 2.0
+base_damage = 3.0
 default_bullet_scene = ExtResource("2_btamf")
 targeting = NodePath("TargetingComponent")
 detection_area = NodePath("DetectionArea")
@@ -80,7 +81,7 @@ script = ExtResource("9_ye7if")
 [node name="SocketMountComponent" type="Node" parent="." unique_id=1892604673]
 script = ExtResource("10_iqcnx")
 
-[node name="SellComponent" type="Node" parent="."]
+[node name="SellComponent" type="Node" parent="." unique_id=1640858949]
 script = ExtResource("20_sell")
 base_value = 150.0
 
@@ -152,5 +153,5 @@ texture = ExtResource("19_btamf")
 script = ExtResource("19_tvija")
 metadata/_custom_type_script = "uid://coeh7uuukolx5"
 
-[node name="DropShadowComponent" type="Node" parent="."]
+[node name="DropShadowComponent" type="Node" parent="." unique_id=1258492261]
 script = ExtResource("20_shadow")

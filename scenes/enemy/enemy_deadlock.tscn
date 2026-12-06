@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
 [ext_resource type="Script" uid="uid://jpxi1dywahik" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
-[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
 [ext_resource type="Texture2D" uid="uid://d1nwijqcg8ks7" path="res://assets/texture/Deadlock_sprite.png" id="13_f2n31"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -129,7 +129,6 @@ animations = [{
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
-facing_offset = 1.5707964
 health = NodePath("HealthComponent")
 hunt = NodePath("HuntComponent")
 targeting = NodePath("TargetingComponent")
@@ -138,13 +137,14 @@ hurtbox = NodePath("Hurtbox")
 detection_area = NodePath("DetectionArea")
 status_effects = NodePath("StatusEffectComponent")
 targetable = NodePath("TargetableComponent")
+facing_offset = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502612366]
 shape = SubResource("CircleShape2D_body")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2059007401]
 script = ExtResource("2_health")
-max_health = 80
+max_health = 40
 
 [node name="HuntComponent" type="Node" parent="." unique_id=705887626]
 script = ExtResource("3_hunt")
@@ -197,7 +197,8 @@ script = ExtResource("12_status")
 sprite_frames = SubResource("SpriteFrames_5h11f")
 autoplay = "default"
 frame_progress = 0.7123596
-[node name="HealthIndicator" type="Label" parent="." node_paths=PackedStringArray("health_component")]
+
+[node name="HealthIndicator" type="Label" parent="." unique_id=1553831194 node_paths=PackedStringArray("health_component")]
 offset_left = -20.0
 offset_top = -32.0
 offset_right = 20.0

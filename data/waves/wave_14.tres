@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="WaveSpawningResource" format=3]
+[gd_resource type="Resource" script_class="WaveSpawningResource" format=3 uid="uid://dr8dfug8dhphv"]
 
-[ext_resource type="Script" path="res://data/waves/wave_spawning_resource.gd" id="1_ws"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_packet.tscn" id="2_packet"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="3_jitter"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_deadlock"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="5_race"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="6_kernel"]
+[ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="1_ws"]
+[ext_resource type="PackedScene" uid="uid://bcashwqvxu78p" path="res://scenes/enemy/enemy_packet.tscn" id="2_packet"]
+[ext_resource type="PackedScene" uid="uid://bgw1jlyse0wiw" path="res://scenes/enemy/enemy_jitter.tscn" id="3_jitter"]
+[ext_resource type="PackedScene" uid="uid://c4mgmnies0bfj" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_deadlock"]
+[ext_resource type="PackedScene" uid="uid://dwpj24tc84yao" path="res://scenes/enemy/enemy_race_condition.tscn" id="5_race"]
+[ext_resource type="PackedScene" uid="uid://cw01u450mo027" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="6_kernel"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="7_zeroday"]
 
 [resource]
 script = ExtResource("1_ws")
-total_min = 90
-total_max = 120
-spawn_interval = 0.45
+total_min = 65
+total_max = 85
+spawn_interval = 0.55
 enemy_scenes = Array[PackedScene]([ExtResource("2_packet"), ExtResource("3_jitter"), ExtResource("4_deadlock"), ExtResource("5_race"), ExtResource("6_kernel"), ExtResource("7_zeroday")])
-weights = Array[float]([8.0, 10.0, 16.0, 12.0, 12.0, 10.0])
-actual_counts = Array[int]([0, 0, 14, 10, 6, 6])
+weights = Array[float]([10.0, 12.0, 10.0, 2.0, 2.0, 2.0])
+actual_counts = Array[int]([0, 0, 10, 6, 4, 4])

@@ -61,9 +61,19 @@ func _on_candidate_targetability_changed(_is_targetable: bool) -> void:
 	_reevaluate()
 
 
+func reevaluate() -> TargetableComponent:
+	_reevaluate()
+	return current_target
+
+
 func _reevaluate() -> void:
 	if strategy == null or _origin_node == null:
 		return
+	var valid_candidates: Array[TargetableComponent] = []
+	for c: TargetableComponent in _in_range:
+		if is_instance_valid(c):
+			valid_candidates.append(c)
+	_in_range = valid_candidates
 	var next: TargetableComponent = strategy.select_target(_in_range, _origin_node.global_position)
 	if next == current_target:
 		return

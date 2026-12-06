@@ -97,16 +97,16 @@ func set_primary_target(target: TargetableComponent) -> void:
 
 func apply_wave_scaling(
 	wave: int,
-	damage_growth: float = 1.08,
-	armor_per_wave: float = 0.015
+	damage_growth: float = 1.06,
+	armor_per_wave: float = 0.005
 ) -> void:
-	# Waves 1-10 use exact Inspector base stats; scaling starts after Wave 10.
-	var endless_steps := maxi(wave - 10, 0)
+	# Waves 1-14 use exact Inspector base stats; scaling starts at Wave 15+.
+	var endless_steps := maxi(wave - 14, 0)
 	if endless_steps == 0:
 		return
 
-	# Gradual polynomial HP ramp for Wave 11+ (never explodes into billions).
-	var hp_mult := 1.0 + pow(float(endless_steps), 2.0) * 0.5
+	# Gentle linear base-HP ramp for Wave 15+ (+25% base HP per endless wave: W15=1.25x, W20=2.5x).
+	var hp_mult := 1.0 + float(endless_steps) * 0.25
 	if health != null:
 		health.set_max_health(maxi(1, roundi(float(health.max_health) * hp_mult)), true)
 	if projectile != null:

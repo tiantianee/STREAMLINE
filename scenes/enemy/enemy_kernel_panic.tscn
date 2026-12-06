@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
 [ext_resource type="Script" uid="uid://jpxi1dywahik" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
-[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
 [ext_resource type="Texture2D" uid="uid://cqmtb8f5w3vr7" path="res://assets/texture/kernel_panic-Sheet.png" id="13_6bcp3"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 18.0
@@ -73,7 +73,6 @@ animations = [{
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
-facing_offset = 1.5707964
 health = NodePath("HealthComponent")
 hunt = NodePath("HuntComponent")
 targeting = NodePath("TargetingComponent")
@@ -82,6 +81,7 @@ hurtbox = NodePath("Hurtbox")
 detection_area = NodePath("DetectionArea")
 status_effects = NodePath("StatusEffectComponent")
 targetable = NodePath("TargetableComponent")
+facing_offset = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=648286214]
 shape = SubResource("CircleShape2D_body")
@@ -92,7 +92,7 @@ max_health = 180
 
 [node name="HuntComponent" type="Node" parent="." unique_id=1126802106]
 script = ExtResource("3_hunt")
-speed = 38.0
+speed = 20.0
 stop_distance = 25.0
 strategy = SubResource("Resource_hunt")
 
@@ -142,7 +142,8 @@ script = ExtResource("12_status")
 sprite_frames = SubResource("SpriteFrames_5h11f")
 autoplay = "default"
 frame_progress = 0.1718228
-[node name="HealthIndicator" type="Label" parent="." node_paths=PackedStringArray("health_component")]
+
+[node name="HealthIndicator" type="Label" parent="." unique_id=214336818 node_paths=PackedStringArray("health_component")]
 offset_left = -20.0
 offset_top = -36.0
 offset_right = 20.0

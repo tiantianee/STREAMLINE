@@ -2,7 +2,7 @@ class_name CurrencyComponent extends Node
 
 @export var balance: float = 100
 ## Fraction of an enemy's max_health awarded as currency on kill (0.5 = 50%).
-@export var enemy_kill_reward_ratio: float = 0.5
+@export var enemy_kill_reward_ratio: float = 0.65
 
 
 ## Caller: Godot, when CurrencyComponent enters the scene tree.
