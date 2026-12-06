@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://d2yga283mrrst"]
 
-[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_fuud1"]
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://bpnv3os02qmpg" path="res://assets/placeholder/better_reinforcement.png" id="2_vr7et"]
 
 [resource]
 script = ExtResource("1_upg")
+shield_protection = 350.0
+health_bonus = 200.0
 id = &"juggernaut"
 display_name = "Juggernaut"
 description = "HP: +200, Shield HP: +350"
-shield_protection = 350.0
-health_bonus = 200.0
+icon = ExtResource("2_vr7et")

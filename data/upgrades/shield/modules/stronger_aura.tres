@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://s1f4bn1ob53i"]
 
-[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_3dxbh"]
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://tul5wpoxpmoq" path="res://assets/placeholder/better_aura.png" id="2_7phb2"]
 
 [resource]
 script = ExtResource("1_upg")
+shield_protection = 50.0
+health_bonus = 20.0
 id = &"stronger_aura"
 display_name = "Stronger Aura"
 description = "Shield HP: +50, HP: +20"
-shield_protection = 50.0
-health_bonus = 20.0
+icon = ExtResource("2_7phb2")

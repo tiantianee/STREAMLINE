@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://q7nva0d44fqe"]
 
-[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_igjg2"]
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://cetbjc7kcvnhc" path="res://assets/texture/shield_plugin.png" id="2_6so1b"]
 
 [resource]
 script = ExtResource("1_upg")
+health_bonus = 150.0
 id = &"alumina_ceramic"
 display_name = "Alumina Ceramic"
 description = "HP: +150"
-health_bonus = 150.0
+icon = ExtResource("2_6so1b")

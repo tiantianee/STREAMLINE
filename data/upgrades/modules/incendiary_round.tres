@@ -13,8 +13,8 @@ tick_interval = 1.0
 
 [resource]
 script = ExtResource("1_upg")
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"incendiary_round"
 display_name = "Incendiary Round"
 description = "Deals 35% turret fire damage every 1s for 3s."
 icon = ExtResource("3_m5rj5")
-effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

@@ -10,9 +10,9 @@ script = ExtResource("3_fx")
 
 [resource]
 script = ExtResource("1_upg")
+range_multiplier = 0.9
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"electromagnetic_detection"
 display_name = "Electro-magnetic Detection"
 description = "Range: -10%. Enemies within range have their fire-rate reduced by 15%."
-range_multiplier = 0.9
 icon = ExtResource("3_xdstn")
-effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])

@@ -3,17 +3,19 @@
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
 [ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
 [ext_resource type="Script" uid="uid://cwqyxwdu34h5t" path="res://core/upgrade/effects/armor_damage_effect.gd" id="3_fx"]
+[ext_resource type="Texture2D" uid="uid://c6yyn8u8fjvet" path="res://assets/placeholder/rounds.png" id="3_gmd0j"]
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
 
 [resource]
 script = ExtResource("1_upg")
-id = &"ap_round"
-display_name = "AP Round"
-description = "Damage: -20%, Fire-rate: -20% slower, Range: +10. Armored enemies take +50% damage. Incompatible with Pump Action."
 radius = 10.0
 damage_multiplier = 0.8
 interval_multiplier = 1.2
-incompatible_ids = Array[StringName]([&"pump_action_module"])
 effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
+id = &"ap_round"
+display_name = "AP Round"
+description = "Damage: -20%, Fire-rate: -20% slower, Range: +10. Armored enemies take +50% damage. Incompatible with Pump Action."
+icon = ExtResource("3_gmd0j")
+incompatible_ids = Array[StringName]([&"pump_action_module"])

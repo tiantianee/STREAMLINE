@@ -10,9 +10,9 @@ script = ExtResource("3_fx")
 
 [resource]
 script = ExtResource("1_upg")
+damage_bonus = 1.0
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"cooling_module"
 display_name = "Cooling Module"
 description = "Damage: +1. Damage x1.05 per consecutive hit on same target within 1s (max 3 stacks)."
 icon = ExtResource("3_imtfr")
-damage_bonus = 1.0
-effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
