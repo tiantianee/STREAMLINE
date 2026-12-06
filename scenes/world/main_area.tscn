@@ -20,29 +20,18 @@
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="15_core"]
 [ext_resource type="Resource" uid="uid://cox2dbv5f2jvl" path="res://data/inventory_items/lever_item.tres" id="15_henwk"]
 [ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="17_c1gu1"]
-[ext_resource type="Resource" uid="uid://n7qjjaqkindx" path="res://data/waves/wave_1.tres" id="18_7uolo"]
+[ext_resource type="Resource" path="res://data/waves/wave_1.tres" id="18_7uolo"]
 [ext_resource type="Resource" uid="uid://b2lr7snnqyw57" path="res://data/inventory_items/basic_turret_item.tres" id="18_turret_item"]
-[ext_resource type="Resource" uid="uid://cqsekcjq7ru7u" path="res://data/waves/wave_2.tres" id="19_henwk"]
-[ext_resource type="Resource" uid="uid://dyt0rr2l1eel3" path="res://data/inventory_items/wire_item.tres" id="19_wire_item"]
-[ext_resource type="Resource" uid="uid://ba1w253s6deit" path="res://data/waves/wave_3.tres" id="20_0nqa7"]
+[ext_resource type="Resource" path="res://data/waves/wave_2.tres" id="19_henwk"]
+[ext_resource type="Resource" uid="uid://ygcddumsrdeh" path="res://data/inventory_items/wire_item.tres" id="19_wire_item"]
+[ext_resource type="Resource" path="res://data/waves/wave_3.tres" id="20_0nqa7"]
 [ext_resource type="Resource" path="res://data/inventory_items/shield_plugin_item.tres" id="20_shield_item"]
-[ext_resource type="Resource" uid="uid://lq30y81jb6rk" path="res://data/waves/wave_4.tres" id="21_cvtvl"]
+[ext_resource type="Resource" path="res://data/waves/wave_4.tres" id="21_cvtvl"]
 [ext_resource type="Script" uid="uid://bay33vdtv4d0m" path="res://scenes/world/free_cam.gd" id="21_xttrx"]
 [ext_resource type="Texture2D" uid="uid://nx87381hbis8" path="res://assets/texture/world_bg.png" id="22_538hs"]
-[ext_resource type="Resource" uid="uid://cdpv6q0suw20t" path="res://data/waves/wave_5.tres" id="22_il3kd"]
+[ext_resource type="Resource" uid="uid://c14m5kv2f5j8k" path="res://data/waves/wave_5.tres" id="22_il3kd"]
 [ext_resource type="Script" uid="uid://ndhbyynuacmr" path="res://scenes/world/grid_aligned_parallax.gd" id="23_gpar"]
-[ext_resource type="Resource" uid="uid://dga7h62iu6c3m" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
-[ext_resource type="Resource" path="res://data/waves/wave_7.tres" id="40_w7"]
-[ext_resource type="Resource" path="res://data/waves/wave_8.tres" id="41_w8"]
-[ext_resource type="Resource" path="res://data/waves/wave_9.tres" id="42_w9"]
-[ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="43_w10"]
-[ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="44_w11"]
-[ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="45_w12"]
-[ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="46_w13"]
-[ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="47_w14"]
-[ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="48_w15"]
-[ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="49_w16"]
-[ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="50_w17"]
+[ext_resource type="Resource" uid="uid://c1voyega8ta3e" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
 [ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
@@ -53,11 +42,22 @@
 [ext_resource type="Resource" uid="uid://dlbgxs14uettp" path="res://data/rarities/rarity_rare.tres" id="33_c1gu1"]
 [ext_resource type="Resource" uid="uid://4t3cjvgw1abm" path="res://data/rarities/rarity_legendary.tres" id="34_7uolo"]
 [ext_resource type="Texture2D" uid="uid://d3ie0nvjcylhj" path="res://assets/texture/back.png" id="40_5e7i3"]
+[ext_resource type="Resource" path="res://data/waves/wave_7.tres" id="40_w7"]
 [ext_resource type="Texture2D" uid="uid://cu8gc2rwhkf0u" path="res://assets/texture/over.png" id="41_henwk"]
+[ext_resource type="Resource" path="res://data/waves/wave_8.tres" id="41_w8"]
 [ext_resource type="Texture2D" uid="uid://c1juswowg5j17" path="res://assets/texture/fill.png" id="42_0nqa7"]
+[ext_resource type="Resource" path="res://data/waves/wave_9.tres" id="42_w9"]
+[ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="43_w10"]
 [ext_resource type="Texture2D" uid="uid://4x2fhmg2ad8" path="res://assets/texture/hphp.png" id="44_0nqa7"]
+[ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="44_w11"]
+[ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="45_w12"]
 [ext_resource type="Texture2D" uid="uid://bt5noji3algtn" path="res://assets/texture/enemy_icon.png" id="46_h1vr3"]
 [ext_resource type="FontFile" uid="uid://cgt70dnbliq24" path="res://resources/theme/NicoClean-Regular.ttf" id="46_il3kd"]
+[ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="46_w13"]
+[ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="47_w14"]
+[ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="48_w15"]
+[ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="49_w16"]
+[ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="50_w17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvtvl"]
 atlas = ExtResource("25_u81kx")
@@ -227,7 +227,6 @@ shop = NodePath("../ShopUI")
 inventory = NodePath("../../Managers/BuildInventory")
 
 [node name="MainHUD" parent="HUD" index="2" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core", "core_hp_bar", "wave_counter", "phase_name", "currency_counter", "enemy_counter", "phase_timer", "upgrade_inventory_toggle") instance=ExtResource("13_hud")]
-visible = false
 wave_handler = NodePath("../../Managers/WaveHandler")
 currency = NodePath("../../Managers/CurrencyComponent")
 spawner = NodePath("../../Managers/SpawnerHandler")
@@ -248,7 +247,6 @@ slot_scene = ExtResource("25_538hs")
 inventory = NodePath("../../Managers/UpgradeInventory")
 
 [node name="ShopUI" parent="HUD" index="4" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory", "build_inventory") instance=ExtResource("10_shop")]
-visible = false
 shop_folder = "res://data/purchasables/modules"
 currency_component = NodePath("../../Managers/CurrencyComponent")
 upgrade_inventory = NodePath("../../Managers/UpgradeInventory")

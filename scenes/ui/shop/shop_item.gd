@@ -4,61 +4,92 @@ class_name ShopItem extends PanelContainer
 
 const SOLD_OUT_MODULATE := Color(0.55, 0.55, 0.55, 0.85)
 const SOLD_OUT_COUNT_COLOR := Color(1.0, 0.4, 0.4)
+const CARD_GENERAL := preload("res://assets/texture/ui/card_contianer_general.png")
+const CARD_TURRET := preload("res://assets/texture/ui/card_contianer_turret.png")
+const CARD_SHIELD := preload("res://assets/texture/ui/card_contianer_shield.png")
+const CARD_TEXTURE_MARGIN := 16.0
+const CARD_SIZE := Vector2(96,96)
 
 @export var purchasable: PurchasableResource = null
+## Optional rarity icon sheet; frames are ordered by PurchasableResource.Shopping_Category (set RarityIcon.hframes/vframes to match).
+@export var rarity_icon_sheet: Texture2D = null
+## Sheet frame used for COMMON; rarer categories use the following frames (set 0 if the sheet includes BASIC).
+@export var rarity_frame_offset: int = 1
+## Rendered size of the rarity badge; zero keeps the sheet's native frame size.
+@export var rarity_icon_size: Vector2 = Vector2.ZERO
 
 @onready var icon_rect: TextureRect = $IconRect
 @onready var fallback_label: Label = $FallbackLabel
 @onready var count: Label = $Count
-@onready var card_background: TextureRect = get_node_or_null("%CardBackground")
+@onready var rarity_icon: Sprite2D = $RarityIcon
 
 
 # Callers: Godot Engine (on node ready).
 # Behavior & Mutations: Sets mouse_filter to STOP and refreshes the slot's visuals.
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if rarity_icon_sheet and rarity_icon:
+		rarity_icon.texture = rarity_icon_sheet
 	SignalBus.shop_item_purchased.connect(_on_item_purchased)
 	_refresh_visuals()
 
 
 # Caller: ShopCatalog._spawn_item (scenes/ui/shop/shop_catalog.gd).
-# Mutates: purchasable, custom_minimum_size, size_flags_horizontal; refreshes visuals if ready.
+# Mutates: purchasable, custom_minimum_size, size_flags_horizontal, panel stylebox; refreshes visuals if ready.
 func set_purchasable(data: PurchasableResource, is_special: bool = false) -> void:
 	purchasable = data
-	custom_minimum_size = Vector2(96, 128) if is_special else Vector2(56, 56)
-	size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_special else Control.SIZE_FILL
+	custom_minimum_size = CARD_SIZE
+	size_flags_horizontal = Control.SIZE_FILL
+	_apply_card_style(data, is_special)
 	if is_node_ready():
 		_refresh_visuals()
 
-# Caller: ShopCatalog._spawn_item (scenes/ui/shop/shop_catalog.gd), after set_purchasable.
-# Mutates: CardBackground texture/self_modulate, this panel's "panel" stylebox override, FallbackLabel color.
-func apply_rarity(rarity: RarityResource) -> void:
-	# Reset first so BASIC items (rarity == null) get the default look.
-	if card_background != null:
-		card_background.texture = null
-		card_background.self_modulate = Color.WHITE
-	remove_theme_stylebox_override("panel")
-	fallback_label.remove_theme_color_override("font_color")
 
-	if rarity == null:
+# Caller: ShopCatalog._spawn_item (scenes/ui/shop/shop_catalog.gd).
+# Mutates: RarityIcon visibility, frame and scale (badge stays rarity_icon_size regardless of sheet frame size).
+func set_rarity(rarity: RarityResource) -> void:
+	if rarity_icon == null:
 		return
-
-	fallback_label.add_theme_color_override("font_color", rarity.name_color)
-
-	# Option B: frame art.
-	if rarity.card_texture != null and card_background != null:
-		card_background.texture = rarity.card_texture
-		card_background.self_modulate = rarity.tint
+	rarity_icon.visible = rarity != null and rarity_icon.texture != null
+	if not rarity_icon.visible:
 		return
+	var max_frame := maxi(rarity_icon.hframes * rarity_icon.vframes - 1, 0)
+	rarity_icon.frame = clampi(rarity.category - rarity_frame_offset, 0, max_frame)
+	var texture_size := rarity_icon.texture.get_size()
+	var frame_size := Vector2(
+		texture_size.x / maxi(rarity_icon.hframes, 1),
+		texture_size.y / maxi(rarity_icon.vframes, 1)
+	)
+	if rarity_icon_size != Vector2.ZERO and frame_size.x > 0.0 and frame_size.y > 0.0:
+		rarity_icon.scale = rarity_icon_size / frame_size
 
-	# Option A fallback: tinted border on the theme's own ShopSlot style.
-	var base := get_theme_stylebox("panel") as StyleBoxFlat
-	var style: StyleBoxFlat = base.duplicate() if base != null else StyleBoxFlat.new()
-	style.bg_color = rarity.tint.darkened(0.65)
-	style.border_color = rarity.tint
-	style.set_border_width_all(2)
+
+# Caller: ShopItem.set_purchasable (scenes/ui/shop/shop_item.gd).
+# Mutates: this panel's "panel" stylebox to the card frame matching the item type.
+func _apply_card_style(data: PurchasableResource, is_special: bool) -> void:
+	var texture := _get_card_texture(data, is_special)
+	if texture == null:
+		return
+	var style := StyleBoxTexture.new()
+	style.texture = texture
+	style.texture_margin_left = CARD_TEXTURE_MARGIN
+	style.texture_margin_top = CARD_TEXTURE_MARGIN
+	style.texture_margin_right = CARD_TEXTURE_MARGIN
+	style.texture_margin_bottom = CARD_TEXTURE_MARGIN
 	add_theme_stylebox_override("panel", style)
-	
+
+
+# Caller: ShopItem._apply_card_style (scenes/ui/shop/shop_item.gd).
+# Mutates: nothing. Returns the general frame, or the turret/shield frame for special upgrades.
+func _get_card_texture(data: PurchasableResource, is_special: bool) -> Texture2D:
+	if is_special and data != null:
+		if data.item is ShieldUpgradeResource:
+			return CARD_SHIELD
+		if data.item is TurretUpgradeResource:
+			return CARD_TURRET
+	return CARD_GENERAL
+
+
 # Callers: ShopItem._ready, ShopItem.set_purchasable (scenes/ui/shop/shop_item.gd).
 # Behavior & Mutations: Updates icon_rect, fallback_label, and tooltip_text from purchasable.item.
 func _refresh_visuals() -> void:

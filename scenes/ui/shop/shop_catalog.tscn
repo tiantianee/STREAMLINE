@@ -27,6 +27,22 @@ horizontal_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1663225839]
 layout_mode = 2
 
+[node name="CommonItemsSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1052628367]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CommonLabel" type="Label" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=698914403]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Common items"
+
+[node name="CommonItemsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=559559589]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1513190429]
+layout_mode = 2
+
 [node name="SpecialItemsSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1678977836]
 layout_mode = 2
 size_flags_vertical = 3
@@ -41,19 +57,3 @@ text = "Special Items (randomized)"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
-
-[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1513190429]
-layout_mode = 2
-
-[node name="CommonItemsSection" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1052628367]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="CommonLabel" type="Label" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=698914403]
-layout_mode = 2
-theme_type_variation = &"SectionLabel"
-text = "Common items"
-
-[node name="CommonItemsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CommonItemsSection" unique_id=559559589]
-layout_mode = 2
-theme_override_constants/separation = 8

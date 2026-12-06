@@ -36,8 +36,7 @@ func populate(
 
 
 # Caller: ShopCatalog.populate.
-# Caller: ShopCatalog.populate.
-# Mutates: adds a ShopItem child to parent, configures it, and applies its rarity look.
+# Mutates: adds a ShopItem child to parent and configures it.
 func _spawn_item(
 		data: PurchasableResource,
 		parent: HBoxContainer,
@@ -46,7 +45,7 @@ func _spawn_item(
 	var slot := item_scene.instantiate() as ShopItem
 	parent.add_child(slot)
 	slot.set_purchasable(data, is_special)
-	slot.apply_rarity(rarity)
+	slot.set_rarity(rarity)
 
 
 # Callers: ShopCatalog.populate (scenes/ui/shop/shop_catalog.gd).

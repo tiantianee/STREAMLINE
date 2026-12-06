@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bgw1jlyse0wiw"]
 
+[ext_resource type="Shader" uid="uid://bnwbm0bu7damm" path="res://resources/shaders/drop_shadow.gdshader" id="1_byr7m"]
 [ext_resource type="Script" uid="uid://dcaboamdo3yat" path="res://core/enemy/enemy.gd" id="1_enemy"]
 [ext_resource type="Script" uid="uid://c4xntcb86rmr4" path="res://core/components/health/health_component.gd" id="2_health"]
 [ext_resource type="Script" uid="uid://cvymjvdsyqn43" path="res://core/components/movement/hunt_component.gd" id="3_hunt"]
@@ -14,6 +15,13 @@
 [ext_resource type="Script" uid="uid://jpxi1dywahik" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
 [ext_resource type="Texture2D" uid="uid://d132yjbqc8qvw" path="res://assets/texture/jitter_spritesheet.png" id="13_qetm0"]
 [ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56kmw"]
+shader = ExtResource("1_byr7m")
+shader_parameter/shadow_color = Color(0, 0, 0, 0.45)
+shader_parameter/shadow_offset = Vector2(6, 10)
+shader_parameter/blur_radius = 0.0
+shader_parameter/shadow_only = false
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 8.0
@@ -63,6 +71,7 @@ animations = [{
 }]
 
 [node name="EnemyJitter" type="CharacterBody2D" unique_id=1974536766 node_paths=PackedStringArray("health", "hunt", "targeting", "projectile", "hurtbox", "detection_area", "status_effects", "targetable")]
+material = SubResource("ShaderMaterial_56kmw")
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")

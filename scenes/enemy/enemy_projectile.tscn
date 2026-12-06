@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://516lotsklqwa"]
 
 [ext_resource type="Script" uid="uid://cboumclmvjkoi" path="res://core/components/combat/projectile.gd" id="1_proj"]
+[ext_resource type="Texture2D" uid="uid://csecyp8vssyva" path="res://assets/texture/enemy_projectile.png" id="2_knyqc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
 radius = 4.0
@@ -13,6 +14,5 @@ script = ExtResource("1_proj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715289459]
 shape = SubResource("CircleShape2D_proj")
 
-[node name="Visual" type="Polygon2D" parent="." unique_id=1383483823]
-color = Color(1, 0.35, 0.25, 1)
-polygon = PackedVector2Array(-4, 0, 0, -3, 5, 0, 0, 3)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1049281280]
+texture = ExtResource("2_knyqc")

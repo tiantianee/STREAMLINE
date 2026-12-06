@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chuyuhbadksdh"]
 
-[ext_resource type="Texture2D" uid="uid://caagp0wn1aykb" path="res://assets/texture/bullet_placeholder.png" id="1_8akwh"]
 [ext_resource type="Script" uid="uid://bvsv1uvi5fuvk" path="res://scenes/plugins_turrets/bullets/basic_bullet.gd" id="1_ry6tn"]
+[ext_resource type="Texture2D" uid="uid://b3wm4cl0waq7o" path="res://assets/texture/player_projectile.png" id="2_huifj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 
@@ -11,7 +11,7 @@ collision_mask = 8
 script = ExtResource("1_ry6tn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=367574992]
-texture = ExtResource("1_8akwh")
+texture = ExtResource("2_huifj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871775737]
 shape = SubResource("CircleShape2D_4kxuq")

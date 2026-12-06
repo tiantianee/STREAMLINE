@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
 [ext_resource type="Texture2D" uid="uid://dxtlfupcyit2u" path="res://assets/texture/lever.png" id="2_sheet"]
-[ext_resource type="PackedScene" path="res://scenes/player/lever.tscn" id="3_scene"]
+[ext_resource type="PackedScene" uid="uid://cc6ny5ibj6sy2" path="res://scenes/player/lever.tscn" id="3_scene"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lever"]
 atlas = ExtResource("2_sheet")

@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bnlel66hsyw0"]
 
+[ext_resource type="Theme" uid="uid://7bejotvpijes" path="res://resources/theme/theme.tres" id="1_23gm2"]
 [ext_resource type="Script" uid="uid://bopgmufk3wyak" path="res://scenes/ui/shop/shop_info_panel.gd" id="1_shop_info_panel"]
 
 [node name="ShopInfoPanel" type="PanelContainer" unique_id=218087410]
 custom_minimum_size = Vector2(240, 0)
-theme_type_variation = &"ShopSubPanel"
+theme = ExtResource("1_23gm2")
 script = ExtResource("1_shop_info_panel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=83490981]
