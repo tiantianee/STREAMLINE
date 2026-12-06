@@ -26,7 +26,7 @@ SignalBus="*res://_global/signal_bus.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/mode=2
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [editor_plugins]

@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="4_dwlf7"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="5_y5shq"]
 [ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="6_nb6it"]
-[ext_resource type="Texture2D" path="res://assets/texture/wires.png" id="7_ywpt0"]
-[ext_resource type="Script" path="res://core/terminal/wire.gd" id="8_wire"]
-[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="9_shadow"]
+[ext_resource type="Texture2D" uid="uid://o6m18rsjrwuq" path="res://assets/texture/wires.png" id="7_ywpt0"]
+[ext_resource type="Script" uid="uid://dax1hsmomw6ke" path="res://core/terminal/wire.gd" id="8_wire"]
+[ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="9_shadow"]
 
 [node name="Wire" type="Node2D" unique_id=1807232508]
 script = ExtResource("8_wire")
@@ -17,7 +17,6 @@ script = ExtResource("8_wire")
 script = ExtResource("1_pbo5m")
 title = "Wire"
 description = "Conducts power and automatically faces or forks toward adjacent powered components."
-debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.connection_mask", "EnergyComponent.source_strength"])
 
 [node name="GridBody" type="Node" parent="." unique_id=639425195]
@@ -45,5 +44,5 @@ rotation = 1.5707964
 texture = ExtResource("7_ywpt0")
 hframes = 4
 
-[node name="DropShadowComponent" type="Node" parent="."]
+[node name="DropShadowComponent" type="Node" parent="." unique_id=2055380524]
 script = ExtResource("9_shadow")

@@ -9,6 +9,22 @@ extends Control
 @export var upgrade_inventory_sidebar: UpgradeInventorySidebar
 @export var main_core: Core
 
+@export_group("External Widgets")
+## Optional HP bar (e.g. the one in main_area) fed with the main core's health.
+@export var core_hp_bar: TextureProgressBar
+## Optional wave label mirrored from the wave handler.
+@export var wave_counter: Label
+## Optional phase label mirrored from the wave handler.
+@export var phase_name: Label
+## Optional currency label mirrored from the currency component.
+@export var currency_counter: Label
+## Optional enemy count label mirrored from the spawner.
+@export var enemy_counter: Label
+## Optional phase countdown label mirrored from the wave handler.
+@export var phase_timer: Label
+## Optional button that toggles the upgrade inventory sidebar.
+@export var upgrade_inventory_toggle: Button
+
 @onready var top_bar: PanelContainer = $TopBar
 @onready var wave_label: Label = $TopBar/HBox/WaveLabel
 @onready var phase_label: Label = $TopBar/HBox/PhaseLabel
@@ -29,6 +45,8 @@ func _ready() -> void:
 	shop_button.pressed.connect(_on_shop_pressed)
 	if upgrade_inventory_button and upgrade_inventory_sidebar:
 		upgrade_inventory_button.pressed.connect(upgrade_inventory_sidebar.toggle_sidebar)
+	if upgrade_inventory_toggle and upgrade_inventory_sidebar:
+		upgrade_inventory_toggle.pressed.connect(upgrade_inventory_sidebar.toggle_sidebar)
 	restart_button.pressed.connect(_on_restart_pressed)
 	top_bar.resized.connect(_align_sidebar_below_top_bar)
 	_align_sidebar_below_top_bar.call_deferred()
@@ -66,6 +84,16 @@ func _exit_tree() -> void:
 		SignalBus.core_died.disconnect(_on_core_died)
 	if SignalBus.balance_changed.is_connected(_on_balance_changed):
 		SignalBus.balance_changed.disconnect(_on_balance_changed)
+
+
+## Caller: Godot Engine (every frame).
+## Mutates: phase_timer text ("m:ss") and visibility from the wave handler countdown.
+func _process(_delta: float) -> void:
+	if phase_timer == null or wave_handler == null:
+		return
+	var seconds := maxi(ceili(wave_handler.get_countdown()), 0)
+	phase_timer.text = "%d:%02d" % [floori(seconds / 60.0), seconds % 60]
+	phase_timer.visible = wave_handler.state != WaveHandler.State.BATTLE
 
 
 ## Caller: top_bar.resized, or _ready() (deferred, after layout settles).
@@ -119,10 +147,15 @@ func _on_shop_item_purchased(_purchasable: PurchasableResource) -> void:
 
 func _on_enemy_count_changed(alive: int, pending: int) -> void:
 	enemies_label.text = "Enemies: %d" % (alive + pending)
+	if enemy_counter:
+		enemy_counter.text = "%d" % (alive + pending)
 
 
 func _on_core_hp_changed(current: float, maximum: float) -> void:
 	core_hp_label.text = "Core HP: %d/%d" % [int(current), int(maximum)]
+	if core_hp_bar:
+		core_hp_bar.max_value = maximum
+		core_hp_bar.value = current
 
 
 func _on_core_died(is_main: bool, _max_health: int) -> void:
@@ -138,20 +171,29 @@ func _on_core_died(is_main: bool, _max_health: int) -> void:
 func _refresh_state() -> void:
 	if wave_handler == null:
 		return
+	var state_name: String = WaveHandler.State.keys()[wave_handler.state]
 	wave_label.text = "Wave: %d" % wave_handler.wave
-	phase_label.text = "Phase: %s" % WaveHandler.State.keys()[wave_handler.state]
+	phase_label.text = "Phase: %s" % state_name
+	if wave_counter:
+		wave_counter.text = "WAVE %d" % wave_handler.wave
+	if phase_name:
+		phase_name.text = "%s PHASE" % state_name
 	start_wave_button.disabled = wave_handler.state != WaveHandler.State.PREP
 	shop_button.disabled = wave_handler.state == WaveHandler.State.BATTLE
 	if wave_handler.state != WaveHandler.State.BATTLE:
 		enemies_label.text = "Enemies: 0"
+		if enemy_counter:
+			enemy_counter.text = "0"
 
 
 ## Caller: SignalBus.balance_changed (emitted by currency_component.gd).
-## Mutates: balance_label.text only.
+## Mutates: balance_label.text and the optional currency_counter text.
 func _on_balance_changed(balance: float) -> void:
 	balance_label.text = "$%.0f" % balance
+	if currency_counter:
+		currency_counter.text = "%d" % int(balance)
 
 
 func _refresh_balance() -> void:
 	if currency:
-		balance_label.text = "$%.0f" % currency.balance
+		_on_balance_changed(currency.balance)

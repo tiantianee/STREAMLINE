@@ -1,15 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cc6ny5ibj6sy2"]
 
-[ext_resource type="Script" path="res://core/terminal/lever.gd" id="1_lever"]
+[ext_resource type="Script" uid="uid://cms7wdp73egns" path="res://core/terminal/lever.gd" id="1_lever"]
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="2_tooltip"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="3_grid"]
 [ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="4_drag"]
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="5_tunder"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="6_tfill"]
 [ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="7_energy"]
-[ext_resource type="Texture2D" path="res://assets/texture/lever.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://dxtlfupcyit2u" path="res://assets/texture/lever.png" id="8_tex"]
 [ext_resource type="Script" uid="uid://b8xkqyag8gmy0" path="res://core/components/interact_component.gd" id="9_interact"]
-[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="10_shadow"]
+[ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="10_shadow"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_off"]
+atlas = ExtResource("8_tex")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_on"]
 atlas = ExtResource("8_tex")
@@ -19,17 +23,13 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("8_tex")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_off"]
-atlas = ExtResource("8_tex")
-region = Rect2(64, 0, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_lever"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_off")
 }],
-"loop": false,
+"loop": 0,
 "name": &"off",
 "speed": 5.0
 }, {
@@ -37,7 +37,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_on")
 }],
-"loop": false,
+"loop": 0,
 "name": &"on",
 "speed": 5.0
 }, {
@@ -45,22 +45,21 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_transition")
 }],
-"loop": false,
+"loop": 0,
 "name": &"transition",
 "speed": 10.0
 }]
 
-[node name="Lever" type="Node2D"]
+[node name="Lever" type="Node2D" unique_id=1131716819]
 script = ExtResource("1_lever")
 
-[node name="TooltipComponent" type="Node" parent="."]
+[node name="TooltipComponent" type="Node" parent="." unique_id=1474535666]
 script = ExtResource("2_tooltip")
 title = "Lever"
 description = "Click to toggle power conduction."
-debug_mode = true
 debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "EnergyComponent.conducts", "EnergyComponent.connection_mask", "EnergyComponent.charge", "EnergyComponent.get_output()"])
 
-[node name="Visual" type="Control" parent="."]
+[node name="Visual" type="Control" parent="." unique_id=396776408]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -16.0
@@ -69,18 +68,18 @@ offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1150184385]
 sprite_frames = SubResource("SpriteFrames_lever")
 animation = &"on"
 
-[node name="GridBody" type="Node" parent="."]
+[node name="GridBody" type="Node" parent="." unique_id=2022153106]
 script = ExtResource("3_grid")
 
-[node name="DraggableBody" type="Node" parent="." node_paths=PackedStringArray("progress_bar")]
+[node name="DraggableBody" type="Node" parent="." unique_id=1296288891 node_paths=PackedStringArray("progress_bar")]
 script = ExtResource("4_drag")
 progress_bar = NodePath("TextureProgressBar")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody"]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="DraggableBody" unique_id=700741218]
 offset_left = -10.0
 offset_top = 35.0
 offset_right = 22.0
@@ -89,14 +88,14 @@ fill_mode = 4
 texture_under = ExtResource("5_tunder")
 texture_progress = ExtResource("6_tfill")
 
-[node name="EnergyComponent" type="Node" parent="."]
+[node name="EnergyComponent" type="Node" parent="." unique_id=1926612699]
 script = ExtResource("7_energy")
 metadata/_custom_type_script = "uid://bwfpm8q5anq06"
 
-[node name="InteractComponent" type="Node" parent="." node_paths=PackedStringArray("target_component")]
+[node name="InteractComponent" type="Node" parent="." unique_id=1626239811 node_paths=PackedStringArray("target_component")]
 script = ExtResource("9_interact")
 input_action = &"click"
 target_component = NodePath("..")
 
-[node name="DropShadowComponent" type="Node" parent="."]
+[node name="DropShadowComponent" type="Node" parent="." unique_id=1420180687]
 script = ExtResource("10_shadow")

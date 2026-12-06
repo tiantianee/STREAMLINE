@@ -20,6 +20,8 @@ class_name ShieldPlugin extends Plugins
 @export var protection_shape: CollisionShape2D
 @export var upgrade_handler: ShieldUpgradeHandlerComponent
 
+@onready var visual: Sprite2D = get_node_or_null("Visual") as Sprite2D
+
 var upgrades: Array[ShieldUpgradeResource] = []
 var _current_protection: float = 0.0
 var _recharge_timer: float = 0.0
@@ -56,7 +58,18 @@ func _ready() -> void:
 	if has_node("DraggableBody"):
 		$DraggableBody.drag_started.connect(_on_drag_started)
 	SignalBus.upgrade_panel_toggled.connect(_on_upgrade_panel_toggled)
+	SignalBus.turret_upgrades_changed.connect(_on_turret_upgrades_changed)
+	_update_upgrade_visual_frame()
 	SignalBus.shield_hp_changed.emit(self, _current_protection, get_shield_protection())
+
+
+## Caller: Godot, when the shield plugin exits the scene tree.
+## Mutates: disconnects SignalBus listeners so freed shields are not called.
+func _exit_tree() -> void:
+	if SignalBus.upgrade_panel_toggled.is_connected(_on_upgrade_panel_toggled):
+		SignalBus.upgrade_panel_toggled.disconnect(_on_upgrade_panel_toggled)
+	if SignalBus.turret_upgrades_changed.is_connected(_on_turret_upgrades_changed):
+		SignalBus.turret_upgrades_changed.disconnect(_on_turret_upgrades_changed)
 
 
 ## Caller: InteractComponent, when the shield plugin is clicked.
@@ -78,6 +91,24 @@ func _on_upgrade_panel_toggled(is_open: bool, toggled_target: Node) -> void:
 	if next_selected != _is_selected:
 		_is_selected = next_selected
 		queue_redraw()
+
+
+## Caller: SignalBus.turret_upgrades_changed (emitted by ShieldPlugin add/remove/equip/unequip).
+## Mutates: Visual.frame when the changed target is this shield.
+func _on_turret_upgrades_changed(changed_target: Node) -> void:
+	if changed_target != self:
+		return
+	_update_upgrade_visual_frame()
+
+
+## Caller: ShieldPlugin._ready(), ShieldPlugin._on_turret_upgrades_changed().
+## Mutates: Visual.frame based on the equipped upgrade count, clamped to available frames.
+func _update_upgrade_visual_frame() -> void:
+	if visual == null:
+		return
+	var upgrade_count := upgrade_handler.equipped.size() if upgrade_handler != null else upgrades.size()
+	var max_frame := maxi(visual.hframes * visual.vframes - 1, 0)
+	visual.frame = clampi(upgrade_count, 0, max_frame)
 
 
 ## Caller: Godot, when queue_redraw() is called.

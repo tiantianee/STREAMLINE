@@ -3,6 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="1_core"]
 [ext_resource type="Texture2D" uid="uid://bpg0qhsplttjo" path="res://assets/texture/mini_core.png" id="2_yy0hr"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_u6rxn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yy0hr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="MiniCore" unique_id=1125067514 instance=ExtResource("1_core")]
 is_main = false
 
@@ -14,8 +25,14 @@ description = "Secondary power source. Deals its max HP to Main Core if destroye
 cell_x_amount = 1
 cell_y_amount = 1
 
-[node name="Sprite2D" parent="." index="3" unique_id=655113183]
-texture = ExtResource("2_yy0hr")
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=778491837]
+sprite_frames = SubResource("SpriteFrames_u6rxn")
+frame = 0
+frame_progress = 0.0
+
+[node name="AnimatedSprite2D" parent="AnimatedSprite2D" index="0" unique_id=37407367]
+sprite_frames = null
+frame_progress = 0.0
 
 [node name="PenaltyLabel" type="Label" parent="." index="7" unique_id=2008918862]
 offset_left = -20.0

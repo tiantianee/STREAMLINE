@@ -1,7 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://7bejotvpijes"]
 
 [ext_resource type="Texture2D" uid="uid://tmhwy3toivgi" path="res://assets/texture/ui/buttons.png" id="1_8n3oo"]
+[ext_resource type="Texture2D" uid="uid://bg4rv72ynwe3m" path="res://assets/texture/ui/buttons_hovered.png" id="1_56c54"]
 [ext_resource type="Texture2D" uid="uid://cffvpgu5gpl3t" path="res://assets/texture/ui/contianer.png" id="2_orw62"]
+[ext_resource type="Texture2D" uid="uid://o0ytx1xacsis" path="res://assets/texture/ui/buttons_pressed.png" id="3_65ii4"]
 
 [sub_resource type="StyleBoxFlat" id="btn_disabled"]
 content_margin_left = 14.0
@@ -21,44 +23,26 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="btn_focus"]
 
-[sub_resource type="StyleBoxFlat" id="btn_hover"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.26, 0.5, 0.86, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5, 0.7, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cvtvl"]
+texture = ExtResource("1_56c54")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8tjqa"]
 texture = ExtResource("1_8n3oo")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="btn_pressed"]
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-bg_color = Color(0.15, 0.33, 0.6, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.35, 0.58, 0.92, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_il3kd"]
+texture = ExtResource("3_65ii4")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxLine" id="sep_line"]
 color = Color(0.32, 0.36, 0.5, 1)
@@ -106,9 +90,9 @@ Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(0.85, 0.9, 1, 1)
 Button/styles/disabled = SubResource("btn_disabled")
 Button/styles/focus = SubResource("btn_focus")
-Button/styles/hover = SubResource("btn_hover")
+Button/styles/hover = SubResource("StyleBoxTexture_cvtvl")
 Button/styles/normal = SubResource("StyleBoxTexture_8tjqa")
-Button/styles/pressed = SubResource("btn_pressed")
+Button/styles/pressed = SubResource("StyleBoxTexture_il3kd")
 CountLabel/base_type = &"Label"
 CountLabel/colors/font_color = Color(1, 1, 1, 1)
 CountLabel/colors/font_outline_color = Color(0, 0, 0, 1)

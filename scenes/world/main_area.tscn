@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bsvdhurx8owql" path="res://scenes/ui/hud/main_hud.tscn" id="13_hud"]
 [ext_resource type="Script" uid="uid://lbnjk38j6tjx" path="res://core/wave/spawner_handler.gd" id="14_spawner"]
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="15_core"]
+[ext_resource type="Resource" uid="uid://cox2dbv5f2jvl" path="res://data/inventory_items/lever_item.tres" id="15_henwk"]
 [ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="17_c1gu1"]
 [ext_resource type="Resource" uid="uid://n7qjjaqkindx" path="res://data/waves/wave_1.tres" id="18_7uolo"]
 [ext_resource type="Resource" uid="uid://b2lr7snnqyw57" path="res://data/inventory_items/basic_turret_item.tres" id="18_turret_item"]
@@ -34,80 +35,81 @@
 [ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
-[ext_resource type="Shader" uid="uid://dnnetqte58dv7" path="res://resources/shaders/crt.gdshader" id="28_0nqa7"]
 [ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="29_2um5e"]
 [ext_resource type="Resource" uid="uid://dbf8p24h7qpuv" path="res://data/rarities/rarity_common.tres" id="30_r7o8q"]
 [ext_resource type="Resource" uid="uid://cnneeurpvv7jr" path="res://data/rarities/rarity_uncommon.tres" id="31_4spcr"]
 [ext_resource type="Resource" uid="uid://omcu1op0kd75" path="res://data/rarities/rarity_epic.tres" id="32_u81kx"]
 [ext_resource type="Resource" uid="uid://dlbgxs14uettp" path="res://data/rarities/rarity_rare.tres" id="33_c1gu1"]
-[ext_resource type="Texture2D" uid="uid://b5acyw8wc1324" path="res://assets/texture/ui/back.png" id="34_4spcr"]
 [ext_resource type="Resource" uid="uid://4t3cjvgw1abm" path="res://data/rarities/rarity_legendary.tres" id="34_7uolo"]
-[ext_resource type="Texture2D" uid="uid://vn4c30i365lf" path="res://assets/texture/ui/outline.png" id="35_u81kx"]
-[ext_resource type="Texture2D" uid="uid://cfnyvi867s8x0" path="res://assets/texture/ui/fill.png" id="36_c1gu1"]
+[ext_resource type="Texture2D" uid="uid://d3ie0nvjcylhj" path="res://assets/texture/back.png" id="40_5e7i3"]
+[ext_resource type="Texture2D" uid="uid://cu8gc2rwhkf0u" path="res://assets/texture/over.png" id="41_henwk"]
+[ext_resource type="Texture2D" uid="uid://c1juswowg5j17" path="res://assets/texture/fill.png" id="42_0nqa7"]
+[ext_resource type="Texture2D" uid="uid://4x2fhmg2ad8" path="res://assets/texture/hphp.png" id="44_0nqa7"]
+[ext_resource type="Texture2D" uid="uid://bt5noji3algtn" path="res://assets/texture/enemy_icon.png" id="46_h1vr3"]
+[ext_resource type="FontFile" uid="uid://cgt70dnbliq24" path="res://resources/theme/NicoClean-Regular.ttf" id="46_il3kd"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvtvl"]
-shader = ExtResource("28_0nqa7")
-shader_parameter/curvature = 0.0190000009025
-shader_parameter/scanline_strength = 0.0
-shader_parameter/scanline_count = 496.530021210175
-shader_parameter/scanline_speed = 0.6850005075375005
-shader_parameter/mask_strength = 0.0
-shader_parameter/mask_size = 1.210000009975
-shader_parameter/chroma_offset = 0.7370000350075
-shader_parameter/vignette_strength = 0.24800001178
-shader_parameter/brightness = 1.1470000307325
-shader_parameter/flicker = 0.0
-shader_parameter/noise_amount = 0.027000001282499998
-shader_parameter/border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c1gu1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvtvl"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7uolo"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_il3kd"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(16, 0, 16, 16)
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xbv7x"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1vr3"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(32, 0, 16, 16)
+region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jeenl"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_co148"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(48, 0, 16, 16)
+region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5e7i3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgmi0"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(64, 0, 16, 16)
+region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_henwk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8654d"]
 atlas = ExtResource("25_u81kx")
-region = Rect2(80, 0, 16, 16)
+region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_5h11f"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g2hk"]
+atlas = ExtResource("25_u81kx")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqxig"]
+atlas = ExtResource("25_u81kx")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bx8n8"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c1gu1")
+"texture": SubResource("AtlasTexture_cvtvl")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7uolo")
+"texture": SubResource("AtlasTexture_il3kd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xbv7x")
+"texture": SubResource("AtlasTexture_h1vr3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jeenl")
+"texture": SubResource("AtlasTexture_co148")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5e7i3")
+"texture": SubResource("AtlasTexture_fgmi0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_henwk")
+"texture": SubResource("AtlasTexture_8654d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g2hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqxig")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 12.0
+"speed": 16.0
 }]
 
 [node name="Stage" unique_id=612228410 instance=ExtResource("1_3pgxk")]
@@ -155,7 +157,7 @@ parent = NodePath("../../EntityContainer")
 
 [node name="BuildInventory" type="Node" parent="Managers" index="7" unique_id=1019733283]
 script = ExtResource("8_binv")
-items = Array[Resource]([ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("18_turret_item"), ExtResource("18_turret_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("20_shield_item"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("18_turret_item"), ExtResource("18_turret_item")])
+items = Array[Resource]([ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("18_turret_item"), ExtResource("18_turret_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("19_wire_item"), ExtResource("20_shield_item"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("11_xttrx"), ExtResource("18_turret_item"), ExtResource("18_turret_item"), ExtResource("15_henwk"), ExtResource("15_henwk")])
 
 [node name="BuildController" type="Node" parent="Managers" index="8" unique_id=18298169 node_paths=PackedStringArray("inventory", "spawn_parent")]
 script = ExtResource("9_bctrl")
@@ -200,11 +202,68 @@ texture = ExtResource("22_538hs")
 region_enabled = true
 region_rect = Rect2(0, 0, 2048, 2048)
 
-[node name="Shaders" type="CanvasLayer" parent="." index="8" unique_id=1290109979]
-layer = 3
+[node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
 
-[node name="ColorRect" type="ColorRect" parent="Shaders" index="0" unique_id=1664220497]
-material = SubResource("ShaderMaterial_cvtvl")
+[node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory", "shop") instance=ExtResource("24_r7o8q")]
+visible = false
+inventory = NodePath("../../Managers/UpgradeInventory")
+shop = NodePath("../ShopUI")
+
+[node name="Inventory" parent="HUD" index="1" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
+inventory = NodePath("../../Managers/BuildInventory")
+
+[node name="MainHUD" parent="HUD" index="2" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core", "core_hp_bar", "wave_counter", "phase_name", "currency_counter", "enemy_counter", "phase_timer", "upgrade_inventory_toggle") instance=ExtResource("13_hud")]
+visible = false
+wave_handler = NodePath("../../Managers/WaveHandler")
+currency = NodePath("../../Managers/CurrencyComponent")
+spawner = NodePath("../../Managers/SpawnerHandler")
+shop_ui = NodePath("../ShopUI")
+upgrade_inventory_sidebar = NodePath("../UpgradeInventorySidebar")
+main_core = NodePath("../../EntityContainer/Core")
+core_hp_bar = NodePath("../TextureProgressBar")
+wave_counter = NodePath("../PanelContainer/WaveCount")
+phase_name = NodePath("../PanelContainer2/VBoxContainer/PhaseName")
+currency_counter = NodePath("../Control/CurrencyCounter")
+enemy_counter = NodePath("../Control2/EnemyCounter")
+phase_timer = NodePath("../PanelContainer2/VBoxContainer/Timer")
+upgrade_inventory_toggle = NodePath("../Button")
+
+[node name="UpgradePanel" parent="HUD" index="3" unique_id=40572184 node_paths=PackedStringArray("inventory") instance=ExtResource("12_upgpanel")]
+default_max_slots = 5
+slot_scene = ExtResource("25_538hs")
+inventory = NodePath("../../Managers/UpgradeInventory")
+
+[node name="ShopUI" parent="HUD" index="4" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory", "build_inventory") instance=ExtResource("10_shop")]
+visible = false
+shop_folder = "res://data/purchasables/modules"
+currency_component = NodePath("../../Managers/CurrencyComponent")
+upgrade_inventory = NodePath("../../Managers/UpgradeInventory")
+build_inventory = NodePath("../../Managers/BuildInventory")
+rarities = Array[ExtResource("29_2um5e")]([ExtResource("30_r7o8q"), ExtResource("31_4spcr"), ExtResource("32_u81kx"), ExtResource("33_c1gu1"), ExtResource("34_7uolo")])
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HUD" index="5" unique_id=1177063951]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = -1.0
+offset_right = 320.0
+offset_bottom = 63.0
+grow_horizontal = 2
+texture_under = ExtResource("40_5e7i3")
+texture_over = ExtResource("41_henwk")
+texture_progress = ExtResource("42_0nqa7")
+
+[node name="TextureRect" type="TextureRect" parent="HUD/TextureProgressBar" index="0" unique_id=3939794]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 15.0
+offset_right = 25.0
+offset_bottom = 47.0
+texture = ExtResource("44_0nqa7")
+
+[node name="Control" type="Control" parent="HUD" index="6" unique_id=737697929]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -212,53 +271,84 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HUD" type="CanvasLayer" parent="." index="9" unique_id=1559917157]
-
-[node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory", "shop") instance=ExtResource("24_r7o8q")]
-inventory = NodePath("../../Managers/UpgradeInventory")
-shop = NodePath("../ShopUI")
-
-[node name="Inventory" parent="HUD" index="1" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
-inventory = NodePath("../../Managers/BuildInventory")
-
-[node name="MainHUD" parent="HUD" index="2" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core") instance=ExtResource("13_hud")]
-wave_handler = NodePath("../../Managers/WaveHandler")
-currency = NodePath("../../Managers/CurrencyComponent")
-spawner = NodePath("../../Managers/SpawnerHandler")
-shop_ui = NodePath("../ShopUI")
-upgrade_inventory_sidebar = NodePath("../UpgradeInventorySidebar")
-main_core = NodePath("../../EntityContainer/Core")
-
-[node name="Control" type="Control" parent="HUD/MainHUD" index="2" unique_id=64718911]
-anchors_preset = 0
-offset_left = 72.0
-offset_top = 98.0
-offset_right = 203.0
-offset_bottom = 218.0
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/MainHUD/Control" index="0" unique_id=1291811163]
-position = Vector2(169, -11)
-sprite_frames = SubResource("SpriteFrames_5h11f")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/Control" index="0" unique_id=601691595]
+position = Vector2(52, 137)
+sprite_frames = SubResource("SpriteFrames_bx8n8")
 autoplay = "default"
-frame_progress = 0.47432554
+frame_progress = 0.8778324
 
-[node name="UpgradePanel" parent="HUD" index="3" unique_id=40572184 node_paths=PackedStringArray("inventory") instance=ExtResource("12_upgpanel")]
-default_max_slots = 5
-slot_scene = ExtResource("25_538hs")
-inventory = NodePath("../../Managers/UpgradeInventory")
+[node name="CurrencyCounter" type="Label" parent="HUD/Control" index="1" unique_id=1903946393]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 131.0
+offset_right = 121.0
+offset_bottom = 147.0
+text = "0"
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="HUD" index="4" unique_id=814119321]
-offset_left = 583.0
-offset_top = 68.0
-offset_right = 711.0
-offset_bottom = 108.0
-texture_under = ExtResource("34_4spcr")
-texture_over = ExtResource("35_u81kx")
-texture_progress = ExtResource("36_c1gu1")
+[node name="Control2" type="Control" parent="HUD" index="7" unique_id=2025881151]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="ShopUI" parent="HUD" index="5" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory", "build_inventory") instance=ExtResource("10_shop")]
-shop_folder = "res://data/purchasables/modules"
-currency_component = NodePath("../../Managers/CurrencyComponent")
-upgrade_inventory = NodePath("../../Managers/UpgradeInventory")
-build_inventory = NodePath("../../Managers/BuildInventory")
-rarities = Array[ExtResource("29_2um5e")]([ExtResource("30_r7o8q"), ExtResource("31_4spcr"), ExtResource("32_u81kx"), ExtResource("33_c1gu1"), ExtResource("34_7uolo")])
+[node name="EnemyCounter" type="Label" parent="HUD/Control2" index="0" unique_id=1150980117]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 166.0
+offset_right = 121.0
+offset_bottom = 182.0
+text = "0"
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/Control2" index="1" unique_id=406377132]
+position = Vector2(52, 171)
+texture = ExtResource("46_h1vr3")
+
+[node name="Button" type="Button" parent="HUD" index="8" unique_id=35437138]
+offset_left = 1118.0
+offset_top = 513.0
+offset_right = 1245.0
+offset_bottom = 561.0
+text = "UPGRADES"
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD" index="9" unique_id=1372590467]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -606.0
+offset_top = 15.0
+offset_right = -514.5
+offset_bottom = 43.0
+grow_horizontal = 2
+
+[node name="WaveCount" type="Label" parent="HUD/PanelContainer" index="0" unique_id=2028256948]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "WAVE 0"
+
+[node name="PanelContainer2" type="PanelContainer" parent="HUD" index="10" unique_id=749369382]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -606.0
+offset_top = 44.0
+offset_right = -385.5
+offset_bottom = 99.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelContainer2" index="0" unique_id=455359794]
+layout_mode = 2
+alignment = 1
+
+[node name="PhaseName" type="Label" parent="HUD/PanelContainer2/VBoxContainer" index="0" unique_id=409658686]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "PREP PHASE"
+
+[node name="Timer" type="Label" parent="HUD/PanelContainer2/VBoxContainer" index="1" unique_id=160257718]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("46_il3kd")
+theme_override_font_sizes/font_size = 12
+text = "0:00"

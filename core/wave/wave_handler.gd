@@ -3,6 +3,12 @@ class_name WaveHandler extends Node
 
 @export var shop_component: ShopUI
 
+@export_group("Phase Timers")
+## Seconds the preparation phase lasts before the wave starts automatically (0 = wait for the Start Wave button).
+@export var prep_duration: float = 20.0
+## Seconds the shop phase lasts before returning to preparation (0 = wait for the shop to close).
+@export var shop_duration: float = 20.0
+
 enum State { PREP, BATTLE, SHOP }
 
 var wave: int = 0
@@ -14,6 +20,7 @@ var _countdown_timer: Timer = null
 func _ready() -> void:
 	add_to_group("wave_handler")
 	_ensure_timer()
+	_start_phase_countdown()
 
 
 func start_wave(timer: float = 0.0) -> void:
@@ -22,11 +29,8 @@ func start_wave(timer: float = 0.0) -> void:
 
 	_ensure_timer()
 	if timer > 0.0:
-		_countdown_timer.stop()
-		_countdown_timer.wait_time = timer
-		_countdown_timer.start()
+		_start_countdown(timer)
 	else:
-		_countdown_timer.stop()
 		_begin_battle()
 
 
@@ -37,15 +41,17 @@ func end_wave() -> void:
 
 	_set_state(State.SHOP)
 	SignalBus.wave_ended.emit(wave)
-	shop_component.new_cycle()
+	if shop_component:
+		shop_component.new_cycle()
 
 
 func end_shop() -> void:
-	# TODO: Call end_shop() when the shop phase finishes to return to PREP.
 	if state != State.SHOP:
 		return
 
 	_set_state(State.PREP)
+	if shop_component and shop_component.visible:
+		shop_component.close_shop()
 
 
 func get_countdown() -> float:
@@ -55,10 +61,11 @@ func get_countdown() -> float:
 
 
 func reset() -> void:
-	if _countdown_timer:
-		_countdown_timer.stop()
 	wave = 0
-	_set_state(State.PREP)
+	if state == State.PREP:
+		_start_phase_countdown()
+	else:
+		_set_state(State.PREP)
 
 
 func _ensure_timer() -> void:
@@ -71,10 +78,34 @@ func _ensure_timer() -> void:
 	add_child(_countdown_timer)
 
 
-func _on_countdown_timeout() -> void:
-	if state != State.PREP:
+## Starts (or restarts) the countdown with an explicit duration.
+func _start_countdown(duration: float) -> void:
+	_ensure_timer()
+	_countdown_timer.stop()
+	if duration <= 0.0:
 		return
-	_begin_battle()
+	_countdown_timer.wait_time = duration
+	_countdown_timer.start()
+
+
+## Starts the countdown matching the current phase (prep or shop; battle has none).
+func _start_phase_countdown() -> void:
+	match state:
+		State.PREP:
+			_start_countdown(prep_duration)
+		State.SHOP:
+			_start_countdown(shop_duration)
+		_:
+			if _countdown_timer:
+				_countdown_timer.stop()
+
+
+func _on_countdown_timeout() -> void:
+	match state:
+		State.PREP:
+			_begin_battle()
+		State.SHOP:
+			end_shop()
 
 
 func _begin_battle() -> void:
@@ -89,4 +120,5 @@ func _set_state(new_state: State) -> void:
 	if state == new_state:
 		return
 	state = new_state
+	_start_phase_countdown()
 	SignalBus.wave_state_changed.emit(state)
