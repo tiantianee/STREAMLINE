@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("1_upg")
+damage_bonus = 2.0
+radius = 35.0
 id = &"environment_data"
 display_name = "Environment Data"
-description = "Range: +20, Damage: +2"
+description = "Range: +35, Damage: +2"
 icon = ExtResource("2_bji5h")
-damage_bonus = 2.0
-radius = 20.0

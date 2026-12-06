@@ -153,7 +153,7 @@ shape = SubResource("CircleShape2D_body")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2059007401]
 script = ExtResource("2_health")
-max_health = 80
+max_health = 40
 
 [node name="HuntComponent" type="Node" parent="." unique_id=705887626]
 script = ExtResource("3_hunt")

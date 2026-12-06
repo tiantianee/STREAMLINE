@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PurchasableResource" format=3 uid="uid://i5wuqvwxgkle"]
 
 [ext_resource type="Script" uid="uid://bgccdl3t8bwmq" path="res://data/purchasables/purchasable_resources.gd" id="1_8qpwb"]
-[ext_resource type="Resource" uid="uid://dyt0rr2l1eel3" path="res://data/inventory_items/wire_item.tres" id="1_lakot"]
+[ext_resource type="Resource" uid="uid://ygcddumsrdeh" path="res://data/inventory_items/wire_item.tres" id="1_lakot"]
 
 [resource]
 script = ExtResource("1_8qpwb")

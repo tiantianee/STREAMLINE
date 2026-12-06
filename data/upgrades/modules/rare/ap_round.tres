@@ -7,15 +7,16 @@
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
+armored_multiplier = 1.75
 
 [resource]
 script = ExtResource("1_upg")
-radius = 10.0
+radius = 20.0
 damage_multiplier = 0.8
 interval_multiplier = 1.2
 effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"ap_round"
 display_name = "AP Round"
-description = "Damage: -20%, Fire-rate: +20%, Range: +10. Armored enemies take +50% damage. Incompatible with Pump Action."
+description = "Damage: -20%, Fire-rate: +20%, Range: +20. Armored enemies take +75% damage. Incompatible with Pump Action & HP Round."
 icon = ExtResource("3_gmd0j")
-incompatible_ids = Array[StringName]([&"pump_action_module"])
+incompatible_ids = Array[StringName]([&"pump_action_module", &"hp_round"])
