@@ -172,11 +172,7 @@ func _spawn_one() -> void:
 	spawn_parent.add_child(enemy)
 	enemy.global_position = _pick_off_arena_spawn_pos()
 
-	var scaled_hp := roundi(base_enemy_hp * pow(hp_growth, _current_wave - 1))
-	var scaled_dmg := roundi(base_enemy_damage * pow(damage_growth, _current_wave - 1))
-	enemy.health.set_max_health(scaled_hp, true)
-	if enemy.projectile:
-		enemy.projectile.damage = scaled_dmg
+	enemy.apply_wave_scaling(_current_wave)
 	enemy.set_primary_target(core_target)
 	enemy.died.connect(_on_enemy_died)
 
@@ -192,8 +188,7 @@ func _spawn_one() -> void:
 ## Mutates: _alive_enemies; awards kill coins, updates the HUD count, then checks wave completion.
 func _on_enemy_died(_enemy: Enemy) -> void:
 	_alive_enemies = maxi(_alive_enemies - 1, 0)
-	var kill_reward := roundf(base_coin_per_kill * pow(1.18, _current_wave - 1))
-	currency.add_balance(kill_reward)
+	# Kill coins are awarded solely by CurrencyComponent via SignalBus.enemy_died.
 	enemy_count_changed.emit(_alive_enemies, _pending_spawns)
 	_try_finish_wave()
 

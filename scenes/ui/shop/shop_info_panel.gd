@@ -72,10 +72,10 @@ func clear() -> void:
 # Behavior & Mutations: Formats stat modifiers into a display string for TurretUpgradeData; no state mutations.
 func _get_price_tier(price: float) -> String:
 	if price <= 100.0:
-		return "Early (~$100)"
+		return "Early"
 	if price <= 500.0:
-		return "Mid (~$500)"
-	return "Late (~$1600+)"
+		return "Mid"
+	return "Late"
 
 
 func _format_item_details(item: Resource) -> String:

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dyt0rr2l1eel3"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://ygcddumsrdeh"]
 
 [ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
 [ext_resource type="Texture2D" uid="uid://o6m18rsjrwuq" path="res://assets/texture/wires.png" id="2_sheet"]

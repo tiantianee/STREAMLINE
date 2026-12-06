@@ -17,9 +17,9 @@
 [ext_resource type="Script" uid="uid://dfi3ytsqhnvcn" path="res://core/components/combat/targeting_component.gd" id="15_6n3bn"]
 [ext_resource type="Script" uid="uid://dola07fl5w0at" path="res://core/enemy/strategies/nearest_target_strategy.gd" id="16_luhv5"]
 [ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
-[ext_resource type="Script" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
-[ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
 [ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="17_sell"]
+[ext_resource type="Script" uid="uid://xpe4qpndehfm" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
+[ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -33,11 +33,12 @@ allowed_kinds = Array[int]([3])
 metadata/_custom_type_script = "uid://dola07fl5w0at"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
-radius = 500.0
+radius = 0.0
 
 [node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component", "sell_component")]
 script = ExtResource("1_3fe8t")
-interval = 5.0
+interval = 10.0
+range = 70.0
 protection_area = NodePath("ProtectionArea")
 protection_shape = NodePath("ProtectionArea/CollisionShape2D")
 upgrade_handler = NodePath("ShieldUpgradeHandlerComponent")
@@ -85,7 +86,7 @@ script = ExtResource("8_ldurh")
 [node name="SocketMountComponent" type="Node" parent="." unique_id=2102068366]
 script = ExtResource("9_tnj13")
 
-[node name="SellComponent" type="Node" parent="."]
+[node name="SellComponent" type="Node" parent="." unique_id=1435319450]
 script = ExtResource("17_sell")
 base_value = 250.0
 
@@ -144,7 +145,8 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProtectionArea" unique_id=3344156]
 shape = SubResource("CircleShape2D_4kxuq")
 
-[node name="ShieldUpgradeHandlerComponent" type="Node" parent="."]
+[node name="ShieldUpgradeHandlerComponent" type="Node" parent="." unique_id=850736537]
 script = ExtResource("17_shandler")
-[node name="DropShadowComponent" type="Node" parent="."]
+
+[node name="DropShadowComponent" type="Node" parent="." unique_id=1531540437]
 script = ExtResource("20_shadow")

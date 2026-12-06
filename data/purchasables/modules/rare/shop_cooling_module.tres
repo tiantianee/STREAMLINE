@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PurchasableResource" format=3 uid="uid://vk13mll12584"]
+
+[ext_resource type="Script" uid="uid://bgccdl3t8bwmq" path="res://data/purchasables/purchasable_resources.gd" id="1_purch"]
+[ext_resource type="Resource" uid="uid://ca1c5su2tdj1c" path="res://data/upgrades/modules/rare/cooling_module.tres" id="2_item"]
+
+[resource]
+script = ExtResource("1_purch")
+item = ExtResource("2_item")
+price = 275.0
+category = 3
+max_availability = 2

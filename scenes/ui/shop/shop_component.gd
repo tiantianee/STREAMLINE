@@ -9,15 +9,21 @@ class_name ShopUI extends Control
 
 @export var rarities: Array[RarityResource]
 @export var special_slot_count: int = 4
+@export var base_refresh_cost: float = 20.0
+@export var free_refreshes_per_wave: int = 1
 
 # Current SPECIAL offer; stays fixed until the next cycle.
 var _current_offer: Array[PurchasableResource] = []
 # category -> RarityResource lookup for ShopItem styling.
 var _rarity_by_category: Dictionary = {}
+var _current_wave: int = 1
+var _free_refreshes_left: int = 1
+var _paid_refreshes_used: int = 0
 
 @onready var catalog: ShopCatalog = get_node_or_null("%ShopCatalog")
 @onready var info_panel: ShopInfoPanel = get_node_or_null("%ShopInfoPanel")
 @onready var balance_label: Label = get_node_or_null("%BalanceLabel")
+@onready var refresh_button: Button = get_node_or_null("%RefreshButton")
 @onready var close_button: Button = get_node_or_null("%CloseButton")
 
 # All items loaded from shop_folder (runtime copies, safe to modify).
@@ -35,14 +41,17 @@ func _ready() -> void:
 	if build_inventory == null:
 		build_inventory = get_tree().get_first_node_in_group("build_inventory") as BuildInventory
 	_all_items = _load_items(shop_folder)
-	_all_items = _load_items(shop_folder)
 	for rarity in rarities:
 		if rarity != null:
 			_rarity_by_category[rarity.category] = rarity
+	_free_refreshes_left = free_refreshes_per_wave
+	_paid_refreshes_used = 0
 	roll_offer()
 	visible = false
 	SignalBus.shop_item_selected.connect(_on_item_selected)
 	SignalBus.shop_buy_requested.connect(_on_buy_requested)
+	if refresh_button != null:
+		refresh_button.pressed.connect(_on_refresh_pressed)
 	if close_button != null:
 		close_button.pressed.connect(close_shop)
 	# Example: start a new shop cycle whenever a wave ends (use your own signal name).
@@ -63,6 +72,8 @@ func _load_items(path: String) -> Array[PurchasableResource]:
 		var copy := res.duplicate() as PurchasableResource
 		copy.restock()  # sets availability = max_availability
 		result.append(copy)
+	for sub_dir in DirAccess.get_directories_at(path):
+		result.append_array(_load_items(path.path_join(sub_dir)))
 	return result
 
 
@@ -100,6 +111,7 @@ func open_shop() -> void:
 	catalog.populate(_current_offer, basic_items, _rarity_by_category)
 	info_panel.clear()
 	_refresh_balance()
+	_update_refresh_button()
 	SignalBus.shop_opened.emit()
 
 
@@ -169,8 +181,50 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 
 	purchasable.buy()
 	_refresh_balance()
+	_update_refresh_button()
 	info_panel.display_item(purchasable, _can_afford(purchasable))
 	SignalBus.shop_item_purchased.emit(purchasable)
+
+
+func get_refresh_cost() -> float:
+	if _free_refreshes_left > 0:
+		return 0.0
+	return base_refresh_cost * pow(2.0, float(_paid_refreshes_used))
+
+
+func _on_refresh_pressed() -> void:
+	var cost := get_refresh_cost()
+	if cost > 0.0:
+		if currency_component == null or currency_component.balance < cost:
+			return
+		var result = currency_component.reduce_balance(cost)
+		if result is String:
+			return
+		_paid_refreshes_used += 1
+	else:
+		_free_refreshes_left -= 1
+
+	# Reroll special offer ONLY (no restock_all, BASIC row untouched).
+	roll_offer()
+	var special_items: Array[PurchasableResource] = []
+	var basic_items: Array[PurchasableResource] = []
+	categorize_item(_all_items, special_items, basic_items)
+	catalog.populate(_current_offer, basic_items, _rarity_by_category)
+	info_panel.clear()
+	_refresh_balance()
+	_update_refresh_button()
+
+
+func _update_refresh_button() -> void:
+	if refresh_button == null:
+		return
+	var cost := get_refresh_cost()
+	if cost <= 0.0:
+		refresh_button.text = "Refresh (FREE)"
+		refresh_button.disabled = false
+	else:
+		refresh_button.text = "Refresh ($%.0f)" % cost
+		refresh_button.disabled = currency_component == null or currency_component.balance < cost
 
 # Caller: ShopUI._ready, ShopUI.new_cycle.
 # Mutates: _current_offer (replaced with a fresh weighted pick of special_slot_count items).
@@ -178,12 +232,16 @@ func roll_offer() -> void:
 	var special_items: Array[PurchasableResource] = []
 	var basic_items: Array[PurchasableResource] = []
 	categorize_item(_all_items, special_items, basic_items)
-	_current_offer = ShopRoller.pick(special_items, rarities, special_slot_count)
+	_current_offer = ShopRoller.pick_for_wave(special_items, rarities, special_slot_count, _current_wave)
 
 
-# Caller: wave-end signal (once you connect it), external game scripts.
-# Mutates: every item's stock, _current_offer; re-populates the catalog if the shop is open.
-func new_cycle() -> void:
+# Caller: wave-end signal, WaveHandler.end_wave(), external game scripts.
+# Mutates: _current_wave, every item's stock, _current_offer; re-populates the catalog if the shop is open.
+func new_cycle(wave: int = -1) -> void:
+	if wave > 0:
+		_current_wave = wave
+	_free_refreshes_left = free_refreshes_per_wave
+	_paid_refreshes_used = 0
 	restock_all()
 	roll_offer()
 	if visible:
@@ -193,7 +251,8 @@ func new_cycle() -> void:
 # Caller: ShopItem / ShopCatalog when styling a card.
 # Mutates: nothing. Returns the RarityResource for a category, or null (BASIC has none).
 func get_rarity(category: PurchasableResource.Shopping_Category) -> RarityResource:
-	return _rarity_by_category.get(category) as RarityResource
+	var normalized := PurchasableResource.Shopping_Category.RARE if category == PurchasableResource.Shopping_Category.UNCOMMON else category
+	return _rarity_by_category.get(normalized) as RarityResource
 
 #IMPORTANT: DEBUG ONLY
 # Caller: Godot Engine (any unhandled key press, even while the shop is hidden).

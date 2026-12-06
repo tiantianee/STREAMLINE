@@ -37,7 +37,8 @@ func end_wave() -> void:
 
 	_set_state(State.SHOP)
 	SignalBus.wave_ended.emit(wave)
-	shop_component.new_cycle()
+	if shop_component:
+		shop_component.new_cycle(wave)
 
 
 func end_shop() -> void:

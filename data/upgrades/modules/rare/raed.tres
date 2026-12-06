@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://bnlnlxbk3uv52"]
+
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_bgud3"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://d06e880502aac" path="res://assets/placeholder/detection.png" id="2_nfjod"]
+
+[resource]
+script = ExtResource("1_upg")
+interval_reduction = -0.15
+crit_chance_bonus = 0.15
+interval_multiplier = 1.15
+id = &"raed"
+display_name = "RAED"
+description = "Crit-chance: +15%, Fire-rate: +15%"
+icon = ExtResource("2_nfjod")

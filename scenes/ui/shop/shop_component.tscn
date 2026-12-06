@@ -56,6 +56,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Balance: 0"
 
+[node name="RefreshButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Refresh (FREE)"
+
 [node name="CloseButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1371355898]
 unique_name_in_owner = true
 layout_mode = 2

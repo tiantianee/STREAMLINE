@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
 [ext_resource type="Script" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
 [ext_resource type="Script" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="99_hlthind"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 11.0
@@ -101,3 +102,12 @@ shape = SubResource("CircleShape2D_hurtbox")
 
 [node name="StatusEffectComponent" type="Node" parent="."]
 script = ExtResource("12_status")
+[node name="HealthIndicator" type="Label" parent="." node_paths=PackedStringArray("health_component")]
+offset_left = -20.0
+offset_top = -29.0
+offset_right = 20.0
+offset_bottom = -13.0
+horizontal_alignment = 1
+script = ExtResource("99_hlthind")
+health_component = NodePath("../HealthComponent")
+hide_when_full = true
