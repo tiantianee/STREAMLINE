@@ -29,11 +29,10 @@
 [ext_resource type="Resource" path="res://data/waves/wave_4.tres" id="21_cvtvl"]
 [ext_resource type="Script" uid="uid://bay33vdtv4d0m" path="res://scenes/world/free_cam.gd" id="21_xttrx"]
 [ext_resource type="Texture2D" uid="uid://nx87381hbis8" path="res://assets/texture/world_bg.png" id="22_538hs"]
-[ext_resource type="Resource" uid="uid://c14m5kv2f5j8k" path="res://data/waves/wave_5.tres" id="22_il3kd"]
+[ext_resource type="Resource" uid="uid://wtt5f1nekwe0" path="res://data/waves/wave_5.tres" id="22_il3kd"]
 [ext_resource type="Script" uid="uid://ndhbyynuacmr" path="res://scenes/world/grid_aligned_parallax.gd" id="23_gpar"]
 [ext_resource type="Resource" uid="uid://c1voyega8ta3e" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
 [ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
-[ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
 [ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="29_2um5e"]
 [ext_resource type="Resource" uid="uid://dbf8p24h7qpuv" path="res://data/rarities/rarity_common.tres" id="30_r7o8q"]
@@ -44,19 +43,19 @@
 [ext_resource type="Texture2D" uid="uid://d3ie0nvjcylhj" path="res://assets/texture/back.png" id="40_5e7i3"]
 [ext_resource type="Resource" uid="uid://lyk7aulimanr" path="res://data/waves/wave_7.tres" id="40_w7"]
 [ext_resource type="Texture2D" uid="uid://cu8gc2rwhkf0u" path="res://assets/texture/over.png" id="41_henwk"]
-[ext_resource type="Resource" uid="uid://cwk6v53rj30og" path="res://data/waves/wave_8.tres" id="41_w8"]
+[ext_resource type="Resource" uid="uid://c1oqjlig56qmk" path="res://data/waves/wave_8.tres" id="41_w8"]
 [ext_resource type="Texture2D" uid="uid://c1juswowg5j17" path="res://assets/texture/fill.png" id="42_0nqa7"]
 [ext_resource type="Resource" uid="uid://dwqglxnpqdvpq" path="res://data/waves/wave_9.tres" id="42_w9"]
-[ext_resource type="Resource" uid="uid://cn1o6qxo3skro" path="res://data/waves/wave_10.tres" id="43_w10"]
+[ext_resource type="Resource" uid="uid://6vfohhvhp85y" path="res://data/waves/wave_10.tres" id="43_w10"]
 [ext_resource type="Texture2D" uid="uid://4x2fhmg2ad8" path="res://assets/texture/hphp.png" id="44_0nqa7"]
 [ext_resource type="Resource" uid="uid://dup4jwt88csq0" path="res://data/waves/wave_11.tres" id="44_w11"]
-[ext_resource type="Resource" uid="uid://cb1n2bxxxaken" path="res://data/waves/wave_12.tres" id="45_w12"]
+[ext_resource type="Resource" uid="uid://cvtfg82njc6qr" path="res://data/waves/wave_12.tres" id="45_w12"]
 [ext_resource type="Texture2D" uid="uid://bt5noji3algtn" path="res://assets/texture/enemy_icon.png" id="46_h1vr3"]
 [ext_resource type="FontFile" uid="uid://cgt70dnbliq24" path="res://resources/theme/NicoClean-Regular.ttf" id="46_il3kd"]
 [ext_resource type="Resource" uid="uid://dl0gmdqgembyd" path="res://data/waves/wave_13.tres" id="46_w13"]
 [ext_resource type="Resource" uid="uid://dy6v5k13yonw8" path="res://data/waves/wave_14.tres" id="47_w14"]
 [ext_resource type="Resource" uid="uid://c5r8i3kkx0p5o" path="res://data/waves/wave_15.tres" id="48_w15"]
-[ext_resource type="Resource" uid="uid://b2bhtemp21kv4" path="res://data/waves/wave_16.tres" id="49_w16"]
+[ext_resource type="Resource" uid="uid://c4jojsh7ahh57" path="res://data/waves/wave_16.tres" id="49_w16"]
 [ext_resource type="Resource" uid="uid://cy32by1ey43mn" path="res://data/waves/wave_17.tres" id="50_w17"]
 [ext_resource type="Script" uid="uid://cg4imi1vuwcga" path="res://core/wave/wave_music_director.gd" id="51_music"]
 
@@ -236,8 +235,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 offset_transform_enabled = true
+mouse_filter = 2
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="HUD/Main/LeftTop" index="0" unique_id=1177063951]
 layout_mode = 1
@@ -354,8 +353,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 offset_transform_enabled = true
+mouse_filter = 2
 
 [node name="Inventory" parent="HUD/Main/Bottom" index="0" unique_id=1049042276 node_paths=PackedStringArray("inventory") instance=ExtResource("11_invui")]
 layout_mode = 1
@@ -379,7 +378,6 @@ inventory = NodePath("../../../Managers/UpgradeInventory")
 shop = NodePath("../ShopUI")
 
 [node name="MainHUD" parent="HUD/Main" index="3" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core", "core_hp_bar", "wave_counter", "phase_name", "currency_counter", "enemy_counter", "phase_timer", "upgrade_inventory_toggle") instance=ExtResource("13_hud")]
-hide_top_bar = true
 layout_mode = 1
 wave_handler = NodePath("../../../Managers/WaveHandler")
 currency = NodePath("../../../Managers/CurrencyComponent")
@@ -394,13 +392,12 @@ currency_counter = NodePath("../LeftTop/Control/CurrencyCounter")
 enemy_counter = NodePath("../LeftTop/Control2/EnemyCounter")
 phase_timer = NodePath("../LeftTop/PanelContainer2/VBoxContainer/Timer")
 upgrade_inventory_toggle = NodePath("../Bottom/Button")
+hide_top_bar = true
 
 [node name="UpgradePanel" parent="HUD/Main" index="4" unique_id=40572184 node_paths=PackedStringArray("inventory") instance=ExtResource("12_upgpanel")]
 layout_mode = 0
 offset_right = 560.0
 offset_bottom = 154.0
-default_max_slots = 5
-slot_scene = ExtResource("25_538hs")
 inventory = NodePath("../../../Managers/UpgradeInventory")
 
 [node name="ShopUI" parent="HUD/Main" index="5" unique_id=469207665 node_paths=PackedStringArray("currency_component", "upgrade_inventory", "build_inventory") instance=ExtResource("10_shop")]

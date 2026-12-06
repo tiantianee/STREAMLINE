@@ -66,7 +66,8 @@ func _process(_delta: float) -> void:
 	if not visible:
 		return
 	# Target was destroyed (e.g. killed by an enemy) while the panel was open.
-	if target != null and not is_instance_valid(target):
+	# Note: a freed Object compares equal to null in GDScript, so check is_instance_valid() alone.
+	if not is_instance_valid(target):
 		close_panel()
 		return
 	if fit_to_content:
@@ -300,7 +301,7 @@ func _on_sell_pressed() -> void:
 
 func _on_target_upgrades_changed(changed_target: Node) -> void:
 	# Ignore signals from other turrets/objects that aren't currently selected.
-	if target != null and not is_instance_valid(target):
+	if not is_instance_valid(target):
 		close_panel()
 		return
 	
@@ -311,7 +312,7 @@ func _on_target_upgrades_changed(changed_target: Node) -> void:
 
 
 func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not is_instance_valid(target) or upgrade == null:
 		return
 	if target.has_method("remove_upgrade_at"):
 		target.remove_upgrade_at(slot_index)
@@ -320,7 +321,7 @@ func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
 
 
 func _on_ex_slot_clicked(_slot_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not is_instance_valid(target) or upgrade == null:
 		return
 	if target.has_method("remove_ex_upgrade"):
 		var returned: Array = target.remove_ex_upgrade()
@@ -331,7 +332,7 @@ func _on_ex_slot_clicked(_slot_index: int, upgrade: Resource) -> void:
 
 
 func _on_ex_slot_dropped(_slot_index: int, upgrade: Resource, source_type: String, source_index: int) -> void:
-	if target == null or source_type != "inventory" or not (upgrade is SlotUpgradeResource):
+	if not is_instance_valid(target) or source_type != "inventory" or not (upgrade is SlotUpgradeResource):
 		return
 	if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
 		if inventory:
@@ -339,7 +340,7 @@ func _on_ex_slot_dropped(_slot_index: int, upgrade: Resource, source_type: Strin
 
 
 func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not is_instance_valid(target) or upgrade == null:
 		return
 	if upgrade is SlotUpgradeResource:
 		if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
@@ -361,7 +362,7 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
 
 func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_type: String, source_index: int) -> void:
 	# Only accept drops coming from the inventory list. EX upgrades go in the EX slot.
-	if target == null or source_type != "inventory" or upgrade is SlotUpgradeResource:
+	if not is_instance_valid(target) or source_type != "inventory" or upgrade is SlotUpgradeResource:
 		return
 	if not _target_accepts(upgrade):
 		return
@@ -377,7 +378,7 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_typ
 
 
 func _resolve_target_max_slots() -> int:
-	if target == null:
+	if not is_instance_valid(target):
 		return default_max_slots
 	if target.has_method("get_max_slots"):
 		return int(target.get_max_slots())
