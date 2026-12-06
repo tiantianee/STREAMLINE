@@ -6,8 +6,10 @@ extends Control
 @export var currency: CurrencyComponent
 @export var spawner: SpawnerHandler
 @export var shop_ui: ShopUI
+@export var upgrade_inventory_sidebar: UpgradeInventorySidebar
 @export var main_core: Core
 
+@onready var top_bar: PanelContainer = $TopBar
 @onready var wave_label: Label = $TopBar/HBox/WaveLabel
 @onready var phase_label: Label = $TopBar/HBox/PhaseLabel
 @onready var enemies_label: Label = $TopBar/HBox/EnemiesLabel
@@ -15,6 +17,7 @@ extends Control
 @onready var balance_label: Label = $TopBar/HBox/BalanceLabel
 @onready var start_wave_button: Button = $TopBar/HBox/StartWaveButton
 @onready var shop_button: Button = $TopBar/HBox/ShopButton
+@onready var upgrade_inventory_button: Button = $TopBar/HBox/UpgradeInventoryButton
 @onready var game_over_panel: PanelContainer = $GameOverPanel
 @onready var game_over_wave_label: Label = $GameOverPanel/Margin/VBox/WaveReachedLabel
 @onready var restart_button: Button = $GameOverPanel/Margin/VBox/RestartButton
@@ -24,7 +27,11 @@ func _ready() -> void:
 	game_over_panel.visible = false
 	start_wave_button.pressed.connect(_on_start_wave_pressed)
 	shop_button.pressed.connect(_on_shop_pressed)
+	if upgrade_inventory_button and upgrade_inventory_sidebar:
+		upgrade_inventory_button.pressed.connect(upgrade_inventory_sidebar.toggle_sidebar)
 	restart_button.pressed.connect(_on_restart_pressed)
+	top_bar.resized.connect(_align_sidebar_below_top_bar)
+	_align_sidebar_below_top_bar.call_deferred()
 
 	SignalBus.wave_started.connect(_on_wave_started)
 	SignalBus.wave_ended.connect(_on_wave_ended)
@@ -32,6 +39,7 @@ func _ready() -> void:
 	SignalBus.shop_closed.connect(_on_shop_closed)
 	SignalBus.shop_item_purchased.connect(_on_shop_item_purchased)
 	SignalBus.core_died.connect(_on_core_died)
+	SignalBus.balance_changed.connect(_on_balance_changed)
 
 	if spawner:
 		spawner.enemy_count_changed.connect(_on_enemy_count_changed)
@@ -56,6 +64,15 @@ func _exit_tree() -> void:
 		SignalBus.shop_item_purchased.disconnect(_on_shop_item_purchased)
 	if SignalBus.core_died.is_connected(_on_core_died):
 		SignalBus.core_died.disconnect(_on_core_died)
+	if SignalBus.balance_changed.is_connected(_on_balance_changed):
+		SignalBus.balance_changed.disconnect(_on_balance_changed)
+
+
+## Caller: top_bar.resized, or _ready() (deferred, after layout settles).
+## Mutates: upgrade_inventory_sidebar.offset_top (sidebar starts at the top bar's bottom edge).
+func _align_sidebar_below_top_bar() -> void:
+	if upgrade_inventory_sidebar:
+		upgrade_inventory_sidebar.offset_top = top_bar.size.y
 
 
 func _on_start_wave_pressed() -> void:
@@ -82,7 +99,6 @@ func _on_wave_started(wave: int) -> void:
 
 
 func _on_wave_ended(_wave: int) -> void:
-	_refresh_balance()
 	if shop_ui and not shop_ui.visible:
 		shop_ui.open_shop()
 
@@ -98,12 +114,11 @@ func _on_shop_closed() -> void:
 
 
 func _on_shop_item_purchased(_purchasable: PurchasableResource) -> void:
-	_refresh_balance()
+	pass
 
 
 func _on_enemy_count_changed(alive: int, pending: int) -> void:
 	enemies_label.text = "Enemies: %d" % (alive + pending)
-	_refresh_balance()
 
 
 func _on_core_hp_changed(current: float, maximum: float) -> void:
@@ -129,6 +144,12 @@ func _refresh_state() -> void:
 	shop_button.disabled = wave_handler.state == WaveHandler.State.BATTLE
 	if wave_handler.state != WaveHandler.State.BATTLE:
 		enemies_label.text = "Enemies: 0"
+
+
+## Caller: SignalBus.balance_changed (emitted by currency_component.gd).
+## Mutates: balance_label.text only.
+func _on_balance_changed(balance: float) -> void:
+	balance_label.text = "$%.0f" % balance
 
 
 func _refresh_balance() -> void:

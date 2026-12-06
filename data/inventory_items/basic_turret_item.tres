@@ -10,3 +10,6 @@ id = &"basic_turret"
 display_name = "Basic Turret"
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
+description = "A basic turret used for electric combat.
+Base damage: 1.00
+Reload Speed: 1.00"

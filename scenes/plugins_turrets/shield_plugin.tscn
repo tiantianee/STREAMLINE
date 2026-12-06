@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://ctk3p01wgg7b" path="res://scenes/ui/health/shield_indicator.gd" id="16_shield_ind"]
 [ext_resource type="Script" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
 [ext_resource type="Script" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
+[ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="17_sell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -34,13 +35,14 @@ metadata/_custom_type_script = "uid://dola07fl5w0at"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
 radius = 500.0
 
-[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component")]
+[node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component", "sell_component")]
 script = ExtResource("1_3fe8t")
 interval = 5.0
 protection_area = NodePath("ProtectionArea")
 protection_shape = NodePath("ProtectionArea/CollisionShape2D")
 upgrade_handler = NodePath("ShieldUpgradeHandlerComponent")
 socket_mount_component = NodePath("SocketMountComponent")
+sell_component = NodePath("SellComponent")
 metadata/_custom_type_script = "uid://squt1oaxafb3"
 
 [node name="GridBody" type="Node" parent="." unique_id=1409468234]
@@ -82,6 +84,10 @@ script = ExtResource("8_ldurh")
 
 [node name="SocketMountComponent" type="Node" parent="." unique_id=2102068366]
 script = ExtResource("9_tnj13")
+
+[node name="SellComponent" type="Node" parent="."]
+script = ExtResource("17_sell")
+base_value = 250.0
 
 [node name="InteractComponent" type="Node" parent="." unique_id=1422677956 node_paths=PackedStringArray("target_component")]
 script = ExtResource("10_bikt2")

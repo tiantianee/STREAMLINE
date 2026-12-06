@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PurchasableResource" format=3 uid="uid://bgttrswv2h2h1"]
+
+[ext_resource type="Script" uid="uid://bgccdl3t8bwmq" path="res://data/purchasables/purchasable_resources.gd" id="1_cygp4"]
+[ext_resource type="Resource" uid="uid://bphse3injacur" path="res://data/inventory_items/basic_shield_item.tres" id="1_ptx2r"]
+
+[resource]
+script = ExtResource("1_cygp4")
+item = ExtResource("1_ptx2r")
+price = 250.0
+max_availability = 1
+metadata/_custom_type_script = "uid://bgccdl3t8bwmq"

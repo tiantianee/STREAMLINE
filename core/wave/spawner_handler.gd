@@ -11,6 +11,11 @@ signal enemy_count_changed(alive: int, pending: int)
 @export var spawn_parent: Node
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy/enemy_basic_chase.tscn")
 
+@export_group("Wave Composition")
+## Optional per-wave composition table. Index 0 = wave 1; the last entry repeats.
+## Leave empty to keep the legacy count formula below.
+@export var wave_table: Array[WaveSpawningResource] = []
+
 @export_group("Wave Scaling")
 @export var base_enemy_count: int = 4
 @export var enemies_per_wave: int = 2
@@ -28,6 +33,8 @@ var _current_wave: int = 0
 var _pending_spawns: int = 0
 var _alive_enemies: int = 0
 var _valid: bool = false
+## Scenes left to spawn this wave, already rolled from wave_table.
+var _spawn_queue: Array[PackedScene] = []
 
 
 func _ready() -> void:
@@ -52,19 +59,105 @@ func _exit_tree() -> void:
 		SignalBus.core_died.disconnect(_on_core_died)
 
 
+## Caller: SignalBus.wave_started (core/wave/wave_handler.gd).
+## Mutates: _current_wave, _spawn_queue, _pending_spawns, _alive_enemies; starts the spawn timer.
 func _on_wave_started(wave: int) -> void:
 	_current_wave = wave
-	_pending_spawns = base_enemy_count + (wave - 1) * enemies_per_wave
 	_alive_enemies = 0
+	_spawn_queue = _build_spawn_queue(wave)
+	_pending_spawns = _spawn_queue.size()
 
-	var interval := maxf(base_spawn_interval - float(wave - 1) * 0.1, min_spawn_interval)
+	var interval := _get_spawn_interval(wave)
 	_spawn_timer.start(interval)
-	_spawn_one()
-
-
-func _spawn_one() -> void:
-	if _pending_spawns <= 0:
+	if _pending_spawns > 0:
+		_spawn_one()
+	else:
 		_spawn_timer.stop()
+		_try_finish_wave()
+
+
+## Caller: _on_wave_started().
+## Mutates: nothing. Returns the rolled spawn queue for this wave (guaranteed counts + weighted fill).
+func _build_spawn_queue(wave: int) -> Array[PackedScene]:
+	var queue: Array[PackedScene] = []
+	var config := _get_wave_config(wave)
+	if config == null:
+		# Legacy fallback: one enemy type, count grows every wave.
+		var legacy_count := maxi(base_enemy_count + (wave - 1) * enemies_per_wave, 0)
+		for i in range(legacy_count):
+			queue.append(enemy_scene)
+		return queue
+
+	# 1. Guaranteed minimums first, so a bad roll can never starve them.
+	var counts: Array[int] = []
+	var min_total: int = 0
+	var weight_total: float = 0.0
+	for i in range(config.get_entry_count()):
+		var min_count := config.get_min_count(i)
+		counts.append(min_count)
+		min_total += min_count
+		weight_total += config.get_weight(i)
+
+	# 2. Fill up to the rolled total by weight (positive actual counts can still get extras).
+	var total := maxi(randi_range(config.total_min, config.total_max), min_total)
+	var placed := min_total
+	while placed < total and weight_total > 0.0:
+		var picked := _pick_weighted_index(config, weight_total)
+		if picked < 0:
+			break
+		counts[picked] += 1
+		placed += 1
+
+	# 3. Expand counts into scenes and randomize the spawn order.
+	for i in range(config.get_entry_count()):
+		for n in range(counts[i]):
+			queue.append(config.enemy_scenes[i])
+	queue.shuffle()
+	return queue
+
+
+## Caller: _build_spawn_queue().
+## Mutates: nothing. Returns a weighted index, or -1 when no entry has weight.
+func _pick_weighted_index(config: WaveSpawningResource, weight_total: float) -> int:
+	var roll := randf() * weight_total
+	for i in range(config.get_entry_count()):
+		var weight := config.get_weight(i)
+		if weight <= 0.0:
+			continue
+		roll -= weight
+		if roll <= 0.0:
+			return i
+	# Float rounding fallback: use the last weighted entry.
+	for i in range(config.get_entry_count() - 1, -1, -1):
+		if config.get_weight(i) > 0.0:
+			return i
+	return -1
+
+
+## Caller: _build_spawn_queue(), _get_spawn_interval().
+## Mutates: nothing. Config for this wave; the last table entry repeats for later waves.
+func _get_wave_config(wave: int) -> WaveSpawningResource:
+	if wave_table.is_empty():
+		return null
+	return wave_table[clampi(wave - 1, 0, wave_table.size() - 1)]
+
+
+## Caller: _on_wave_started().
+## Mutates: nothing. Uses the config's interval, else the legacy scaling formula.
+func _get_spawn_interval(wave: int) -> float:
+	var config := _get_wave_config(wave)
+	if config != null:
+		return maxf(config.spawn_interval, 0.05)
+	return maxf(base_spawn_interval - float(wave - 1) * 0.1, min_spawn_interval)
+
+
+## Caller: _spawn_timer.timeout (repeating), _on_wave_started() (first spawn).
+## Mutates: _spawn_queue, _pending_spawns, _alive_enemies; spawns one scaled enemy.
+func _spawn_one() -> void:
+	if _spawn_queue.is_empty():
+		_pending_spawns = 0
+		_spawn_timer.stop()
+		_try_finish_wave()
 		return
 
 	var core_target := _find_core_target()
@@ -72,18 +165,22 @@ func _spawn_one() -> void:
 		_spawn_timer.stop()
 		return
 
-	var enemy := enemy_scene.instantiate() as Enemy
+	var scene: PackedScene = _spawn_queue.pop_front()
+	if scene == null:
+		scene = enemy_scene
+	var enemy := scene.instantiate() as Enemy
 	spawn_parent.add_child(enemy)
 	enemy.global_position = _pick_off_arena_spawn_pos()
 
 	var scaled_hp := roundi(base_enemy_hp * pow(hp_growth, _current_wave - 1))
 	var scaled_dmg := roundi(base_enemy_damage * pow(damage_growth, _current_wave - 1))
 	enemy.health.set_max_health(scaled_hp, true)
-	enemy.projectile.damage = scaled_dmg
+	if enemy.projectile:
+		enemy.projectile.damage = scaled_dmg
 	enemy.set_primary_target(core_target)
 	enemy.died.connect(_on_enemy_died)
 
-	_pending_spawns -= 1
+	_pending_spawns = _spawn_queue.size()
 	_alive_enemies += 1
 	enemy_count_changed.emit(_alive_enemies, _pending_spawns)
 
@@ -91,22 +188,35 @@ func _spawn_one() -> void:
 		_spawn_timer.stop()
 
 
+## Caller: Enemy.died (connected in _spawn_one()).
+## Mutates: _alive_enemies; awards kill coins, updates the HUD count, then checks wave completion.
 func _on_enemy_died(_enemy: Enemy) -> void:
 	_alive_enemies = maxi(_alive_enemies - 1, 0)
 	var kill_reward := roundf(base_coin_per_kill * pow(1.18, _current_wave - 1))
 	currency.add_balance(kill_reward)
 	enemy_count_changed.emit(_alive_enemies, _pending_spawns)
-
-	if _alive_enemies <= 0 and _pending_spawns <= 0:
-		var bonus := roundf(base_wave_bonus * pow(1.22, _current_wave - 1))
-		currency.add_balance(bonus)
-		wave_handler.end_wave()
+	_try_finish_wave()
 
 
+## Caller: _on_enemy_died(), _spawn_one() when the queue is empty.
+## Mutates: currency (wave bonus); asks WaveHandler to end the wave once nothing is left.
+func _try_finish_wave() -> void:
+	if _alive_enemies > 0 or _pending_spawns > 0:
+		return
+	if wave_handler.state != WaveHandler.State.BATTLE:
+		return
+	var bonus := roundf(base_wave_bonus * pow(1.22, _current_wave - 1))
+	currency.add_balance(bonus)
+	wave_handler.end_wave()
+
+
+## Caller: SignalBus.core_died (core.gd).
+## Mutates: _spawn_timer (stopped), _pending_spawns, _spawn_queue.
 func _on_core_died(is_main: bool, _max_health: int) -> void:
 	if is_main:
 		_spawn_timer.stop()
 		_pending_spawns = 0
+		_spawn_queue.clear()
 
 
 func _pick_off_arena_spawn_pos() -> Vector2:

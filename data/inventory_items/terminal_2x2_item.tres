@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="InventoryItem" format=3]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://fomrtlpudqod"]
 
-[ext_resource type="Script" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
+[ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_invitem"]
 [ext_resource type="Texture2D" uid="uid://8i6jwtpgwrdr" path="res://assets/texture/terminal.png" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://dw445flljivmc" path="res://scenes/player/terminal.tscn" id="3_scene"]
 [ext_resource type="Resource" uid="uid://cf7tvmkkga7rm" path="res://data/terminals/terminal_2x2.tres" id="4_tdata"]
@@ -10,7 +10,7 @@ script = ExtResource("1_invitem")
 id = &"terminal_2x2"
 display_name = "Terminal 2x2"
 category = 0
-stackable = false
 icon = ExtResource("2_icon")
 scene = ExtResource("3_scene")
 terminal_data = ExtResource("4_tdata")
+description = "A simple 2x2 terminal. "

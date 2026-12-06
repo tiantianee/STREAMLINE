@@ -5,6 +5,7 @@ class_name ShopUI extends Control
 @export_dir var shop_folder: String = "res://data/shop_items"
 @export var currency_component: CurrencyComponent
 @export var upgrade_inventory: UpgradeInventory
+@export var build_inventory: BuildInventory
 
 @export var rarities: Array[RarityResource]
 @export var special_slot_count: int = 4
@@ -31,6 +32,9 @@ func start_interaction() -> void:
 # Caller: Godot Engine (on node ready).
 # Mutates: _all_items, _rarity_by_category, _current_offer, visibility, SignalBus connections.
 func _ready() -> void:
+	if build_inventory == null:
+		build_inventory = get_tree().get_first_node_in_group("build_inventory") as BuildInventory
+	_all_items = _load_items(shop_folder)
 	_all_items = _load_items(shop_folder)
 	for rarity in rarities:
 		if rarity != null:
@@ -93,7 +97,7 @@ func open_shop() -> void:
 		roll_offer()
 
 	visible = true
-	catalog.populate(_current_offer, basic_items)
+	catalog.populate(_current_offer, basic_items, _rarity_by_category)
 	info_panel.clear()
 	_refresh_balance()
 	SignalBus.shop_opened.emit()
@@ -115,7 +119,18 @@ func _refresh_balance() -> void:
 		balance_label.text = "Balance: --"
 
 
-# Callers: ShopUI._on_item_selected, ShopUI._on_buy_requested.
+# Caller: UpgradeSellComponent.get_sell_price (core/shop_and_currency/upgrade_sell_component.gd).
+# Mutates: nothing. Returns the shop price for an item resource, or 0 when it is not sold here.
+func get_price_for(item: Resource) -> float:
+	if item == null:
+		return 0.0
+	for purchasable in _all_items:
+		if purchasable != null and purchasable.item == item:
+			return purchasable.price
+	return 0.0
+
+
+# Caller: ShopUI._on_item_selected, ShopUI._on_buy_requested.
 # Behavior & Mutations: Returns whether currency_component.balance >= purchasable.price; no state mutations.
 func _can_afford(purchasable: PurchasableResource) -> bool:
 	if currency_component == null or purchasable == null:
@@ -123,16 +138,24 @@ func _can_afford(purchasable: PurchasableResource) -> bool:
 	return currency_component.balance >= purchasable.price
 
 
-# Callers: SignalBus.shop_item_selected (_global/signal_bus.gd).
-# Behavior & Mutations: Calls info_panel.display_item with the selected purchasable and affordability.
+# Caller: SignalBus.shop_item_selected (_global/signal_bus.gd).
+# Mutates: info_panel contents and rarity colours.
 func _on_item_selected(purchasable: PurchasableResource) -> void:
+	if purchasable == null:
+		return
 	info_panel.display_item(purchasable, _can_afford(purchasable))
+	info_panel.apply_rarity(get_rarity(purchasable.category))
 
 
-# Callers: SignalBus.shop_buy_requested (_global/signal_bus.gd).
-# Behavior & Mutations: Deducts price from currency_component, adds item to upgrade_inventory, calls purchasable.buy(), refreshes UI, and emits SignalBus.shop_item_purchased.
+# Caller: SignalBus.shop_buy_requested (_global/signal_bus.gd).
+# Mutates: currency balance, upgrade_inventory or build_inventory, the item's stock, UI; emits SignalBus.shop_item_purchased.
 func _on_buy_requested(purchasable: PurchasableResource) -> void:
 	if purchasable == null or purchasable.availability <= 0 or not _can_afford(purchasable):
+		return
+
+	# Refuse before charging if we have nowhere to put the item.
+	if purchasable.item is InventoryItem and build_inventory == null:
+		push_warning("ShopUI: build_inventory is not assigned; purchase cancelled.")
 		return
 
 	var result = currency_component.reduce_balance(purchasable.price)
@@ -141,6 +164,8 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 
 	if upgrade_inventory != null and purchasable.item is PluginUpgradeResource:
 		upgrade_inventory.add_upgrade(purchasable.item as PluginUpgradeResource)
+	elif build_inventory != null and purchasable.item is InventoryItem:
+		build_inventory.add_item(purchasable.item as InventoryItem)
 
 	purchasable.buy()
 	_refresh_balance()
@@ -169,3 +194,23 @@ func new_cycle() -> void:
 # Mutates: nothing. Returns the RarityResource for a category, or null (BASIC has none).
 func get_rarity(category: PurchasableResource.Shopping_Category) -> RarityResource:
 	return _rarity_by_category.get(category) as RarityResource
+
+#IMPORTANT: DEBUG ONLY
+# Caller: Godot Engine (any unhandled key press, even while the shop is hidden).
+# Mutates: via new_cycle(): all item stock, _current_offer, and the catalog if the shop is open.
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F6:
+		new_cycle()
+		_debug_print_offer()
+
+
+# Caller: ShopUI._unhandled_input (debug only).
+# Mutates: nothing. Prints the current offer's names and rarities to the Output panel.
+func _debug_print_offer() -> void:
+	var lines: PackedStringArray = []
+	for item in _current_offer:
+		var item_name: String = item.item.get("display_name") if item.item != null and item.item.get("display_name") else "Item"
+		lines.append("%s (%s)" % [item_name, PurchasableResource.Shopping_Category.find_key(item.category)])
+	print("[Shop] New cycle offer: ", ", ".join(lines))

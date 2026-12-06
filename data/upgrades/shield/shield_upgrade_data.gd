@@ -19,3 +19,10 @@ extends PluginUpgradeResource
 @export_group("Special Effects")
 ## Reusable ShieldEffect Strategy Resources applied by ShieldUpgradeHandlerComponent.
 @export var effects: Array[ShieldEffect] = []
+# For a special behaviour upgrades, make a function here. 
+func on_before_fire():
+	pass
+	
+func on_after_fire():
+	pass
+	
