@@ -2,6 +2,10 @@ class_name WaveHandler extends Node
 ## Tracks the current wave and phase state, broadcasting transitions via SignalBus.
 
 @export var shop_component: ShopUI
+@export_group("Debug")
+## Wave that F9 jumps to. F10 skips to the next wave.
+@export var debug_target_wave: int = 5
+
 
 enum State { PREP, BATTLE, SHOP }
 
@@ -91,3 +95,28 @@ func _set_state(new_state: State) -> void:
 		return
 	state = new_state
 	SignalBus.wave_state_changed.emit(state)
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Caller: Godot input system (every unhandled key event).
+	# Mutates: nothing directly; forwards to debug_skip_to_wave().
+	if not OS.is_debug_build():
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F9:
+			debug_skip_to_wave(debug_target_wave)
+		elif event.keycode == KEY_F10:
+			debug_skip_to_wave(wave + 1)
+
+
+func debug_skip_to_wave(target_wave: int) -> void:
+	# Caller: _unhandled_input() above (F9/F10); can also be called from the remote inspector.
+	# Mutates: wave, state, _countdown_timer; emits wave_state_changed + wave_started via SignalBus.
+	if not OS.is_debug_build() or target_wave < 1:
+		return
+
+	_ensure_timer()
+	_countdown_timer.stop()
+	wave = target_wave - 1
+	_set_state(State.PREP)  # clean transition even if we were mid-battle or in the shop
+	_begin_battle()         # wave += 1 -> BATTLE -> wave_started(target_wave)
+	
