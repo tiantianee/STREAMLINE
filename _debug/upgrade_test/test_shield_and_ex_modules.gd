@@ -80,7 +80,7 @@ func _run_checks() -> void:
 
 	var nine_mods := ["swift_upgrade", "copper_plate", "upgraded_radar", "caliber_upscale", "better_reinforcement", "efficient_circuit", "environment_data", "raed", "electro_optics"]
 	for m: String in nine_mods:
-		th.try_add_upgrade(load("res://data/upgrades/modules/%s.tres" % m) as TurretUpgradeResource)
+		th.try_add_upgrade(_load_turret(m))
 	_check("9/9 modules equipped with Module Upgrade III", th.equipped.size() == 9)
 
 	var returned := th.remove_ex_upgrade()
@@ -95,7 +95,19 @@ func _clear_shield(sh: ShieldUpgradeHandlerComponent) -> void:
 		sh.remove_upgrade_at(0)
 
 
+func _load_turret(mod_name: String) -> TurretUpgradeResource:
+	for tier: String in ["common", "rare", "epic", "legendary"]:
+		var p := "res://data/upgrades/modules/%s/%s.tres" % [tier, mod_name]
+		if ResourceLoader.exists(p):
+			return load(p) as TurretUpgradeResource
+	return load("res://data/upgrades/modules/%s.tres" % mod_name) as TurretUpgradeResource
+
+
 func _load_shield(mod_name: String) -> ShieldUpgradeResource:
+	for tier: String in ["common", "rare", "epic", "legendary"]:
+		var p := "res://data/upgrades/shield/modules/%s/%s.tres" % [tier, mod_name]
+		if ResourceLoader.exists(p):
+			return load(p) as ShieldUpgradeResource
 	return load("res://data/upgrades/shield/modules/%s.tres" % mod_name) as ShieldUpgradeResource
 
 

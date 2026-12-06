@@ -72,7 +72,6 @@ animations = [{
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
-facing_offset = 1.5707964
 health = NodePath("HealthComponent")
 hunt = NodePath("HuntComponent")
 targeting = NodePath("TargetingComponent")
@@ -81,13 +80,14 @@ hurtbox = NodePath("Hurtbox")
 detection_area = NodePath("DetectionArea")
 status_effects = NodePath("StatusEffectComponent")
 targetable = NodePath("TargetableComponent")
+facing_offset = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=617108822]
 shape = SubResource("CircleShape2D_body")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1291315042]
 script = ExtResource("2_health")
-max_health = 24
+max_health = 15
 
 [node name="HuntComponent" type="Node" parent="." unique_id=1233979991]
 script = ExtResource("3_hunt")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://dvf8byt7auuj8"]
+
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="2_base"]
+[ext_resource type="Texture2D" uid="uid://crcnrmqgfhpnq" path="res://assets/placeholder/restorative_field.png" id="3_2mg25"]
+[ext_resource type="Script" uid="uid://b1egsml1wshd4" path="res://core/upgrade/shield_effects/shield_regen_aura_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+
+[resource]
+script = ExtResource("1_upg")
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
+id = &"restorative_field"
+display_name = "Restorative Field"
+description = "Regenerates 2 HP/s for all units within the shield (cannot self regen)."
+icon = ExtResource("3_2mg25")

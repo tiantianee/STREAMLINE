@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://bqdf5err03cdl"]
+
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
+[ext_resource type="Texture2D" uid="uid://cfowehyv028fi" path="res://assets/placeholder/corrosive_rounds.png" id="3_26g6j"]
+[ext_resource type="Script" uid="uid://edqqmqv2fqq2" path="res://core/upgrade/effects/dot_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Resource_fx"]
+script = ExtResource("3_fx")
+effect_id = &"corrosive"
+
+[resource]
+script = ExtResource("1_upg")
+damage_bonus = 5.0
+effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
+id = &"corrosive_round"
+display_name = "Corrosive Round"
+description = "Damage: +5. Deals 20% turret damage every 0.5s for 3s."
+icon = ExtResource("3_26g6j")

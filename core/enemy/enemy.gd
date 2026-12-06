@@ -97,19 +97,22 @@ func set_primary_target(target: TargetableComponent) -> void:
 
 func apply_wave_scaling(
 	wave: int,
-	hp_growth: float = 1.22,
-	damage_growth: float = 1.12,
-	armor_per_wave: float = 0.01
+	damage_growth: float = 1.08,
+	armor_per_wave: float = 0.015
 ) -> void:
-	var steps := maxi(wave - 1, 0)
-	if steps == 0:
+	# Waves 1-10 use exact Inspector base stats; scaling starts after Wave 10.
+	var endless_steps := maxi(wave - 10, 0)
+	if endless_steps == 0:
 		return
+
+	# Gradual polynomial HP ramp for Wave 11+ (never explodes into billions).
+	var hp_mult := 1.0 + pow(float(endless_steps), 2.0) * 0.5
 	if health != null:
-		health.set_max_health(maxi(1, roundi(float(health.max_health) * pow(hp_growth, steps))), true)
+		health.set_max_health(maxi(1, roundi(float(health.max_health) * hp_mult)), true)
 	if projectile != null:
-		projectile.damage = maxi(1, roundi(float(projectile.damage) * pow(damage_growth, steps)))
+		projectile.damage = maxi(1, roundi(float(projectile.damage) * pow(damage_growth, endless_steps)))
 	if hurtbox != null and hurtbox.armor_reduction > 0.0:
-		hurtbox.set_armor_reduction(hurtbox.armor_reduction + float(steps) * armor_per_wave)
+		hurtbox.set_armor_reduction(hurtbox.armor_reduction + float(endless_steps) * armor_per_wave)
 
 
 func _validate_wiring() -> void:

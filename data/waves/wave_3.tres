@@ -1,17 +1,18 @@
-[gd_resource type="Resource" script_class="WaveSpawningResource" format=3 uid="uid://ba1w253s6deit"]
+[gd_resource type="Resource" script_class="WaveSpawningResource" format=3]
 
-[ext_resource type="PackedScene" uid="uid://bcashwqvxu78p" path="res://scenes/enemy/enemy_packet.tscn" id="1_p7eoc"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="2_xitui"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="3_2tnm7"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="4_036al"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="5_pwpom"]
-[ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="6_lb332"]
+[ext_resource type="Script" path="res://data/waves/wave_spawning_resource.gd" id="1_ws"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_packet.tscn" id="2_packet"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="3_jitter"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_deadlock"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="5_race"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="6_kernel"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="7_zeroday"]
 
 [resource]
-script = ExtResource("6_lb332")
+script = ExtResource("1_ws")
 total_min = 10
 total_max = 12
-spawn_interval = 2.0
-enemy_scenes = Array[PackedScene]([ExtResource("1_p7eoc"), ExtResource("2_xitui"), ExtResource("3_2tnm7"), ExtResource("3_2tnm7"), ExtResource("4_036al"), ExtResource("5_pwpom")])
-weights = Array[float]([90.0, 10.0, 0.0, 0.0, 0.0, 0.0])
-metadata/_custom_type_script = "uid://dk2bmg7uhol0w"
+spawn_interval = 1.6
+enemy_scenes = Array[PackedScene]([ExtResource("2_packet"), ExtResource("3_jitter"), ExtResource("4_deadlock"), ExtResource("5_race"), ExtResource("6_kernel"), ExtResource("7_zeroday")])
+weights = Array[float]([85.0, 15.0, 0.0, 0.0, 0.0, 0.0])
+actual_counts = Array[int]([0, 0, 0, 0, 0, 0])

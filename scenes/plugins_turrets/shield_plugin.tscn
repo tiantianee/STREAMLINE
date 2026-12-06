@@ -37,7 +37,8 @@ radius = 0.0
 
 [node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component", "sell_component")]
 script = ExtResource("1_3fe8t")
-interval = 5.0
+interval = 10.0
+range = 70.0
 protection_area = NodePath("ProtectionArea")
 protection_shape = NodePath("ProtectionArea/CollisionShape2D")
 upgrade_handler = NodePath("ShieldUpgradeHandlerComponent")
@@ -84,7 +85,7 @@ script = ExtResource("8_ldurh")
 [node name="SocketMountComponent" type="Node" parent="." unique_id=2102068366]
 script = ExtResource("9_tnj13")
 
-[node name="SellComponent" type="Node" parent="." unique_id=1018327249]
+[node name="SellComponent" type="Node" parent="." unique_id=1435319450]
 script = ExtResource("17_sell")
 base_value = 250.0
 
@@ -143,8 +144,8 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProtectionArea" unique_id=3344156]
 shape = SubResource("CircleShape2D_4kxuq")
 
-[node name="ShieldUpgradeHandlerComponent" type="Node" parent="." unique_id=1882158340]
+[node name="ShieldUpgradeHandlerComponent" type="Node" parent="." unique_id=850736537]
 script = ExtResource("17_shandler")
 
-[node name="DropShadowComponent" type="Node" parent="." unique_id=796034964]
+[node name="DropShadowComponent" type="Node" parent="." unique_id=1531540437]
 script = ExtResource("20_shadow")

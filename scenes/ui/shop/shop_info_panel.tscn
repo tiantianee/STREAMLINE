@@ -1,67 +1,67 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bnlel66hsyw0"]
 
-[ext_resource type="Script" path="res://scenes/ui/shop/shop_info_panel.gd" id="1_shop_info_panel"]
+[ext_resource type="Script" uid="uid://bopgmufk3wyak" path="res://scenes/ui/shop/shop_info_panel.gd" id="1_shop_info_panel"]
 
-[node name="ShopInfoPanel" type="PanelContainer"]
+[node name="ShopInfoPanel" type="PanelContainer" unique_id=218087410]
 custom_minimum_size = Vector2(240, 0)
 theme_type_variation = &"ShopSubPanel"
 script = ExtResource("1_shop_info_panel")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=83490981]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=823666449]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="HeaderLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2119260710]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "Information"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=470673939]
 layout_mode = 2
 
-[node name="IconRect" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+[node name="IconRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=308971313]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=590134255]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "Select an item"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="CategoryLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="CategoryLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1355283965]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
 horizontal_alignment = 1
 
-[node name="PriceLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="PriceLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1515834219]
 layout_mode = 2
 theme_type_variation = &"PriceLabel"
 horizontal_alignment = 1
 
-[node name="StockLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="StockLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1646643629]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
 horizontal_alignment = 1
 
-[node name="DetailsLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="DetailsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1384068998]
 layout_mode = 2
 size_flags_vertical = 3
 autowrap_mode = 2
 
-[node name="BuyButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="BuyButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=467938501]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 disabled = true

@@ -135,6 +135,10 @@ func _clear_handler(h: UpgradeHandlerComponent) -> void:
 
 
 func _load_mod(mod_name: String) -> TurretUpgradeResource:
+	for tier: String in ["common", "rare", "epic", "legendary"]:
+		var p := "res://data/upgrades/modules/%s/%s.tres" % [tier, mod_name]
+		if ResourceLoader.exists(p):
+			return load(p) as TurretUpgradeResource
 	return load("res://data/upgrades/modules/%s.tres" % mod_name) as TurretUpgradeResource
 
 
