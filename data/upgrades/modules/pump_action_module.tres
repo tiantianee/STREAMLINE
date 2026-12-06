@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://bnjfdufoivccr"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_ndg53"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://dgowdbpxkoyss" path="res://assets/placeholder/pump_module.png" id="2_yan7h"]
 
 [resource]
 script = ExtResource("1_upg")
-id = &"pump_action_module"
-display_name = "Pump Action Module"
-description = "Fire-rate: -80% slower, Damage: +150, Range fixed to 30. Max 1 weapon module. Incompatible with AP/HP Round."
 damage_bonus = 150.0
 interval_multiplier = 1.8
 range_override = 30.0
+id = &"pump_action_module"
+display_name = "Pump Action Module"
+description = "Fire-rate: -80% slower, Damage: +150, Range fixed to 30. Max 1 weapon module. Incompatible with AP/HP Round."
+icon = ExtResource("2_yan7h")
 exclusive_group = &"weapon_core"
 incompatible_ids = Array[StringName]([&"ap_round", &"hp_round"])

@@ -31,7 +31,7 @@
 [ext_resource type="Resource" uid="uid://cdpv6q0suw20t" path="res://data/waves/wave_5.tres" id="22_il3kd"]
 [ext_resource type="Script" uid="uid://ndhbyynuacmr" path="res://scenes/world/grid_aligned_parallax.gd" id="23_gpar"]
 [ext_resource type="Resource" uid="uid://dga7h62iu6c3m" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
-[ext_resource type="PackedScene" uid="uid://buym4eg7qfals" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
+[ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
 [ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="29_2um5e"]
@@ -101,7 +101,7 @@ animations = [{
 [node name="CurrencyComponent" type="Node" parent="Managers" index="0" unique_id=1203091370]
 script = ExtResource("2_bqppj")
 balance = 650.0
-enemy_kill_reward_ratio = 0.67
+enemy_kill_reward_ratio = 0.8
 metadata/_custom_type_script = "uid://cwf6c15blcgg0"
 
 [node name="PowerNetwork" type="Node" parent="Managers" index="1" unique_id=1624879644 node_paths=PackedStringArray("grid_world")]

@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="TurretUpgradeResource" format=3 uid="uid://b5scvsobvlu3s"]
 
-[ext_resource type="Script" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_5yybg"]
+[ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://cawtelvviohm3" path="res://assets/placeholder/rha_plate.png" id="2_0c0qt"]
 
 [resource]
 script = ExtResource("1_upg")
+health_bonus = 500.0
 id = &"rha_plate"
 display_name = "RHA Plate"
 description = "Health: +500"
-health_bonus = 500.0
+icon = ExtResource("2_0c0qt")

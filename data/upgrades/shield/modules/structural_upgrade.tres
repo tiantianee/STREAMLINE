@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://di6ohnbmtcb0h"]
 
-[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_calhx"]
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://bxfw3gbe86a08" path="res://assets/placeholder/better_structure.png" id="2_brqcj"]
 
 [resource]
 script = ExtResource("1_upg")
+health_bonus = 50.0
+bullet_resistance = 0.15
 id = &"structural_upgrade"
 display_name = "Structural Upgrade"
 description = "HP: +50. Grants 15% bullet resistance to the Shield."
-health_bonus = 50.0
-bullet_resistance = 0.15
+icon = ExtResource("2_brqcj")
