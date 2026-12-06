@@ -101,7 +101,7 @@ max_health = 250
 
 [node name="HuntComponent" type="Node" parent="." unique_id=1126802106]
 script = ExtResource("3_hunt")
-speed = 38.0
+speed = 20.0
 stop_distance = 25.0
 strategy = SubResource("Resource_hunt")
 

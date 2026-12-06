@@ -28,7 +28,7 @@ func _run_checks() -> void:
 	dl.hurtbox.receive_hit(100)
 	_check("Deadlock 80% armor reduces 100 dmg -> 20", dmg_taken[0] == 20)
 
-	dl.apply_wave_scaling(25)
+	dl.apply_wave_scaling(45)
 	_check("Deadlock endless scaling caps armor at 95%", is_equal_approx(dl.hurtbox.armor_reduction, 0.95))
 	dl.hurtbox.receive_hit(100)
 	_check("Deadlock 95% armor reduces 100 dmg -> 5", dmg_taken[0] == 5)

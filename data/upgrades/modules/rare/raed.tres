@@ -6,10 +6,10 @@
 
 [resource]
 script = ExtResource("1_upg")
-interval_reduction = -0.15
+interval_reduction = -0.05
 crit_chance_bonus = 0.15
 interval_multiplier = 1.15
 id = &"raed"
 display_name = "RAED"
-description = "Crit-chance: +15%, Fire-rate: +15%"
+description = "Crit-chance: +15%, Fire-rate: +5%"
 icon = ExtResource("2_nfjod")

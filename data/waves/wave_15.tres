@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WaveSpawningResource" format=3 uid="uid://c5r8i3kkx0p5o"]
+[gd_resource type="Resource" script_class="WaveSpawningResource" format=3 uid="uid://cjtt05gw1r74v"]
 
 [ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="1_ws"]
 [ext_resource type="PackedScene" uid="uid://bcashwqvxu78p" path="res://scenes/enemy/enemy_packet.tscn" id="2_packet"]
@@ -10,9 +10,9 @@
 
 [resource]
 script = ExtResource("1_ws")
-total_min = 25
-total_max = 35
-spawn_interval = 0.95
+total_min = 20
+total_max = 28
+spawn_interval = 1.0
 enemy_scenes = Array[PackedScene]([ExtResource("2_packet"), ExtResource("3_jitter"), ExtResource("4_deadlock"), ExtResource("5_race"), ExtResource("6_kernel"), ExtResource("7_zeroday")])
-weights = Array[float]([25.0, 20.0, 8.0, 10.0, 0.0, 0.0])
-actual_counts = Array[int]([0, 0, 2, 2, 0, 0])
+weights = Array[float]([25.0, 20.0, 5.0, 0.0, 0.0, 0.0])
+actual_counts = Array[int]([0, 0, 2, 1, 0, 0])
