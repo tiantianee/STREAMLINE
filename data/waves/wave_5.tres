@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bcashwqvxu78p" path="res://scenes/enemy/enemy_packet.tscn" id="1_3lxon"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="2_mfbys"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="3_23154"]
+[ext_resource type="PackedScene" uid="uid://cw01u450mo027" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="3_23154"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="4_cy3rg"]
+[ext_resource type="PackedScene" uid="uid://c4mgmnies0bfj" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_mfbys"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="5_6dn7x"]
 [ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="6_wcjj4"]
 
@@ -11,6 +12,6 @@
 script = ExtResource("6_wcjj4")
 total_min = 15
 total_max = 20
-enemy_scenes = Array[PackedScene]([ExtResource("1_3lxon"), ExtResource("2_mfbys"), ExtResource("3_23154"), ExtResource("3_23154"), ExtResource("4_cy3rg"), ExtResource("5_6dn7x")])
+enemy_scenes = Array[PackedScene]([ExtResource("1_3lxon"), ExtResource("2_mfbys"), ExtResource("3_23154"), ExtResource("4_mfbys"), ExtResource("4_cy3rg"), ExtResource("5_6dn7x")])
 weights = Array[float]([60.0, 40.0, 0.0, 0.0, 0.0, 0.0])
 metadata/_custom_type_script = "uid://dk2bmg7uhol0w"
