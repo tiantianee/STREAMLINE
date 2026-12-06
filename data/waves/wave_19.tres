@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WaveSpawningResource" format=3 uid="uid://d2lfx0pbvw2wo"]
 
 [ext_resource type="PackedScene" uid="uid://bcashwqvxu78p" path="res://scenes/enemy/enemy_packet.tscn" id="1_04e2v"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_jitter.tscn" id="2_3m1gw"]
+[ext_resource type="PackedScene" uid="uid://bgw1jlyse0wiw" path="res://scenes/enemy/enemy_jitter.tscn" id="2_3m1gw"]
 [ext_resource type="PackedScene" uid="uid://cw01u450mo027" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="3_w2ykv"]
 [ext_resource type="PackedScene" uid="uid://c4mgmnies0bfj" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_b3j71"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_race_condition.tscn" id="5_e8jhj"]
