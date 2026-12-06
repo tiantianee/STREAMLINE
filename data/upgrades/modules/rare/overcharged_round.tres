@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
 [ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="2_base"]
 [ext_resource type="Script" uid="uid://h4myxmldik0v" path="res://core/upgrade/effects/periodic_shot_effect.gd" id="3_fx"]
-[ext_resource type="Texture2D" uid="uid://c6yyn8u8fjvet" path="res://assets/placeholder/rounds.png" id="3_hbrr1"]
+[ext_resource type="Texture2D" uid="uid://cvoqv1tuaqv3l" path="res://assets/placeholder/overcharged_rounds.png" id="3_q6vk3"]
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
@@ -16,4 +16,4 @@ effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"overcharged_round"
 display_name = "Overcharged Round"
 description = "Damage: +5, Fire-rate: +50%. After 5 bullets, the next round deals 1.5x damage."
-icon = ExtResource("3_hbrr1")
+icon = ExtResource("3_q6vk3")

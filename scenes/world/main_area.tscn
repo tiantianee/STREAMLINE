@@ -41,25 +41,36 @@
 [ext_resource type="Resource" uid="uid://omcu1op0kd75" path="res://data/rarities/rarity_epic.tres" id="32_u81kx"]
 [ext_resource type="Resource" uid="uid://dlbgxs14uettp" path="res://data/rarities/rarity_rare.tres" id="33_c1gu1"]
 [ext_resource type="Resource" uid="uid://4t3cjvgw1abm" path="res://data/rarities/rarity_legendary.tres" id="34_7uolo"]
-[ext_resource type="Texture2D" uid="uid://d3ie0nvjcylhj" path="res://assets/texture/back.png" id="40_5e7i3"]
+[ext_resource type="Texture2D" uid="uid://vn4c30i365lf" path="res://assets/texture/ui/outline.png" id="35_u81kx"]
+[ext_resource type="Texture2D" uid="uid://cfnyvi867s8x0" path="res://assets/texture/ui/fill.png" id="36_c1gu1"]
 [ext_resource type="Resource" path="res://data/waves/wave_7.tres" id="40_w7"]
-[ext_resource type="Texture2D" uid="uid://cu8gc2rwhkf0u" path="res://assets/texture/over.png" id="41_henwk"]
 [ext_resource type="Resource" path="res://data/waves/wave_8.tres" id="41_w8"]
-[ext_resource type="Texture2D" uid="uid://c1juswowg5j17" path="res://assets/texture/fill.png" id="42_0nqa7"]
 [ext_resource type="Resource" path="res://data/waves/wave_9.tres" id="42_w9"]
 [ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="43_w10"]
-[ext_resource type="Texture2D" uid="uid://4x2fhmg2ad8" path="res://assets/texture/hphp.png" id="44_0nqa7"]
 [ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="44_w11"]
 [ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="45_w12"]
-[ext_resource type="Texture2D" uid="uid://bt5noji3algtn" path="res://assets/texture/enemy_icon.png" id="46_h1vr3"]
-[ext_resource type="FontFile" uid="uid://cgt70dnbliq24" path="res://resources/theme/NicoClean-Regular.ttf" id="46_il3kd"]
 [ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="46_w13"]
 [ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="47_w14"]
 [ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="48_w15"]
 [ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="49_w16"]
 [ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="50_w17"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cvtvl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvtvl"]
+shader = ExtResource("28_0nqa7")
+shader_parameter/curvature = 0.0190000009025
+shader_parameter/scanline_strength = 0.0
+shader_parameter/scanline_count = 496.530021210175
+shader_parameter/scanline_speed = 0.6850005075375005
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 1.210000009975
+shader_parameter/chroma_offset = 0.7370000350075
+shader_parameter/vignette_strength = 0.24800001178
+shader_parameter/brightness = 1.1470000307325
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.02700000128249999
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1gu1"]
 atlas = ExtResource("25_u81kx")
 region = Rect2(0, 0, 32, 32)
 
@@ -141,6 +152,7 @@ metadata/_custom_type_script = "uid://didl6gsdj1jog"
 [node name="WaveHandler" type="Node" parent="Managers" index="2" unique_id=909794948 node_paths=PackedStringArray("shop_component")]
 script = ExtResource("3_ey2i6")
 shop_component = NodePath("../../HUD/ShopUI")
+debug_target_wave = 10
 metadata/_custom_type_script = "uid://dwwsguvlp2wfp"
 
 [node name="GridWorld" type="Node2D" parent="Managers" index="3" unique_id=389464582]

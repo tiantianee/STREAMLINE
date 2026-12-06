@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_igjg2"]
 [ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
-[ext_resource type="Texture2D" uid="uid://cetbjc7kcvnhc" path="res://assets/texture/shield_plugin.png" id="2_6so1b"]
+[ext_resource type="Texture2D" uid="uid://hkli0mskn0ff" path="res://assets/placeholder/allumina_ceramic.png" id="2_xp4gu"]
 
 [resource]
 script = ExtResource("1_upg")
@@ -10,4 +10,4 @@ health_bonus = 150.0
 id = &"alumina_ceramic"
 display_name = "Alumina Ceramic"
 description = "HP: +150"
-icon = ExtResource("2_6so1b")
+icon = ExtResource("2_xp4gu")

@@ -94,7 +94,7 @@ func _process(delta: float) -> void:
 
 	# Fallback hit detection for Node2D if no Control/CollisionObject trigger is available
 	if not trigger_node and _parent_node is Node2D:
-		var over := _check_node2d_mouse_over()
+		var over := _check_node2d_mouse_over() and not _is_pointer_over_ui()
 		if over and not _is_hovered:
 			_on_hover_entered()
 		elif not over and _is_hovered:
@@ -550,3 +550,11 @@ func _resolve_property_path(root: Object, path: String) -> Variant:
 					val = child
 			cur = val
 	return cur
+	
+	
+func _is_pointer_over_ui() -> bool:
+	var vp := get_viewport()
+	if vp == null:
+		return false
+	var hovered := vp.gui_get_hovered_control()
+	return hovered != null and hovered.is_visible_in_tree()

@@ -38,9 +38,14 @@ extends Control
 @onready var game_over_wave_label: Label = $GameOverPanel/Margin/VBox/WaveReachedLabel
 @onready var restart_button: Button = $GameOverPanel/Margin/VBox/RestartButton
 
+## True after the main core died; locks HUD state changes until the scene restarts.
+var _game_over: bool = false
+
 
 func _ready() -> void:
 	game_over_panel.visible = false
+	# Keep the Game Over panel (and its Restart button) usable while the tree is paused.
+	game_over_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	start_wave_button.pressed.connect(_on_start_wave_pressed)
 	shop_button.pressed.connect(_on_shop_pressed)
 	if upgrade_inventory_button and upgrade_inventory_sidebar:
@@ -118,6 +123,8 @@ func _on_shop_pressed() -> void:
 
 
 func _on_restart_pressed() -> void:
+	# Unpause before reloading, otherwise the new scene starts paused.
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
@@ -127,6 +134,8 @@ func _on_wave_started(wave: int) -> void:
 
 
 func _on_wave_ended(_wave: int) -> void:
+	if _game_over:
+		return
 	if shop_ui and not shop_ui.visible:
 		shop_ui.open_shop()
 
@@ -159,17 +168,21 @@ func _on_core_hp_changed(current: float, maximum: float) -> void:
 
 
 func _on_core_died(is_main: bool, _max_health: int) -> void:
-	if not is_main:
+	if not is_main or _game_over:
 		return
+	_game_over = true
 	var reached := wave_handler.wave if wave_handler else 0
 	game_over_wave_label.text = "Wave Reached: %d" % reached
 	game_over_panel.visible = true
 	start_wave_button.disabled = true
 	shop_button.disabled = true
+	SignalBus.game_paused.emit()
+	# Freeze turrets, enemies, projectiles, spawning, waves and the terminal in one place.
+	get_tree().paused = true
 
 
 func _refresh_state() -> void:
-	if wave_handler == null:
+	if wave_handler == null or _game_over:
 		return
 	var state_name: String = WaveHandler.State.keys()[wave_handler.state]
 	wave_label.text = "Wave: %d" % wave_handler.wave

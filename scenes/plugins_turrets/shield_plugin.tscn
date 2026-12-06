@@ -36,6 +36,7 @@ metadata/_custom_type_script = "uid://dola07fl5w0at"
 radius = 0.0
 
 [node name="ShieldPlugin" type="Node2D" unique_id=934636483 node_paths=PackedStringArray("protection_area", "protection_shape", "upgrade_handler", "socket_mount_component", "sell_component")]
+z_index = 1
 script = ExtResource("1_3fe8t")
 interval = 10.0
 range = 70.0
