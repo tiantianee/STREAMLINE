@@ -42,6 +42,9 @@ var _panel: PanelContainer = null
 var _status_label: Label = null
 ## True while F1 is hiding the UI.
 var _ui_hidden: bool = false
+## Immunity toggles applied to every Core / turret.
+var _core_invincible: bool = false
+var _turrets_invincible: bool = false
 
 
 # Callers: Godot Engine (on node ready).
@@ -286,9 +289,14 @@ func _make_world_tab() -> Control:
 	_add_action_button(list, "End Wave", _end_wave)
 
 	var invincible_check := CheckButton.new()
-	invincible_check.text = "Core Invincible"
+	invincible_check.text = "Cores Invincible"
 	invincible_check.toggled.connect(_set_core_invincible)
 	list.add_child(invincible_check)
+
+	var turret_invincible_check := CheckButton.new()
+	turret_invincible_check.text = "Turrets Invincible"
+	turret_invincible_check.toggled.connect(_set_turrets_invincible)
+	list.add_child(turret_invincible_check)
 
 	var prep_check := CheckButton.new()
 	prep_check.text = "Prep Timer Running"
@@ -364,6 +372,7 @@ func _spawn_tile(entry: Dictionary, world_pos: Vector2) -> Node2D:
 	if terminal_data != null and entity.has_method("setup"):
 		entity.call("setup", terminal_data, randi() | 1)
 
+	_apply_invincibility()
 	_spawned.append(entity)
 	return entity
 
@@ -507,12 +516,48 @@ func _clear_spawned() -> void:
 	_status_label.text = "Cleared %d god spawns." % cleared
 
 
-# Callers: "Core Invincible" check button.
-# Behavior & Mutations: Enables/disables the main core's hurtbox.
+# Callers: "Cores Invincible" check button.
+# Behavior & Mutations: Stores the toggle and enables/disables every Core hurtbox.
 func _set_core_invincible(enabled: bool) -> void:
-	if _main_core and _main_core.hurtbox:
-		_main_core.hurtbox.set_active(not enabled)
-		_status_label.text = "Main core invincible." if enabled else "Main core vulnerable."
+	_core_invincible = enabled
+	_apply_invincibility()
+	_status_label.text = "Cores invincible." if enabled else "Cores vulnerable."
+
+
+# Callers: "Turrets Invincible" check button.
+# Behavior & Mutations: Stores the toggle and enables/disables every turret/shield hurtbox.
+func _set_turrets_invincible(enabled: bool) -> void:
+	_turrets_invincible = enabled
+	_apply_invincibility()
+	_status_label.text = "Turrets invincible." if enabled else "Turrets vulnerable."
+
+
+# Callers: the two immunity toggles and GodMode._spawn_tile.
+# Behavior & Mutations: Sets hurtbox.active on every Core and Plugins under EntityContainer from the toggles.
+func _apply_invincibility() -> void:
+	if _entity_container == null:
+		return
+	for node in _collect_entities(_entity_container):
+		if node is Core:
+			var core := node as Core
+			if core.hurtbox:
+				core.hurtbox.set_active(not _core_invincible)
+		elif node is Plugins:
+			var plugin := node as Plugins
+			if plugin.hurtbox:
+				plugin.hurtbox.set_active(not _turrets_invincible)
+
+
+# Callers: GodMode._apply_invincibility.
+# Behavior & Mutations: Returns every Core and Plugins node under root (recursive); no state mutations.
+func _collect_entities(root: Node) -> Array[Node]:
+	var entities: Array[Node] = []
+	for child in root.get_children():
+		if child is Core or child is Plugins:
+			entities.append(child)
+		if child.get_child_count() > 0:
+			entities.append_array(_collect_entities(child))
+	return entities
 
 
 # Callers: "Prep Timer Running" check button.
