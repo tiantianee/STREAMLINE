@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://twbjxs1blriq" path="res://data/upgrades/turret_upgrade_data.gd" id="1_upg"]
 [ext_resource type="Script" uid="uid://b2agfauf0eb0p" path="res://core/upgrade/upgrade_effect.gd" id="1_yf4r1"]
-[ext_resource type="Texture2D" uid="uid://c6yyn8u8fjvet" path="res://assets/placeholder/rounds.png" id="2_3vn0n"]
+[ext_resource type="Texture2D" uid="uid://brrhnlxa7s3be" path="res://assets/placeholder/calliber_upscale.png" id="2_pg2i3"]
 
 [resource]
 script = ExtResource("1_upg")
@@ -10,4 +10,4 @@ damage_bonus = 10.0
 id = &"caliber_upscale"
 display_name = "Caliber Upscale"
 description = "Damage: +10"
-icon = ExtResource("2_3vn0n")
+icon = ExtResource("2_pg2i3")

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bphse3injacur"]
 
-[ext_resource type="Texture2D" uid="uid://bnagd01n34f1u" path="res://assets/placeholder/swift_upgrade.png" id="1_41cv1"]
+[ext_resource type="Texture2D" uid="uid://cetbjc7kcvnhc" path="res://assets/texture/shield_plugin.png" id="1_41cv1"]
 [ext_resource type="Script" uid="uid://m1tbefrnm8wm" path="res://core/inventory/inventory_item.gd" id="1_ej3ua"]
 [ext_resource type="PackedScene" uid="uid://cesx30sah1k40" path="res://scenes/plugins_turrets/shield_plugin.tscn" id="2_1pri5"]
 

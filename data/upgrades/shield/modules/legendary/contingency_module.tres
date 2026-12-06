@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
 [ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="2_base"]
 [ext_resource type="Script" uid="uid://cbomr68hwq7aw" path="res://core/upgrade/shield_effects/shield_floor_effect.gd" id="3_fx"]
+[ext_resource type="Texture2D" uid="uid://kwp5obt0avdp" path="res://assets/placeholder/contigency_module.png" id="3_wpuka"]
 
 [sub_resource type="Resource" id="Resource_fx"]
 script = ExtResource("3_fx")
@@ -15,4 +16,5 @@ effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"contingency_module"
 display_name = "Contingency Module"
 description = "HP: +500, Shield HP: +275. Prevents Shield HP from dropping below 15 for 10s (60s CD). Incompatible with Healing Tempo."
+icon = ExtResource("3_wpuka")
 incompatible_ids = Array[StringName]([&"healing_tempo"])

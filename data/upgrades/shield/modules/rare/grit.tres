@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
 [ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="2_base"]
+[ext_resource type="Texture2D" uid="uid://cgou3ewvcjqpq" path="res://assets/placeholder/grit.png" id="3_cadw0"]
 [ext_resource type="Script" uid="uid://brejxq44nfp5a" path="res://core/upgrade/shield_effects/out_of_combat_regen_effect.gd" id="3_fx"]
 
 [sub_resource type="Resource" id="Resource_fx"]
@@ -13,3 +14,4 @@ effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"grit"
 display_name = "Grit"
 description = "Self HP regeneration (5 HP/s) when not attacked for 5 seconds."
+icon = ExtResource("3_cadw0")

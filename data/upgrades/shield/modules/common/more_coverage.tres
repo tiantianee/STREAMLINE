@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3]
+[gd_resource type="Resource" script_class="ShieldUpgradeResource" format=3 uid="uid://wjv0cw3geb2q"]
 
-[ext_resource type="Script" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Script" uid="uid://ckowo0d36urx3" path="res://core/upgrade/shield_effect.gd" id="1_scgbr"]
+[ext_resource type="Script" uid="uid://1h680ar0u328" path="res://data/upgrades/shield/shield_upgrade_data.gd" id="1_upg"]
+[ext_resource type="Texture2D" uid="uid://cjxuoe70nythb" path="res://assets/placeholder/more_coverage.png" id="2_6ncij"]
 
 [resource]
 script = ExtResource("1_upg")
+radius = 15.0
+health_bonus = 40.0
 id = &"more_coverage"
 display_name = "More Coverage"
 description = "Range: +15, HP: +40"
-radius = 15.0
-health_bonus = 40.0
+icon = ExtResource("2_6ncij")

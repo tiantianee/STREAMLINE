@@ -19,29 +19,18 @@
 [ext_resource type="Script" uid="uid://lbnjk38j6tjx" path="res://core/wave/spawner_handler.gd" id="14_spawner"]
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="15_core"]
 [ext_resource type="Script" uid="uid://dk2bmg7uhol0w" path="res://data/waves/wave_spawning_resource.gd" id="17_c1gu1"]
-[ext_resource type="Resource" uid="uid://n7qjjaqkindx" path="res://data/waves/wave_1.tres" id="18_7uolo"]
+[ext_resource type="Resource" path="res://data/waves/wave_1.tres" id="18_7uolo"]
 [ext_resource type="Resource" uid="uid://b2lr7snnqyw57" path="res://data/inventory_items/basic_turret_item.tres" id="18_turret_item"]
-[ext_resource type="Resource" uid="uid://cqsekcjq7ru7u" path="res://data/waves/wave_2.tres" id="19_henwk"]
-[ext_resource type="Resource" uid="uid://dyt0rr2l1eel3" path="res://data/inventory_items/wire_item.tres" id="19_wire_item"]
-[ext_resource type="Resource" uid="uid://ba1w253s6deit" path="res://data/waves/wave_3.tres" id="20_0nqa7"]
+[ext_resource type="Resource" path="res://data/waves/wave_2.tres" id="19_henwk"]
+[ext_resource type="Resource" uid="uid://ygcddumsrdeh" path="res://data/inventory_items/wire_item.tres" id="19_wire_item"]
+[ext_resource type="Resource" path="res://data/waves/wave_3.tres" id="20_0nqa7"]
 [ext_resource type="Resource" path="res://data/inventory_items/shield_plugin_item.tres" id="20_shield_item"]
-[ext_resource type="Resource" uid="uid://lq30y81jb6rk" path="res://data/waves/wave_4.tres" id="21_cvtvl"]
+[ext_resource type="Resource" path="res://data/waves/wave_4.tres" id="21_cvtvl"]
 [ext_resource type="Script" uid="uid://bay33vdtv4d0m" path="res://scenes/world/free_cam.gd" id="21_xttrx"]
 [ext_resource type="Texture2D" uid="uid://nx87381hbis8" path="res://assets/texture/world_bg.png" id="22_538hs"]
-[ext_resource type="Resource" uid="uid://cdpv6q0suw20t" path="res://data/waves/wave_5.tres" id="22_il3kd"]
+[ext_resource type="Resource" uid="uid://c14m5kv2f5j8k" path="res://data/waves/wave_5.tres" id="22_il3kd"]
 [ext_resource type="Script" uid="uid://ndhbyynuacmr" path="res://scenes/world/grid_aligned_parallax.gd" id="23_gpar"]
-[ext_resource type="Resource" uid="uid://dga7h62iu6c3m" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
-[ext_resource type="Resource" path="res://data/waves/wave_7.tres" id="40_w7"]
-[ext_resource type="Resource" path="res://data/waves/wave_8.tres" id="41_w8"]
-[ext_resource type="Resource" path="res://data/waves/wave_9.tres" id="42_w9"]
-[ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="43_w10"]
-[ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="44_w11"]
-[ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="45_w12"]
-[ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="46_w13"]
-[ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="47_w14"]
-[ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="48_w15"]
-[ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="49_w16"]
-[ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="50_w17"]
+[ext_resource type="Resource" uid="uid://c1voyega8ta3e" path="res://data/waves/wave_6.tres" id="23_h1vr3"]
 [ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
@@ -55,6 +44,17 @@
 [ext_resource type="Resource" uid="uid://4t3cjvgw1abm" path="res://data/rarities/rarity_legendary.tres" id="34_7uolo"]
 [ext_resource type="Texture2D" uid="uid://vn4c30i365lf" path="res://assets/texture/ui/outline.png" id="35_u81kx"]
 [ext_resource type="Texture2D" uid="uid://cfnyvi867s8x0" path="res://assets/texture/ui/fill.png" id="36_c1gu1"]
+[ext_resource type="Resource" path="res://data/waves/wave_7.tres" id="40_w7"]
+[ext_resource type="Resource" path="res://data/waves/wave_8.tres" id="41_w8"]
+[ext_resource type="Resource" path="res://data/waves/wave_9.tres" id="42_w9"]
+[ext_resource type="Resource" path="res://data/waves/wave_10.tres" id="43_w10"]
+[ext_resource type="Resource" path="res://data/waves/wave_11.tres" id="44_w11"]
+[ext_resource type="Resource" path="res://data/waves/wave_12.tres" id="45_w12"]
+[ext_resource type="Resource" path="res://data/waves/wave_13.tres" id="46_w13"]
+[ext_resource type="Resource" path="res://data/waves/wave_14.tres" id="47_w14"]
+[ext_resource type="Resource" path="res://data/waves/wave_15.tres" id="48_w15"]
+[ext_resource type="Resource" path="res://data/waves/wave_16.tres" id="49_w16"]
+[ext_resource type="Resource" path="res://data/waves/wave_17.tres" id="50_w17"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cvtvl"]
 shader = ExtResource("28_0nqa7")
@@ -68,7 +68,7 @@ shader_parameter/chroma_offset = 0.7370000350075
 shader_parameter/vignette_strength = 0.24800001178
 shader_parameter/brightness = 1.1470000307325
 shader_parameter/flicker = 0.0
-shader_parameter/noise_amount = 0.027000001282499998
+shader_parameter/noise_amount = 0.02700000128249999
 shader_parameter/border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1gu1"]
