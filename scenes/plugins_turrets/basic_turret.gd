@@ -389,6 +389,7 @@ func _shoot() -> void:
 	var bullet_scene := get_active_bullet_scene()
 	if not bullet_scene:
 		return
+	AudioManager.play_sfx(&"bullet", 0.0, randf_range(0.9, 1.1))
 
 	var shot_ctx: ShotContext = null
 	var shot_damage: float = get_damage()

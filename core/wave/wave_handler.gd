@@ -64,6 +64,19 @@ func get_countdown() -> float:
 	return 0.0
 
 
+## Stops the prep countdown (e.g. while an intro menu is open). start_prep() restarts it.
+func pause_prep() -> void:
+	if _countdown_timer and state == State.PREP:
+		_countdown_timer.stop()
+
+
+## Starts (or restarts) the prep countdown from the full prep_duration.
+func start_prep() -> void:
+	if state != State.PREP:
+		return
+	_start_phase_countdown()
+
+
 func reset() -> void:
 	wave = 0
 	if state == State.PREP:
@@ -117,6 +130,7 @@ func _begin_battle() -> void:
 		_countdown_timer.stop()
 	wave += 1
 	_set_state(State.BATTLE)
+	AudioManager.play_sfx(&"danger")
 	SignalBus.wave_started.emit(wave)
 
 

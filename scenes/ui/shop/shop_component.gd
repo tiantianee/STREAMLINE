@@ -180,6 +180,7 @@ func _on_buy_requested(purchasable: PurchasableResource) -> void:
 		build_inventory.add_item(purchasable.item as InventoryItem)
 
 	purchasable.buy()
+	AudioManager.play_sfx(&"buy")
 	_refresh_balance()
 	_update_refresh_button()
 	info_panel.display_item(purchasable, _can_afford(purchasable))

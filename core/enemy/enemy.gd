@@ -39,6 +39,7 @@ func _ready() -> void:
 
 	if _can_take_damage:
 		hurtbox.damaged.connect(health.apply_damage)
+		hurtbox.damaged.connect(_on_hurtbox_damaged)
 		health.died.connect(_on_died)
 
 	if status_effects != null:
@@ -150,6 +151,12 @@ func _on_target_lost() -> void:
 func _on_primary_targetability_changed(is_targetable: bool) -> void:
 	if not is_targetable and _can_hunt:
 		hunt.stop()
+
+
+# Caller: Hurtbox.damaged (enemy hurtbox).
+# Mutates: nothing here; plays the hit SFX with a random pitch.
+func _on_hurtbox_damaged(_amount: int) -> void:
+	AudioManager.play_sfx(&"hit", 0.0, randf_range(0.9, 1.1))
 
 
 ## Caller: HealthComponent.died (enemy.tscn).

@@ -318,6 +318,7 @@ func _finish_drag() -> void:
 		if not occupy_grid_on_drop or _grid_body.occupy_at(target_cell):
 			var target_pos := world.grid_to_world_center(target_cell, _grid_body.cell_x_amount, _grid_body.cell_y_amount)
 			_animate_to(target_pos, snap_duration)
+			AudioManager.play_sfx(&"assign")
 			drag_ended.emit(true)
 			return
 

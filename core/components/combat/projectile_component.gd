@@ -61,4 +61,5 @@ func _fire() -> void:
 		spawn_parent.add_child(proj)
 		proj.global_position = global_position
 		proj.launch(dir, projectile_speed, damage)
+	AudioManager.play_sfx(&"laser", 0.0, randf_range(0.9, 1.1))
 	fired.emit()

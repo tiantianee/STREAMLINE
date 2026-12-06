@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c4mgmnies0bfj" path="res://scenes/enemy/enemy_deadlock.tscn" id="4_deadlock"]
 [ext_resource type="PackedScene" uid="uid://dwpj24tc84yao" path="res://scenes/enemy/enemy_race_condition.tscn" id="5_race"]
 [ext_resource type="PackedScene" uid="uid://cw01u450mo027" path="res://scenes/enemy/enemy_kernel_panic.tscn" id="6_kernel"]
-[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_zero_day.tscn" id="7_zeroday"]
+[ext_resource type="PackedScene" uid="uid://dwhcskx1o58sh" path="res://scenes/enemy/enemy_zero_day.tscn" id="7_zeroday"]
 
 [resource]
 script = ExtResource("1_ws")

@@ -59,6 +59,7 @@ func try_add_upgrade(upgrade: TurretUpgradeResource) -> bool:
 	_slot_states.append(slot_state)
 	_apply_aura_for_upgrade(upgrade, slot_state, true)
 	_emit_changes()
+	AudioManager.play_sfx(&"upgrade")
 	return true
 
 

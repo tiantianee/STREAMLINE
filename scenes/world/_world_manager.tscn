@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://ca0124q5rvhnw" path="res://scenes/world/main_area.tscn" id="2_l1n13"]
 [ext_resource type="Shader" uid="uid://dnnetqte58dv7" path="res://resources/shaders/crt.gdshader" id="3_dvvda"]
 [ext_resource type="Texture2D" uid="uid://dv06cv50e1und" path="res://assets/texture/logo.png" id="4_t551i"]
+[ext_resource type="Shader" uid="uid://c6yj3kyr8sv8d" path="res://resources/shaders/curtain.gdshader" id="5_curtain"]
+[ext_resource type="Script" path="res://core/components/ui_sound_component.gd" id="6_ui_sound"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t551i"]
 shader = ExtResource("3_dvvda")
@@ -20,10 +22,205 @@ shader_parameter/flicker = 0.0050000002375
 shader_parameter/noise_amount = 0.02700000128249999
 shader_parameter/border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_llbxh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../../../Stage/HUD/Main/LeftTop:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -240)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../../../Stage/HUD/Main/Bottom:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 240)]
+}
+
+[sub_resource type="Animation" id="Animation_0o3qw"]
+resource_name = "UI_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../../Stage/HUD/Main/LeftTop:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.17677672, 3.0314333),
+"update": 0,
+"values": [Vector2(0, -240), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../../Stage/HUD/Main/Bottom:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.17677672, 3.0314333),
+"update": 0,
+"values": [Vector2(0, 240), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ne6k4"]
+resource_name = "UI_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../../Stage/HUD/Main/LeftTop:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -240)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../../Stage/HUD/Main/Bottom:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 240)]
+}
+
+[sub_resource type="Animation" id="Animation_nlpue"]
+resource_name = "in"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_et6et"]
+resource_name = "title_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0o3qw"]
+_data = {
+&"RESET": SubResource("Animation_llbxh"),
+&"UI_in": SubResource("Animation_0o3qw"),
+&"UI_not_start": SubResource("Animation_ne6k4"),
+&"in": SubResource("Animation_nlpue"),
+&"title_out": SubResource("Animation_et6et")
+}
+
+[sub_resource type="Shader" id="Shader_t551i"]
+code = "shader_type canvas_item;
+
+// Color the sprite shifts toward at the peak of the blink
+uniform vec4 blink_color : source_color = vec4(1.0, 0.2, 0.2, 1.0);
+
+// Blinks per second (lower = slower)
+uniform float blink_speed : hint_range(0.05, 5.0) = 0.5;
+
+// Alpha at the peak of the blink (0 = fully invisible, 1 = no fade)
+uniform float min_alpha : hint_range(0.0, 1.0) = 0.25;
+
+// How strongly the color shifts (0 = none, 1 = full blink_color)
+uniform float color_strength : hint_range(0.0, 1.0) = 1.0;
+
+void fragment() {
+    // Keeps the node's own modulate / vertex color
+    vec4 base = texture(TEXTURE, UV) * COLOR;
+
+    // 0 -> 1 -> 0 over one cycle, with smooth easing at both ends
+    float t = 0.5 - 0.5 * cos(TIME * blink_speed * TAU);
+    t = smoothstep(0.0, 1.0, t);
+
+    // Gradually shift color, then return to the original
+    vec3 rgb = mix(base.rgb, blink_color.rgb, t * color_strength);
+
+    // Gradually fade (the \"blink\"), then return to full opacity
+    float alpha = base.a * mix(1.0, min_alpha, t);
+
+    COLOR = vec4(rgb, alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_llbxh"]
+shader = SubResource("Shader_t551i")
+shader_parameter/blink_color = Color(0.07559583, 0.66276, 0.41899878, 1)
+shader_parameter/blink_speed = 0.5
+shader_parameter/min_alpha = 0.0
+shader_parameter/color_strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_curtain"]
+shader = ExtResource("5_curtain")
+shader_parameter/progress = 0.0
+shader_parameter/edge_softness = 0.0
+
 [node name="WorldManager" type="Node" unique_id=1882383361]
 script = ExtResource("1_xl4ca")
 
 [node name="Stage" parent="." unique_id=612228410 instance=ExtResource("2_l1n13")]
+
+[node name="LeftTop" parent="Stage/HUD/Main" parent_id_path=PackedInt32Array(612228410, 604668453) index="0" unique_id=2134364326]
+offset_transform_position = Vector2(0, -240)
+
+[node name="Bottom" parent="Stage/HUD/Main" parent_id_path=PackedInt32Array(612228410, 604668453) index="1" unique_id=1282461426]
+offset_transform_position = Vector2(0, 240)
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=69373781]
 layer = 3
@@ -38,9 +235,9 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1076642120]
+layer = 4
 
 [node name="Control" type="Control" parent="UI" unique_id=1779831059]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +246,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="UI/Control" unique_id=481610751]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Control" unique_id=233098165]
+root_node = NodePath("../Menu/Press")
+libraries/ = SubResource("AnimationLibrary_0o3qw")
+autoplay = &"in"
+
+[node name="Menu" type="Control" parent="UI/Control" unique_id=1850519394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/Control/Menu" unique_id=481610751]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -57,10 +267,45 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -537.9999
-offset_top = -253.99998
-offset_right = -319.9999
-offset_bottom = -213.99998
+offset_top = -321.0
+offset_right = -319.99988
+offset_bottom = -281.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(5, 5)
+mouse_filter = 2
 texture = ExtResource("4_t551i")
+
+[node name="Press" type="Label" parent="UI/Control/Menu" unique_id=1056784320]
+material = SubResource("ShaderMaterial_llbxh")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -126.0
+offset_right = 220.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 24
+text = "PRESS ANYWHERE TO START"
+horizontal_alignment = 1
+
+[node name="Curtain" type="ColorRect" parent="UI" unique_id=366613962]
+material = SubResource("ShaderMaterial_curtain")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UISoundComponent" type="Node" parent="."]
+script = ExtResource("6_ui_sound")
+
+[editable path="Stage"]

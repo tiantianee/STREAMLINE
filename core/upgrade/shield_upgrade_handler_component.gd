@@ -52,6 +52,7 @@ func try_add_upgrade(upgrade: ShieldUpgradeResource) -> bool:
 	equipped.append(upgrade)
 	_slot_states.append({})
 	_emit_changes()
+	AudioManager.play_sfx(&"upgrade")
 	return true
 
 

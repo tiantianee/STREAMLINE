@@ -21,6 +21,8 @@ config/icon="uid://bmxatpke83l50"
 
 SceneManager="*uid://j20v4cg7v8m1"
 SignalBus="*res://_global/signal_bus.gd"
+Utils="*uid://b8er3g5m4dx8f"
+AudioManager="*uid://dsa6nado6xd5r"
 
 [display]
 
