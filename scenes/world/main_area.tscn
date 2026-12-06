@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://b5qx6g2tbuu88" path="res://scenes/ui/upgrade/upgrade_inventory_sidebar.tscn" id="24_r7o8q"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade/upgrade_slot.tscn" id="25_538hs"]
 [ext_resource type="Texture2D" uid="uid://dyfy64qppn0qi" path="res://assets/texture/ohm-coin.png" id="25_u81kx"]
+[ext_resource type="Shader" uid="uid://dnnetqte58dv7" path="res://resources/shaders/crt.gdshader" id="28_0nqa7"]
 [ext_resource type="Script" uid="uid://cdohmc6yibqqg" path="res://data/rarities/rarity_resource.gd" id="29_2um5e"]
 [ext_resource type="Resource" uid="uid://dbf8p24h7qpuv" path="res://data/rarities/rarity_common.tres" id="30_r7o8q"]
 [ext_resource type="Resource" uid="uid://cnneeurpvv7jr" path="res://data/rarities/rarity_uncommon.tres" id="31_4spcr"]
@@ -43,6 +44,21 @@
 [ext_resource type="Resource" uid="uid://4t3cjvgw1abm" path="res://data/rarities/rarity_legendary.tres" id="34_7uolo"]
 [ext_resource type="Texture2D" uid="uid://vn4c30i365lf" path="res://assets/texture/ui/outline.png" id="35_u81kx"]
 [ext_resource type="Texture2D" uid="uid://cfnyvi867s8x0" path="res://assets/texture/ui/fill.png" id="36_c1gu1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvtvl"]
+shader = ExtResource("28_0nqa7")
+shader_parameter/curvature = 0.0190000009025
+shader_parameter/scanline_strength = 0.0
+shader_parameter/scanline_count = 496.530021210175
+shader_parameter/scanline_speed = 0.6850005075375005
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 1.210000009975
+shader_parameter/chroma_offset = 0.7370000350075
+shader_parameter/vignette_strength = 0.24800001178
+shader_parameter/brightness = 1.1470000307325
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.027000001282499998
+shader_parameter/border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1gu1"]
 atlas = ExtResource("25_u81kx")
@@ -184,7 +200,19 @@ texture = ExtResource("22_538hs")
 region_enabled = true
 region_rect = Rect2(0, 0, 2048, 2048)
 
-[node name="HUD" type="CanvasLayer" parent="." index="8" unique_id=1559917157]
+[node name="Shaders" type="CanvasLayer" parent="." index="8" unique_id=1290109979]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="Shaders" index="0" unique_id=1664220497]
+material = SubResource("ShaderMaterial_cvtvl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="CanvasLayer" parent="." index="9" unique_id=1559917157]
 
 [node name="UpgradeInventorySidebar" parent="HUD" index="0" unique_id=451084920 node_paths=PackedStringArray("inventory", "shop") instance=ExtResource("24_r7o8q")]
 inventory = NodePath("../../Managers/UpgradeInventory")

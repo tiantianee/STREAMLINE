@@ -65,6 +65,7 @@ animations = [{
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
+facing_offset = 1.5707964
 health = NodePath("HealthComponent")
 hunt = NodePath("HuntComponent")
 targeting = NodePath("TargetingComponent")

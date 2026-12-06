@@ -18,6 +18,14 @@ signal died(enemy: Enemy)
 @export_group("Initial Goal")
 @export var primary_target: TargetableComponent
 
+@export_group("Visuals")
+## Node rotated to face the movement direction; falls back to the first visual child when empty.
+@export var visual: Node2D
+## Extra rotation so the art points along +X at zero rotation (e.g. PI / 2 for up-facing art).
+@export var facing_offset: float = 0.0
+## If true, the visual turns toward the current movement direction.
+@export var face_movement: bool = true
+
 var _can_take_damage: bool = false
 var _can_hunt: bool = false
 var _can_target: bool = false
@@ -25,6 +33,8 @@ var _can_shoot: bool = false
 
 
 func _ready() -> void:
+	if visual == null:
+		visual = _find_visual()
 	_validate_wiring()
 
 	if _can_take_damage:
@@ -47,6 +57,28 @@ func _ready() -> void:
 
 	if primary_target != null:
 		set_primary_target(primary_target)
+
+
+# Callers: Godot Engine (every frame).
+# Behavior & Mutations: Rotates the visual to point along the current velocity so enemies face where they move.
+func _process(_delta: float) -> void:
+	if not face_movement or visual == null or not is_instance_valid(visual):
+		return
+	if velocity.length_squared() <= 0.01:
+		return
+	visual.rotation = velocity.angle() + facing_offset
+
+
+# Callers: Enemy._ready (core/enemy/enemy.gd).
+# Behavior & Mutations: Resolves the node to rotate - the "Visual" child if present, else the first sprite or polygon child; no state mutations.
+func _find_visual() -> Node2D:
+	var named := get_node_or_null("Visual") as Node2D
+	if named:
+		return named
+	for child in get_children():
+		if child is Sprite2D or child is AnimatedSprite2D or child is Polygon2D:
+			return child as Node2D
+	return null
 
 
 func set_primary_target(target: TargetableComponent) -> void:

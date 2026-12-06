@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bjmdwfe3mlc2" path="res://core/components/combat/hurtbox.gd" id="10_hurtbox"]
 [ext_resource type="Script" uid="uid://cb2xpjwlhx62" path="res://core/components/combat/targetable_component.gd" id="11_targetable"]
 [ext_resource type="Script" uid="uid://jpxi1dywahik" path="res://core/components/combat/status_effect_component.gd" id="12_status"]
+[ext_resource type="Texture2D" uid="uid://d1nwijqcg8ks7" path="res://assets/texture/Deadlock_sprite.png" id="13_f2n31"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -31,10 +32,103 @@ radius = 70.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
 radius = 16.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1limg"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcfg8"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cae2m"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62y07"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs5f0"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_727a5"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcwik"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wm67"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqrmy"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tet8w"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23atc"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3k86"]
+atlas = ExtResource("13_f2n31")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5h11f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1limg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcfg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cae2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62y07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs5f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_727a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcwik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wm67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqrmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tet8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23atc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3k86")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="EnemyDeadlock" type="CharacterBody2D" unique_id=1667825812 node_paths=PackedStringArray("health", "hunt", "targeting", "projectile", "hurtbox", "detection_area", "status_effects", "targetable")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_enemy")
+facing_offset = 1.5707964
 health = NodePath("HealthComponent")
 hunt = NodePath("HuntComponent")
 targeting = NodePath("TargetingComponent")
@@ -46,10 +140,6 @@ targetable = NodePath("TargetableComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502612366]
 shape = SubResource("CircleShape2D_body")
-
-[node name="Visual" type="Polygon2D" parent="." unique_id=1510059178]
-color = Color(0.55, 0.62, 0.72, 1)
-polygon = PackedVector2Array(-14, -8, -7, -14, 7, -14, 14, -8, 14, 8, 7, 14, -7, 14, -14, 8)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2059007401]
 script = ExtResource("2_health")
@@ -101,3 +191,8 @@ shape = SubResource("CircleShape2D_hurtbox")
 
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=697948876]
 script = ExtResource("12_status")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=463507959]
+sprite_frames = SubResource("SpriteFrames_5h11f")
+autoplay = "default"
+frame_progress = 0.7123596
