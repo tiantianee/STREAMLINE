@@ -14,7 +14,6 @@ class_name Core extends Node2D
 @onready var health: Health = $Health
 @onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
 @onready var targetable: TargetableComponent = $TargetableComponent if has_node("TargetableComponent") else null
-@onready var penalty_label: Label = $PenaltyLabel if has_node("PenaltyLabel") else null
 
 var _is_dead: bool = false
 var _last_hp: float = 0.0
@@ -41,8 +40,6 @@ func _ready() -> void:
 		add_to_group("main_core")
 		SignalBus.wave_ended.connect(_on_wave_ended)
 		SignalBus.core_died.connect(_on_core_died)
-	else:
-		_update_penalty_label()
 
 
 func _exit_tree() -> void:
@@ -55,21 +52,6 @@ func _exit_tree() -> void:
 func set_mini_health(max_health_value: int) -> void:
 	if health:
 		health.setup(float(max_health_value))
-	_update_penalty_label()
-
-
-func _update_penalty_label() -> void:
-	if is_main:
-		if penalty_label:
-			penalty_label.visible = false
-		return
-	if not penalty_label:
-		penalty_label = Label.new()
-		penalty_label.name = "PenaltyLabel"
-		add_child(penalty_label)
-	var max_hp_int: int = int(roundf(health.max_hp)) if health else 0
-	penalty_label.text = "-%d" % max_hp_int
-	penalty_label.visible = true
 
 
 func _on_wave_ended(wave: int) -> void:

@@ -178,10 +178,10 @@ func _update_energy_drop() -> void:
 			pn.request_recompute()
 
 
+# Callers: EnergyComponent.charge_changed (core/components/energy_component.gd).
+# Behavior & Mutations: Forwards powered state to child Socket nodes (unplaced/placed darkening is handled by EnergyComponent).
 func _on_charge_changed(new_charge: int) -> void:
 	var is_powered := new_charge > 0
-	if visual:
-		visual.modulate = Color.WHITE if is_powered else Color(0.8, 0.8, 0.8, 1.0)
 	if sockets_container:
 		for child in sockets_container.get_children():
 			if child is Socket:

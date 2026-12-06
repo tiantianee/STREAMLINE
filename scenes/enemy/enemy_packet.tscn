@@ -143,11 +143,13 @@ shape = SubResource("CircleShape2D_hurtbox")
 [node name="StatusEffectComponent" type="Node" parent="." unique_id=130102667]
 script = ExtResource("12_status")
 
-[node name="HealthIndicator" type="Label" parent="." unique_id=2142089352 node_paths=PackedStringArray("health_component")]
-offset_left = -20.0
-offset_top = -29.0
-offset_right = 20.0
-offset_bottom = -13.0
+[node name="HealthIndicator" type="TextureProgressBar" parent="." unique_id=2142089352 node_paths=PackedStringArray("health_component")]
+offset_left = -32.0
+offset_top = -37.0
+offset_right = 32.0
+offset_bottom = -5.0
+mouse_filter = 2
+z_index = 10
 script = ExtResource("13_ylwor")
 health_component = NodePath("../HealthComponent")
 hide_when_full = true

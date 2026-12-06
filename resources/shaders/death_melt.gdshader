@@ -1,10 +1,10 @@
 shader_type canvas_item;
-// Pixel melt used for the death transition; progress is animated by MainHUD.
+// Melts the death viewport texture away on the game over screen.
 
-// 0 = fully covered, 1 = fully melted away.
-uniform float progress: hint_range(0.0, 1.0) = 1.0;
+// 0 = untouched, 1 = fully melted away.
+uniform float progress: hint_range(0.0, 1.0) = 0.0;
 // How jagged the melting edge is.
-uniform float meltiness: hint_range(0.0, 16.0) = 1.0;
+uniform float meltiness: hint_range(0.0, 16.0) = 16.0;
 // Number of vertical melt bands.
 uniform float bands: hint_range(1.0, 256.0) = 64.0;
 
@@ -21,7 +21,7 @@ void fragment() {
 	// Jagged edges for each band on the x-axis.
 	uv.y -= progress * meltiness * psuedo_rand(UV.x - mod(UV.x, 1.0 / bands));
 
-	COLOR = texture(TEXTURE, uv) * COLOR;
+	COLOR = texture(TEXTURE, uv);
 
 	// "Delete" pixels out of range.
 	if (uv.y <= 0.0) {

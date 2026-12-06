@@ -22,7 +22,6 @@ var _power_network: PowerNetwork = null
 func _ready() -> void:
 	if energy:
 		energy.connection_mask = EnergyComponent.DIR_LEFT | EnergyComponent.DIR_RIGHT
-		energy.charge_changed.connect(_on_charge_changed)
 	if anim_sprite:
 		anim_sprite.animation_finished.connect(_on_animation_finished)
 	if grid_body:
@@ -33,7 +32,6 @@ func _ready() -> void:
 	_resolve_world_refs()
 	_update_facing(false)
 	_apply_phase_animation()
-	_update_charge_visual()
 
 
 # Callers: Godot Engine (when node exits scene tree).
@@ -55,12 +53,6 @@ func start_interaction() -> void:
 		var pn := get_tree().get_first_node_in_group("power_network") as PowerNetwork
 		if pn:
 			pn.request_recompute()
-
-
-# Callers: EnergyComponent.charge_changed (core/components/energy_component.gd).
-# Behavior & Mutations: Updates powered/unpowered modulate on anim_sprite when received charge changes.
-func _on_charge_changed(_new_charge: int) -> void:
-	_update_charge_visual()
 
 
 # Callers: AnimatedSprite2D.animation_finished (scenes/player/lever.tscn).
@@ -249,11 +241,3 @@ func _apply_phase_animation() -> void:
 	var target_anim := anim_on if energy.conducts else anim_off
 	if anim_sprite.sprite_frames.has_animation(target_anim):
 		anim_sprite.play(target_anim)
-
-
-# Callers: Lever._ready, Lever._on_charge_changed (core/terminal/lever.gd).
-# Behavior & Mutations: Modulates anim_sprite to indicate powered vs unpowered state.
-func _update_charge_visual() -> void:
-	if not anim_sprite or not energy:
-		return
-	anim_sprite.modulate = Color.WHITE if energy.charge > 0 else Color(0.55, 0.55, 0.6, 1.0)

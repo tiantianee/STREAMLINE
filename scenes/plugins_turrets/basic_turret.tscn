@@ -109,11 +109,13 @@ metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2063743005]
 shape = SubResource("RectangleShape2D_mti6b")
 
-[node name="HealthIndicator" type="Label" parent="." unique_id=1016178735 node_paths=PackedStringArray("health_component")]
-offset_left = -20.0
-offset_top = -34.0
-offset_right = 20.0
-offset_bottom = -18.0
+[node name="HealthIndicator" type="TextureProgressBar" parent="." unique_id=1016178735 node_paths=PackedStringArray("health_component")]
+offset_left = -32.0
+offset_top = -42.0
+offset_right = 32.0
+offset_bottom = -10.0
+mouse_filter = 2
+z_index = 10
 script = ExtResource("15_2n1tb")
 health_component = NodePath("../Health")
 hide_when_full = true

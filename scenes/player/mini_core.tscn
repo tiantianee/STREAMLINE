@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dgokkoqx5qyfx" path="res://scenes/player/core.tscn" id="1_core"]
 [ext_resource type="Texture2D" uid="uid://bpg0qhsplttjo" path="res://assets/texture/mini_core.png" id="2_yy0hr"]
+[ext_resource type="Script" uid="uid://b5nqsjrkjunwm" path="res://scenes/ui/health/health_indicator.gd" id="3_hlthind"]
+[ext_resource type="Texture2D" path="res://assets/texture/minicore_hp.png" id="4_minihp"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u6rxn"]
 animations = [{
@@ -34,10 +36,13 @@ frame_progress = 0.0
 sprite_frames = null
 frame_progress = 0.0
 
-[node name="PenaltyLabel" type="Label" parent="." index="7" unique_id=2008918862]
-offset_left = -20.0
-offset_top = -32.0
-offset_right = 20.0
-offset_bottom = -12.0
-text = "-10"
-horizontal_alignment = 1
+[node name="HealthIndicator" type="TextureProgressBar" parent="." index="7" unique_id=2008918862 node_paths=PackedStringArray("health_component")]
+offset_left = -32.0
+offset_top = -56.0
+offset_right = 32.0
+offset_bottom = -24.0
+mouse_filter = 2
+z_index = 10
+script = ExtResource("3_hlthind")
+health_component = NodePath("../Health")
+fill_texture = ExtResource("4_minihp")

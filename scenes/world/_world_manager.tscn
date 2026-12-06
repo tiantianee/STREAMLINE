@@ -7,7 +7,6 @@
 [ext_resource type="Shader" uid="uid://c6yj3kyr8sv8d" path="res://resources/shaders/curtain.gdshader" id="5_curtain"]
 [ext_resource type="Script" uid="uid://ct80psmdvg8dd" path="res://core/components/ui_sound_component.gd" id="6_ui_sound"]
 [ext_resource type="Script" uid="uid://btph0xihl7jbp" path="res://core/components/damage_flash_component.gd" id="7_damage_flash"]
-[ext_resource type="Shader" path="res://resources/shaders/death_melt.gdshader" id="8_death_melt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t551i"]
 shader = ExtResource("3_dvvda")
@@ -213,13 +212,7 @@ shader = ExtResource("5_curtain")
 shader_parameter/progress = 0.0
 shader_parameter/edge_softness = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_death"]
-shader = ExtResource("8_death_melt")
-shader_parameter/progress = 1.0
-shader_parameter/meltiness = 1.0
-shader_parameter/bands = 64.0
-
-[node name="WorldManager" type="Node" unique_id=1882383361]
+[node name="WorldManager" type="Node" unique_id=1882383361 groups=["world_manager"]]
 script = ExtResource("1_xl4ca")
 
 [node name="Stage" parent="." unique_id=612228410 instance=ExtResource("2_l1n13")]
@@ -322,18 +315,10 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="DeathMelt" type="ColorRect" parent="UI" groups=["death_overlay"]]
-visible = false
-material = SubResource("ShaderMaterial_death")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
 [node name="UISoundComponent" type="Node" parent="." unique_id=1119731419]
 script = ExtResource("6_ui_sound")
+
+[node name="DeathViewport" type="SubViewport" parent="." unique_id=1547389216]
+render_target_update_mode = 0
 
 [editable path="Stage"]

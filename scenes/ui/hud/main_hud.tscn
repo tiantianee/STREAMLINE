@@ -63,6 +63,16 @@ text = "Start Wave"
 [node name="Overlay" type="CanvasLayer" parent="."]
 layer = 10
 
+[node name="GameOverBackdrop" type="ColorRect" parent="Overlay" unique_id=1947283651]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="GameOverPanel" type="PanelContainer" parent="Overlay" unique_id=279276600]
 visible = false
 layout_mode = 1

@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 	if not visible:
 		return
 	# Target was destroyed (e.g. killed by an enemy) while the panel was open.
-	if target != null and not is_instance_valid(target):
+	if not _has_valid_target():
 		close_panel()
 		return
 	if fit_to_content:
@@ -106,6 +106,20 @@ func close_panel() -> void:
 	target = null
 	if SignalBus.has_signal("upgrade_panel_toggled"):
 		SignalBus.upgrade_panel_toggled.emit(false, null)
+
+
+## Caller: any function that reads target.
+## Mutates: target (cleared when the bound object was freed). Returns the target, or null when missing/freed.
+func _get_valid_target() -> Node:
+	if target != null and not is_instance_valid(target):
+		target = null
+	return target
+
+
+## Caller: functions that only need to know whether a live target is bound.
+## Mutates: target (cleared when the bound object was freed).
+func _has_valid_target() -> bool:
+	return _get_valid_target() != null
 
 
 ## Binds this panel to an upgradable target (e.g., BasicTurret) and shows it.
@@ -174,7 +188,8 @@ func _rebuild_equipment_slots() -> void:
 ## Caller: bind_target(), _ready(), _on_target_upgrades_changed() (upgrade_panel.gd).
 ## Mutates: title_label.text, damage_label.text, reload_label.text.
 func _refresh_stats() -> void:
-	if target == null:
+	var t := _get_valid_target()
+	if t == null:
 		title_label.text = "No Target"
 		damage_label.text = "Damage: -"
 		reload_label.text = "Reload Speed: -"
@@ -182,26 +197,29 @@ func _refresh_stats() -> void:
 			range_label.text = "Range: -"
 		return
 
-	title_label.text = target.name
-	if target is ShieldPlugin:
-		var shield := target as ShieldPlugin
+	title_label.text = t.name
+	if t is ShieldPlugin:
+		var shield := t as ShieldPlugin
 		damage_label.text = "Shield: %.1f" % shield.get_shield_protection()
 		reload_label.text = "Recharge: %.2fs" % shield.get_interval()
 		if range_label:
 			range_label.text = "Range: %.0f" % shield.get_range()
 		return
 
-	if target.has_method("get_damage"):
-		damage_label.text = "Damage: %.1f" % target.get_damage()
-	if target.has_method("get_interval"):
-		reload_label.text = "Reload Speed: %.2fs" % target.get_interval()
-	if range_label and target.has_method("get_range"):
-		range_label.text = "Range: %.0f" % target.get_range()
+	if t.has_method("get_damage"):
+		damage_label.text = "Damage: %.1f" % t.get_damage()
+	if t.has_method("get_interval"):
+		reload_label.text = "Reload Speed: %.2fs" % t.get_interval()
+	if range_label and t.has_method("get_range"):
+		range_label.text = "Range: %.0f" % t.get_range()
 
 
 ## Syncs the middle equipment slot squares and EX slot with the target's upgrades.
 func _refresh_equipment_slots() -> void:
 	if slots_container == null:
+		return
+	var t := _get_valid_target()
+	if t == null:
 		return
 	var target_max := _resolve_target_max_slots()
 	if target_max != max_slots:
@@ -209,10 +227,10 @@ func _refresh_equipment_slots() -> void:
 		_rebuild_equipment_slots()
 
 	if _ex_slot != null:
-		var ex_item: SlotUpgradeResource = target.get_ex_upgrade() if (target != null and target.has_method("get_ex_upgrade")) else null
+		var ex_item: SlotUpgradeResource = t.get_ex_upgrade() if t.has_method("get_ex_upgrade") else null
 		_ex_slot.set_upgrade(ex_item, -1)
 
-	var raw_upgrades = target.get("upgrades") if target else null
+	var raw_upgrades = t.get("upgrades")
 	var equipped: Array = raw_upgrades if raw_upgrades is Array else []
 	var eq_idx := 0
 	for child in slots_container.get_children():
@@ -253,9 +271,10 @@ func _is_compatible_with_target(upgrade: PluginUpgradeResource) -> bool:
 		return false
 	if upgrade is SlotUpgradeResource:
 		return true
-	if target is ShieldPlugin:
+	var t := _get_valid_target()
+	if t is ShieldPlugin:
 		return upgrade is ShieldUpgradeResource
-	if target is BasicTurret:
+	if t is BasicTurret:
 		return upgrade is TurretUpgradeResource
 	return true
 ## Caller: bind_target(), _ready(), _on_target_upgrades_changed() (upgrade_panel.gd).
@@ -279,12 +298,13 @@ func _refresh_sell() -> void:
 ## Caller: _refresh_sell() and _on_sell_pressed() (upgrade_panel.gd).
 ## Mutates: nothing. Returns the bound target's SellComponent, or null when it has none.
 func _get_sell_component() -> SellComponent:
-	if target == null or not is_instance_valid(target):
+	var t := _get_valid_target()
+	if t == null:
 		return null
-	var from_target = target.get("sell_component")
+	var from_target = t.get("sell_component")
 	if from_target is SellComponent:
 		return from_target
-	return target.get_node_or_null("SellComponent") as SellComponent
+	return t.get_node_or_null("SellComponent") as SellComponent
 
 
 ## Caller: sell_button.pressed (upgrade_panel.tscn).
@@ -311,7 +331,7 @@ func _on_target_upgrades_changed(changed_target: Node) -> void:
 
 
 func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not _has_valid_target() or upgrade == null:
 		return
 	if target.has_method("remove_upgrade_at"):
 		target.remove_upgrade_at(slot_index)
@@ -320,7 +340,7 @@ func _on_equipment_slot_clicked(slot_index: int, upgrade: Resource) -> void:
 
 
 func _on_ex_slot_clicked(_slot_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not _has_valid_target() or upgrade == null:
 		return
 	if target.has_method("remove_ex_upgrade"):
 		var returned: Array = target.remove_ex_upgrade()
@@ -331,7 +351,7 @@ func _on_ex_slot_clicked(_slot_index: int, upgrade: Resource) -> void:
 
 
 func _on_ex_slot_dropped(_slot_index: int, upgrade: Resource, source_type: String, source_index: int) -> void:
-	if target == null or source_type != "inventory" or not (upgrade is SlotUpgradeResource):
+	if not _has_valid_target() or source_type != "inventory" or not (upgrade is SlotUpgradeResource):
 		return
 	if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
 		if inventory:
@@ -339,7 +359,7 @@ func _on_ex_slot_dropped(_slot_index: int, upgrade: Resource, source_type: Strin
 
 
 func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
-	if target == null or upgrade == null:
+	if not _has_valid_target() or upgrade == null:
 		return
 	if upgrade is SlotUpgradeResource:
 		if target.has_method("equip_ex_upgrade") and target.equip_ex_upgrade(upgrade as SlotUpgradeResource):
@@ -361,7 +381,7 @@ func _on_inventory_slot_clicked(inv_index: int, upgrade: Resource) -> void:
 
 func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_type: String, source_index: int) -> void:
 	# Only accept drops coming from the inventory list. EX upgrades go in the EX slot.
-	if target == null or source_type != "inventory" or upgrade is SlotUpgradeResource:
+	if not _has_valid_target() or source_type != "inventory" or upgrade is SlotUpgradeResource:
 		return
 	if not _target_accepts(upgrade):
 		return
@@ -377,15 +397,17 @@ func _on_equipment_slot_dropped(_target_slot: int, upgrade: Resource, source_typ
 
 
 func _resolve_target_max_slots() -> int:
-	if target == null:
+	var t := _get_valid_target()
+	if t == null:
 		return default_max_slots
-	if target.has_method("get_max_slots"):
-		return int(target.get_max_slots())
-	var target_slots = target.get("max_slots")
+	if t.has_method("get_max_slots"):
+		return int(t.get_max_slots())
+	var target_slots = t.get("max_slots")
 	return target_slots if target_slots is int else default_max_slots
 ## Caller: _on_inventory_slot_clicked(), _on_equipment_slot_dropped() (upgrade_panel.gd).
 ## Mutates: nothing. Prevents feeding a shield module to a turret (and vice versa).
 func _target_accepts(upgrade: Resource) -> bool:
-	if target is ShieldPlugin:
+	var t := _get_valid_target()
+	if t is ShieldPlugin:
 		return upgrade is ShieldUpgradeResource
 	return upgrade is TurretUpgradeResource

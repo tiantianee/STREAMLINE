@@ -26,10 +26,12 @@ extends Control
 @export var upgrade_inventory_toggle: Button
 
 @export_group("Death Sequence")
-## Seconds the death effect takes before the game over message appears.
+## Seconds the melt takes before the game over message appears.
 @export var death_effect_duration: float = 1.5
+## Seconds the music takes to slow down and fade out.
+@export var death_music_duration: float = 5.0
 ## Target pitch multiplier for the music during the death effect.
-@export var death_music_pitch: float = 0.6
+@export var death_music_pitch: float = 0.1
 
 @export_group("Visibility")
 ## Hides the built-in top bar (when an external HUD replaces it) while keeping the rest of the HUD active.
@@ -45,6 +47,7 @@ extends Control
 @onready var shop_button: Button = $TopBar/HBox/ShopButton
 @onready var upgrade_inventory_button: Button = $TopBar/HBox/UpgradeInventoryButton
 @onready var game_over_panel: PanelContainer = $Overlay/GameOverPanel
+@onready var game_over_backdrop: ColorRect = $Overlay/GameOverBackdrop
 @onready var game_over_wave_label: Label = $Overlay/GameOverPanel/Margin/VBox/WaveReachedLabel
 @onready var restart_button: Button = $Overlay/GameOverPanel/Margin/VBox/RestartButton
 
@@ -55,6 +58,7 @@ var _game_over: bool = false
 func _ready() -> void:
 	top_bar.visible = not hide_top_bar
 	game_over_panel.visible = false
+	game_over_backdrop.visible = false
 	# Keep the Game Over panel (and its Restart button) usable while the tree is paused.
 	game_over_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	start_wave_button.pressed.connect(_on_start_wave_pressed)
@@ -143,6 +147,16 @@ func _on_restart_pressed() -> void:
 	get_tree().reload_current_scene()
 
 
+# Debug only: F8 previews the death sequence without having to lose the game.
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		if key.pressed and not key.echo and key.physical_keycode == KEY_F8:
+			_on_core_died(true, 0)
+
+
 func _on_wave_started(wave: int) -> void:
 	wave_label.text = "Wave: %d" % wave
 	_refresh_state()
@@ -195,27 +209,36 @@ func _on_core_died(is_main: bool, _max_health: int) -> void:
 
 
 # Caller: MainHUD._on_core_died (main_hud.gd).
-# Mutates: music pitch/volume and the death melt shader progress; reveals the game over panel when done.
+# Mutates: music pitch/volume, the WorldManager death viewport/melt, then shows the game over screen.
 func _play_death_sequence() -> void:
 	var reached := wave_handler.wave if wave_handler else 0
 	game_over_wave_label.text = "Wave Reached: %d" % reached
 
-	# The panel is PROCESS_MODE_ALWAYS, so this tween keeps running while the tree is paused.
-	var tween := game_over_panel.create_tween().set_parallel(true)
-
+	# Slow the music down and fade it out while the screen melts.
 	var music := AudioManager.get_active_music_player()
 	if music != null:
-		tween.tween_property(music, "pitch_scale", maxf(music.pitch_scale * death_music_pitch, 0.05), death_effect_duration)
-		tween.tween_property(music, "volume_db", -80.0, death_effect_duration)
+		var music_tween := game_over_panel.create_tween().set_parallel(true)
+		music_tween.tween_property(music, "pitch_scale", maxf(music.pitch_scale * death_music_pitch, 0.05), death_music_duration)
+		music_tween.tween_property(music, "volume_db", -80.0, death_music_duration)
+		# Once it is silent, restore the pitch so the player is reused normally after a restart.
+		music_tween.chain().tween_callback(func() -> void:
+			if is_instance_valid(music):
+				music.pitch_scale = 1.0
+		)
 
-	var melt := get_tree().get_first_node_in_group("death_overlay") as ColorRect
-	if melt != null:
-		melt.visible = true
-		var mat := melt.material as ShaderMaterial
-		if mat != null:
-			tween.tween_property(mat, "shader_parameter/progress", 0.0, death_effect_duration)
-
-	tween.chain().tween_callback(func() -> void: game_over_panel.visible = true)
+	# Throw the whole game into a SubViewport, melt it to black, then reveal the death screen on top.
+	var world = get_tree().get_first_node_in_group("world_manager")
+	if world != null and world.has_method("play_death_melt"):
+		await world.play_death_melt(death_effect_duration)
+		# WorldManager restored the game; cover it with our own black backdrop before dropping its overlay.
+		game_over_backdrop.visible = true
+		game_over_panel.visible = true
+		world.finish_death_melt()
+	else:
+		# Fallback if the world manager is missing: still show the death screen after the wait.
+		await get_tree().create_timer(death_effect_duration, true).timeout
+		game_over_backdrop.visible = true
+		game_over_panel.visible = true
 
 
 func _refresh_state() -> void:

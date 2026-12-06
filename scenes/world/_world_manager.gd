@@ -6,6 +6,10 @@ extends Node
 const TITLE_OUT_ANIM := &"title_out"
 ## Library key of the animation that slides the HUD in.
 const UI_IN_ANIM := &"UI_in"
+## Shader that melts the death viewport away.
+const DEATH_MELT_SHADER: Shader = preload("res://resources/shaders/death_melt.gdshader")
+## CanvasLayer used by the death melt; above every other layer.
+const DEATH_OVERLAY_LAYER := 100
 
 @export_group("Curtain Transition")
 ## Seconds the wipe animation takes.
@@ -25,15 +29,28 @@ const UI_IN_ANIM := &"UI_in"
 ## CRT vignette strength when the core is at 0 HP.
 @export var vignette_at_zero_hp: float = 1.8
 
+@export_group("Death Sequence")
+## Seconds after the pixel melt begins before fading the screen to black.
+@export var death_fade_delay: float = 0.8
+## Seconds the fade-to-black overlay takes once death_fade_delay elapses.
+@export var death_fade_duration: float = 1.0
+
 @onready var _curtain: ColorRect = get_node_or_null("UI/Curtain") as ColorRect
 @onready var _menu: Control = get_node_or_null("UI/Control/Menu") as Control
 @onready var _anim: AnimationPlayer = get_node_or_null("UI/Control/AnimationPlayer") as AnimationPlayer
 @onready var _crt_rect: ColorRect = get_node_or_null("Shaders/ColorRect") as ColorRect
+@onready var _hud: CanvasLayer = get_node_or_null("Stage/HUD") as CanvasLayer
+@onready var _shaders: CanvasLayer = get_node_or_null("Shaders") as CanvasLayer
+@onready var _ui: CanvasLayer = get_node_or_null("UI") as CanvasLayer
+@onready var _death_viewport: SubViewport = get_node_or_null("DeathViewport") as SubViewport
 
 var _wave_handler: WaveHandler = null
 var _can_start: bool = false
 var _main_core: Core = null
 var _crt_material: ShaderMaterial = null
+var _death_layer: CanvasLayer = null
+var _death_snapshot: TextureRect = null
+var _death_active: bool = false
 
 
 # Callers: Godot Engine (on node ready).
@@ -149,3 +166,106 @@ func _enable_menu() -> void:
 func _start_prep() -> void:
 	if _wave_handler and is_instance_valid(_wave_handler):
 		_wave_handler.start_prep()
+
+
+# Callers: MainHUD._play_death_sequence (scenes/ui/hud/main_hud.gd) on main core death.
+# Behavior & Mutations: Captures the world + HUD/UI/CRT in DeathViewport, runs the pixel melt shader (0 -> 1)
+# while fading to black after death_fade_delay, resets shaders, and restores reparented layers under black.
+func play_death_melt(duration: float) -> void:
+	if _death_active or _death_viewport == null:
+		return
+	_death_active = true
+
+	var window_size := get_viewport().get_visible_rect().size
+	_death_viewport.size = Vector2i(window_size)
+	# Share the live 2D world so nothing has to move out of (and back into) the scene tree.
+	_death_viewport.world_2d = get_viewport().world_2d
+	# Match the main camera so the viewport shows exactly what the player sees.
+	_death_viewport.canvas_transform = get_viewport().canvas_transform
+	_death_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
+	# CanvasLayers live in the viewport, not the shared world, so move them in so the HUD/CRT are captured too.
+	var moved: Array[Node] = []
+	var parents: Array[Node] = []
+	for node in [_hud, _ui, _shaders]:
+		if node != null:
+			moved.append(node)
+			parents.append(node.get_parent())
+			node.reparent(_death_viewport, false)
+
+	# Main-viewport overlay: black backdrop, melting SubViewport snapshot, and delayed fade-to-black on top.
+	_death_layer = CanvasLayer.new()
+	_death_layer.layer = DEATH_OVERLAY_LAYER
+	add_child(_death_layer)
+
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_death_layer.add_child(black)
+
+	_death_snapshot = TextureRect.new()
+	_death_snapshot.name = "DeathSnapshot"
+	_death_snapshot.texture = _death_viewport.get_texture()
+	_death_snapshot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_death_snapshot.stretch_mode = TextureRect.STRETCH_SCALE
+	_death_snapshot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_death_snapshot.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var mat := ShaderMaterial.new()
+	mat.shader = DEATH_MELT_SHADER
+	mat.set_shader_parameter("progress", 0.0)
+	_death_snapshot.material = mat
+	_death_layer.add_child(_death_snapshot)
+
+	var fade_rect := ColorRect.new()
+	fade_rect.name = "FadeToBlack"
+	fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_death_layer.add_child(fade_rect)
+
+	# Run pixel melt (progress 0 -> 1) and delayed fade-to-black concurrently while the SceneTree is paused.
+	var melt_tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	melt_tween.tween_property(mat, "shader_parameter/progress", 1.0, maxf(duration, 0.01))
+
+	var fade_tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if death_fade_delay > 0.0:
+		fade_tween.tween_interval(death_fade_delay)
+	fade_tween.tween_property(fade_rect, "color:a", 1.0, maxf(death_fade_duration, 0.01))
+
+	if melt_tween.is_running():
+		await melt_tween.finished
+	if fade_tween.is_running():
+		await fade_tween.finished
+
+	# Screen is solid black now: reset shaders and restore moved layers before revealing the death message.
+	_reset_death_shaders(mat)
+	for i in moved.size():
+		var node: Node = moved[i]
+		var parent: Node = parents[i]
+		if is_instance_valid(node) and is_instance_valid(parent):
+			node.reparent(parent, false)
+
+
+# Callers: WorldManager.play_death_melt (scenes/world/_world_manager.gd).
+# Behavior & Mutations: Clears the snapshot melt shader/progress and restores CRT vignette back to full-HP defaults.
+func _reset_death_shaders(melt_material: ShaderMaterial) -> void:
+	if melt_material != null:
+		melt_material.set_shader_parameter("progress", 0.0)
+	if is_instance_valid(_death_snapshot):
+		_death_snapshot.material = null
+		_death_snapshot.visible = false
+	if _crt_material != null:
+		_crt_material.set_shader_parameter("vignette_strength", vignette_at_full_hp)
+
+
+# Callers: MainHUD._play_death_sequence (scenes/ui/hud/main_hud.gd) once its own black backdrop is visible.
+# Behavior & Mutations: Drops the death overlay and disables the death viewport; the game over screen stays.
+func finish_death_melt() -> void:
+	if _death_layer != null:
+		_death_layer.queue_free()
+		_death_layer = null
+	_death_snapshot = null
+	if _death_viewport != null:
+		_death_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_death_active = false
