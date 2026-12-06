@@ -77,6 +77,8 @@ signal wave_state_changed(state: int)
 
 #region Cores
 signal core_died(is_main: bool, max_health: int)
+## Emitted when the main core loses HP (from any damage source).
+signal core_damaged(amount: int)
 #endregion
 
 #region Inventory

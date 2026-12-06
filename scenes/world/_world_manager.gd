@@ -19,24 +19,70 @@ const UI_IN_ANIM := &"UI_in"
 ## Shader progress at the end of the animation (1 = fully wiped away).
 @export var curtain_end_progress: float = 1.0
 
+@export_group("Core HP Vignette")
+## CRT vignette strength at full core HP.
+@export var vignette_at_full_hp: float = 0.6
+## CRT vignette strength when the core is at 0 HP.
+@export var vignette_at_zero_hp: float = 1.8
+
 @onready var _curtain: ColorRect = get_node_or_null("UI/Curtain") as ColorRect
 @onready var _menu: Control = get_node_or_null("UI/Control/Menu") as Control
 @onready var _anim: AnimationPlayer = get_node_or_null("UI/Control/AnimationPlayer") as AnimationPlayer
+@onready var _crt_rect: ColorRect = get_node_or_null("Shaders/ColorRect") as ColorRect
 
 var _wave_handler: WaveHandler = null
 var _can_start: bool = false
+var _main_core: Core = null
+var _crt_material: ShaderMaterial = null
 
 
 # Callers: Godot Engine (on node ready).
-# Behavior & Mutations: Holds the prep countdown, wires the menu, then plays the curtain wipe.
+# Behavior & Mutations: Holds the prep countdown, wires the menu and the core HP vignette, then plays the curtain wipe.
 func _ready() -> void:
 	_wave_handler = get_tree().get_first_node_in_group("wave_handler") as WaveHandler
 	if _wave_handler:
 		_wave_handler.pause_prep()
 	if _menu:
 		_menu.gui_input.connect(_on_menu_gui_input)
+	_setup_core_vignette()
 	await get_tree().create_timer(curtain_start_delay).timeout
 	_play_curtain_transition()
+
+
+# Callers: Godot Engine (when node exits scene tree).
+# Behavior & Mutations: Disconnects the main core health listener.
+func _exit_tree() -> void:
+	if _main_core and is_instance_valid(_main_core) and _main_core.health:
+		if _main_core.health.changed.is_connected(_on_core_health_changed):
+			_main_core.health.changed.disconnect(_on_core_health_changed)
+
+
+# Callers: WorldManager._ready (scenes/world/_world_manager.gd).
+# Behavior & Mutations: Binds the CRT material to the main core's health so the vignette grows as HP drops.
+func _setup_core_vignette() -> void:
+	if _crt_rect == null:
+		return
+	_crt_material = _crt_rect.material as ShaderMaterial
+	if _crt_material == null:
+		return
+	_main_core = get_tree().get_first_node_in_group("main_core") as Core
+	if _main_core == null or _main_core.health == null:
+		return
+	if not _main_core.health.changed.is_connected(_on_core_health_changed):
+		_main_core.health.changed.connect(_on_core_health_changed)
+	_on_core_health_changed(_main_core.health.hp, _main_core.health.max_hp)
+
+
+# Callers: Health.changed of the main core (core/terminal/health.gd).
+# Behavior & Mutations: Sets the CRT vignette between full-HP and zero-HP strength based on the HP ratio.
+func _on_core_health_changed(current: float, maximum: float) -> void:
+	if _crt_material == null or maximum <= 0.0:
+		return
+	var lost_ratio := clampf(1.0 - current / maximum, 0.0, 1.0)
+	_crt_material.set_shader_parameter(
+		"vignette_strength",
+		lerpf(vignette_at_full_hp, vignette_at_zero_hp, lost_ratio)
+	)
 
 
 # Callers: WorldManager._ready (scenes/world/_world_manager.gd).

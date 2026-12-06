@@ -25,6 +25,16 @@ extends Control
 ## Optional button that toggles the upgrade inventory sidebar.
 @export var upgrade_inventory_toggle: Button
 
+@export_group("Death Sequence")
+## Seconds the death effect takes before the game over message appears.
+@export var death_effect_duration: float = 1.5
+## Target pitch multiplier for the music during the death effect.
+@export var death_music_pitch: float = 0.6
+
+@export_group("Visibility")
+## Hides the built-in top bar (when an external HUD replaces it) while keeping the rest of the HUD active.
+@export var hide_top_bar: bool = false
+
 @onready var top_bar: PanelContainer = $TopBar
 @onready var wave_label: Label = $TopBar/HBox/WaveLabel
 @onready var phase_label: Label = $TopBar/HBox/PhaseLabel
@@ -34,15 +44,16 @@ extends Control
 @onready var start_wave_button: Button = $TopBar/HBox/StartWaveButton
 @onready var shop_button: Button = $TopBar/HBox/ShopButton
 @onready var upgrade_inventory_button: Button = $TopBar/HBox/UpgradeInventoryButton
-@onready var game_over_panel: PanelContainer = $GameOverPanel
-@onready var game_over_wave_label: Label = $GameOverPanel/Margin/VBox/WaveReachedLabel
-@onready var restart_button: Button = $GameOverPanel/Margin/VBox/RestartButton
+@onready var game_over_panel: PanelContainer = $Overlay/GameOverPanel
+@onready var game_over_wave_label: Label = $Overlay/GameOverPanel/Margin/VBox/WaveReachedLabel
+@onready var restart_button: Button = $Overlay/GameOverPanel/Margin/VBox/RestartButton
 
 ## True after the main core died; locks HUD state changes until the scene restarts.
 var _game_over: bool = false
 
 
 func _ready() -> void:
+	top_bar.visible = not hide_top_bar
 	game_over_panel.visible = false
 	# Keep the Game Over panel (and its Restart button) usable while the tree is paused.
 	game_over_panel.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -125,6 +136,10 @@ func _on_shop_pressed() -> void:
 func _on_restart_pressed() -> void:
 	# Unpause before reloading, otherwise the new scene starts paused.
 	get_tree().paused = false
+	# Undo the death sequence's pitch slowdown so the next run's music is normal.
+	var music := AudioManager.get_active_music_player()
+	if music != null:
+		music.pitch_scale = 1.0
 	get_tree().reload_current_scene()
 
 
@@ -171,14 +186,36 @@ func _on_core_died(is_main: bool, _max_health: int) -> void:
 	if not is_main or _game_over:
 		return
 	_game_over = true
-	var reached := wave_handler.wave if wave_handler else 0
-	game_over_wave_label.text = "Wave Reached: %d" % reached
-	game_over_panel.visible = true
 	start_wave_button.disabled = true
 	shop_button.disabled = true
 	SignalBus.game_paused.emit()
 	# Freeze turrets, enemies, projectiles, spawning, waves and the terminal in one place.
 	get_tree().paused = true
+	_play_death_sequence()
+
+
+# Caller: MainHUD._on_core_died (main_hud.gd).
+# Mutates: music pitch/volume and the death melt shader progress; reveals the game over panel when done.
+func _play_death_sequence() -> void:
+	var reached := wave_handler.wave if wave_handler else 0
+	game_over_wave_label.text = "Wave Reached: %d" % reached
+
+	# The panel is PROCESS_MODE_ALWAYS, so this tween keeps running while the tree is paused.
+	var tween := game_over_panel.create_tween().set_parallel(true)
+
+	var music := AudioManager.get_active_music_player()
+	if music != null:
+		tween.tween_property(music, "pitch_scale", maxf(music.pitch_scale * death_music_pitch, 0.05), death_effect_duration)
+		tween.tween_property(music, "volume_db", -80.0, death_effect_duration)
+
+	var melt := get_tree().get_first_node_in_group("death_overlay") as ColorRect
+	if melt != null:
+		melt.visible = true
+		var mat := melt.material as ShaderMaterial
+		if mat != null:
+			tween.tween_property(mat, "shader_parameter/progress", 0.0, death_effect_duration)
+
+	tween.chain().tween_callback(func() -> void: game_over_panel.visible = true)
 
 
 func _refresh_state() -> void:

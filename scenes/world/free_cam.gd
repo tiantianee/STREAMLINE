@@ -22,8 +22,15 @@ class_name FreeCam extends Camera2D
 @export var expand_every_n_waves: int = 5
 @export var limit_expand_factor: float = 1.5
 
+@export_group("Screen Shake")
+## Peak shake offset, in pixels, when the main core is damaged.
+@export var core_damage_shake: float = 4.0
+## How quickly the shake decays, in pixels per second.
+@export var shake_decay: float = 24.0
+
 var _velocity: Vector2 = Vector2.ZERO
 var _target_zoom: float = 1.0
+var _shake_strength: float = 0.0
 
 
 # Callers: Godot Engine (on node ready).
@@ -43,21 +50,26 @@ func _ready() -> void:
 
 	if not SignalBus.wave_ended.is_connected(_on_wave_ended):
 		SignalBus.wave_ended.connect(_on_wave_ended)
+	if not SignalBus.core_damaged.is_connected(_on_core_damaged):
+		SignalBus.core_damaged.connect(_on_core_damaged)
 
 
 # Callers: Godot Engine (when node exits scene tree).
-# Behavior & Mutations: Disconnects SignalBus.wave_ended.
+# Behavior & Mutations: Disconnects SignalBus.wave_ended and SignalBus.core_damaged.
 func _exit_tree() -> void:
 	if SignalBus.wave_ended.is_connected(_on_wave_ended):
 		SignalBus.wave_ended.disconnect(_on_wave_ended)
+	if SignalBus.core_damaged.is_connected(_on_core_damaged):
+		SignalBus.core_damaged.disconnect(_on_core_damaged)
 
 
 # Callers: Godot Engine (every frame).
-# Behavior & Mutations: Smoothly moves camera, interpolates zoom within effective limits, clamps position cleanly to limits, and syncs scroll.
+# Behavior & Mutations: Smoothly moves camera, interpolates zoom within effective limits, clamps position cleanly to limits, applies shake, and syncs scroll.
 func _process(delta: float) -> void:
 	_update_movement(delta)
 	_update_zoom(delta)
 	_clamp_position_to_limits()
+	_update_shake(delta)
 	force_update_scroll()
 
 
@@ -94,6 +106,29 @@ func expand_limits(factor: float = 1.5) -> void:
 func _on_wave_ended(wave: int) -> void:
 	if expand_on_wave and wave > 0 and expand_every_n_waves > 0 and wave % expand_every_n_waves == 0:
 		expand_limits(limit_expand_factor)
+
+
+# Callers: SignalBus.core_damaged (_global/signal_bus.gd).
+# Behavior & Mutations: Kicks a slight screen shake whenever the main core is damaged.
+func _on_core_damaged(_amount: int) -> void:
+	add_shake(core_damage_shake)
+
+
+# Callers: FreeCam._on_core_damaged (scenes/world/free_cam.gd) or external systems.
+# Behavior & Mutations: Raises _shake_strength to at least strength.
+func add_shake(strength: float) -> void:
+	_shake_strength = maxf(_shake_strength, strength)
+
+
+# Callers: FreeCam._process (scenes/world/free_cam.gd).
+# Behavior & Mutations: Decays _shake_strength and applies a random camera offset.
+func _update_shake(delta: float) -> void:
+	if _shake_strength <= 0.0:
+		if offset != Vector2.ZERO:
+			offset = Vector2.ZERO
+		return
+	_shake_strength = move_toward(_shake_strength, 0.0, shake_decay * delta)
+	offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake_strength
 
 
 # Callers: FreeCam._process (scenes/world/free_cam.gd).

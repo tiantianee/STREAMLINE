@@ -379,7 +379,7 @@ inventory = NodePath("../../../Managers/UpgradeInventory")
 shop = NodePath("../ShopUI")
 
 [node name="MainHUD" parent="HUD/Main" index="3" unique_id=1937172744 node_paths=PackedStringArray("wave_handler", "currency", "spawner", "shop_ui", "upgrade_inventory_sidebar", "main_core", "core_hp_bar", "wave_counter", "phase_name", "currency_counter", "enemy_counter", "phase_timer", "upgrade_inventory_toggle") instance=ExtResource("13_hud")]
-visible = false
+hide_top_bar = true
 layout_mode = 1
 wave_handler = NodePath("../../../Managers/WaveHandler")
 currency = NodePath("../../../Managers/CurrencyComponent")

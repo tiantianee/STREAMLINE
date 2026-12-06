@@ -17,6 +17,7 @@ class_name Core extends Node2D
 @onready var penalty_label: Label = $PenaltyLabel if has_node("PenaltyLabel") else null
 
 var _is_dead: bool = false
+var _last_hp: float = 0.0
 
 
 func _ready() -> void:
@@ -28,6 +29,8 @@ func _ready() -> void:
 		health.died.connect(_on_health_died)
 		if is_main:
 			health.setup(float(base_health))
+		_last_hp = health.hp
+		health.changed.connect(_on_health_changed)
 	if hurtbox:
 		hurtbox.damaged.connect(_on_hurtbox_damaged)
 	if targetable:
@@ -93,6 +96,15 @@ func _on_core_died(is_main_flag: bool, max_health: int) -> void:
 func _on_hurtbox_damaged(amount: int) -> void:
 	if health:
 		health.damage(float(amount))
+
+
+# Caller: Health.changed (terminal Health).
+# Mutates: _last_hp; emits SignalBus.core_damaged when the main core loses HP.
+func _on_health_changed(current: float, _maximum: float) -> void:
+	var lost := _last_hp - current
+	_last_hp = current
+	if lost > 0.0 and is_main:
+		SignalBus.core_damaged.emit(int(roundf(lost)))
 
 
 func _on_health_died() -> void:
