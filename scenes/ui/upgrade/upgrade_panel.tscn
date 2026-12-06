@@ -1,39 +1,14 @@
 [gd_scene format=3 uid="uid://pgmaasmetxvj"]
 
-[ext_resource type="Theme" uid="uid://cguil2k5elj2s" path="res://resources/theme/shop_theme.tres" id="1_fgs0t"]
+[ext_resource type="Theme" uid="uid://7bejotvpijes" path="res://resources/theme/theme.tres" id="1_fgs0t"]
 [ext_resource type="Script" uid="uid://bq34dio5s6747" path="res://scenes/ui/upgrade/upgrade_panel.gd" id="1_panel"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sell_normal"]
-bg_color = Color(0.55, 0.12, 0.12, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.85, 0.25, 0.25, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sell_hover"]
-bg_color = Color(0.7, 0.18, 0.18, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.4, 0.4, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[ext_resource type="FontFile" uid="uid://cgt70dnbliq24" path="res://resources/theme/NicoClean-Regular.ttf" id="3_di1cd"]
 
 [node name="UpgradePanel" type="PanelContainer" unique_id=999885731]
-visible = false
-custom_minimum_size = Vector2(560, 120)
+offset_right = 302.0
+offset_bottom = 216.0
 theme = ExtResource("1_fgs0t")
 script = ExtResource("1_panel")
-default_max_slots = null
-slot_scene = null
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=143934939]
 unique_name_in_owner = true
@@ -43,65 +18,83 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="MainHBox" type="HBoxContainer" parent="MarginContainer" unique_id=1587127891]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="StatsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=1822779691]
-custom_minimum_size = Vector2(140, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1725424632]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1713326868]
-layout_mode = 2
-text = "Turret 01"
-
-[node name="DamageLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1146604065]
-layout_mode = 2
-text = "Damage: 1.0"
-
-[node name="ReloadLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn" unique_id=1634200933]
-layout_mode = 2
-text = "Reload Speed: 1.00s"
-
-[node name="RangeLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn"]
-layout_mode = 2
-text = "Range: 175"
-
-[node name="SellValueLabel" type="Label" parent="MarginContainer/MainHBox/StatsColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Sell: $0"
-
-[node name="SellButton" type="Button" parent="MarginContainer/MainHBox/StatsColumn"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.85, 1)
-theme_override_styles/hover = SubResource("StyleBoxFlat_sell_hover")
-theme_override_styles/normal = SubResource("StyleBoxFlat_sell_normal")
-text = "Sell"
-
-[node name="SlotsColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=738843880]
+[node name="SlotsColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=738843880]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="SlotsContainer" type="HBoxContainer" parent="MarginContainer/MainHBox/SlotsColumn" unique_id=1387233831]
+[node name="SlotsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SlotsColumn" unique_id=1387233831]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="InventoryColumn" type="VBoxContainer" parent="MarginContainer/MainHBox" unique_id=1603903729]
+[node name="InventoryColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1603903729]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 
-[node name="InventoryLabel" type="Label" parent="MarginContainer/MainHBox/InventoryColumn" unique_id=1470206015]
+[node name="InventoryLabel" type="Label" parent="MarginContainer/VBoxContainer/InventoryColumn" unique_id=1470206015]
 layout_mode = 2
 text = "Available Upgrades"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MainHBox/InventoryColumn" unique_id=1331096838]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/InventoryColumn" unique_id=1331096838]
+custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="InventoryGrid" type="GridContainer" parent="MarginContainer/MainHBox/InventoryColumn/ScrollContainer" unique_id=572983520]
+[node name="NoUp" type="Label" parent="MarginContainer/VBoxContainer/InventoryColumn/ScrollContainer" unique_id=1597933114]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "No Upgrades :("
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/InventoryColumn/ScrollContainer" unique_id=572983520]
 layout_mode = 2
 columns = 3
+
+[node name="StatsColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1822779691]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=1713326868]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "Turret 01"
+
+[node name="DamageLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=1146604065]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "Damage: 1.0"
+
+[node name="ReloadLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=1634200933]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "Reload Speed: 1.00s"
+
+[node name="RangeLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=107034361]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "Range: 175"
+
+[node name="SellValueLabel" type="Label" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=2034372986]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_di1cd")
+theme_override_font_sizes/font_size = 12
+text = "Sell: $0"
+
+[node name="SellButton" type="Button" parent="MarginContainer/VBoxContainer/StatsColumn" unique_id=1790845087]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_fgs0t")
+text = "Sell"

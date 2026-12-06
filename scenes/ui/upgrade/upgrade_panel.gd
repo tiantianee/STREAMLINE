@@ -5,6 +5,8 @@ class_name UpgradePanel extends PanelContainer
 @export var default_max_slots: int = 5
 @export var slot_scene: PackedScene = preload("res://scenes/ui/upgrade/upgrade_slot.tscn")
 @export var inventory: UpgradeInventory
+## If true, the panel resizes itself to its content instead of keeping the size set in the scene.
+@export var fit_to_content: bool = true
 
 var max_slots: int = 5
 var target: Node = null
@@ -12,14 +14,15 @@ var _ex_slot: UpgradeSlot = null
 
 # @onready variables are only populated after the node enters the scene tree and _ready() runs.
 # Using get_node_or_null() prevents hard crashes if the script is attached to a node missing these children.
-@onready var title_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/TitleLabel")
-@onready var damage_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/DamageLabel")
-@onready var reload_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/ReloadLabel")
-@onready var range_label: Label = get_node_or_null("MarginContainer/MainHBox/StatsColumn/RangeLabel")
-@onready var slots_container: HBoxContainer = get_node_or_null("MarginContainer/MainHBox/SlotsColumn/SlotsContainer")
-@onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/MainHBox/InventoryColumn/ScrollContainer/InventoryGrid")
+@onready var title_label: Label = get_node_or_null("MarginContainer/VBoxContainer/StatsColumn/TitleLabel")
+@onready var damage_label: Label = get_node_or_null("MarginContainer/VBoxContainer/StatsColumn/DamageLabel")
+@onready var reload_label: Label = get_node_or_null("MarginContainer/VBoxContainer/StatsColumn/ReloadLabel")
+@onready var range_label: Label = get_node_or_null("MarginContainer/VBoxContainer/StatsColumn/RangeLabel")
+@onready var slots_container: HBoxContainer = get_node_or_null("MarginContainer/VBoxContainer/SlotsColumn/SlotsContainer")
+@onready var inventory_grid: GridContainer = get_node_or_null("MarginContainer/VBoxContainer/InventoryColumn/ScrollContainer/InventoryGrid")
 @onready var sell_value_label: Label = get_node_or_null("%SellValueLabel")
 @onready var sell_button: Button = get_node_or_null("%SellButton")
+@onready var no_up: Label = get_node_or_null("%NoUp")
 
 
 # Callers: Godot Engine (on node ready).
@@ -66,9 +69,19 @@ func _process(_delta: float) -> void:
 	if target != null and not is_instance_valid(target):
 		close_panel()
 		return
+	if fit_to_content:
+		_fit_to_content()
 	if target is Node2D:
 		var screen_pos: Vector2 = (target as Node2D).get_global_transform_with_canvas().origin
 		global_position = screen_pos + Vector2(-size.x * 0.5, -size.y - 32.0)
+
+
+## Caller: UpgradePanel._process (upgrade_panel.gd).
+## Mutates: size to the panel's combined minimum size so it grows/shrinks with its content.
+func _fit_to_content() -> void:
+	var min_size := get_combined_minimum_size()
+	if size != min_size:
+		size = min_size
 
 func _on_upgrade_panel_toggled(is_open: bool, _toggled_target: Node) -> void:
 	if not is_open and visible:
@@ -211,25 +224,28 @@ func _refresh_equipment_slots() -> void:
 		eq_idx += 1
 
 
-## Rebuilds the right-side available upgrades grid from UpgradeInventory.
+## Rebuilds the right-side available upgrades grid from UpgradeInventory and toggles the empty label.
 func _refresh_inventory() -> void:
 	if inventory_grid == null:
 		return
 	for child in inventory_grid.get_children():
 		child.queue_free()
 
-	if not inventory:
-		return
+	var shown_count := 0
+	if inventory:
+		for i in range(inventory.available_upgrades.size()):
+			var item: PluginUpgradeResource = inventory.available_upgrades[i]
+			if not _is_compatible_with_target(item):
+				continue
+			var slot: UpgradeSlot = slot_scene.instantiate()
+			slot.is_equipment_slot = false
+			inventory_grid.add_child(slot)
+			slot.set_upgrade(item, i)
+			slot.slot_clicked.connect(_on_inventory_slot_clicked)
+			shown_count += 1
 
-	for i in range(inventory.available_upgrades.size()):
-		var item: PluginUpgradeResource = inventory.available_upgrades[i]
-		if not _is_compatible_with_target(item):
-			continue
-		var slot: UpgradeSlot = slot_scene.instantiate()
-		slot.is_equipment_slot = false
-		inventory_grid.add_child(slot)
-		slot.set_upgrade(item, i)
-		slot.slot_clicked.connect(_on_inventory_slot_clicked)
+	if no_up:
+		no_up.visible = shown_count == 0
 
 
 func _is_compatible_with_target(upgrade: PluginUpgradeResource) -> bool:
