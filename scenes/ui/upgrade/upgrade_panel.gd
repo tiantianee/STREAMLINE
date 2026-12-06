@@ -320,7 +320,7 @@ func _on_sell_pressed() -> void:
 
 func _on_target_upgrades_changed(changed_target: Node) -> void:
 	# Ignore signals from other turrets/objects that aren't currently selected.
-	if target != null and not is_instance_valid(target):
+	if not is_instance_valid(target):
 		close_panel()
 		return
 	
