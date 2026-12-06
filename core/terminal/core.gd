@@ -6,9 +6,8 @@ class_name Core extends Node2D
 @export var health_per_wave: int = 10
 @export var heal_on_growth: bool = true
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: CanvasItem = get_node_or_null("Sprite2D") if has_node("Sprite2D") else get_node_or_null("AnimatedSprite2D")
 @onready var grid_body: GridBody = $GridBody
-@onready var draggable_body: DraggableBody = $DraggableBody
 @onready var energy: EnergyComponent = $EnergyComponent
 @onready var tooltip: TooltipComponent = $TooltipComponent
 @onready var health: Health = $Health

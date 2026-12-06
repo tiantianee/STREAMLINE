@@ -4,6 +4,7 @@ extends Node
 ##
 ## Controls: click a palette entry, then left click in the world to place it.
 ## Right click / Escape cancels. F1 hides or shows the UI (Minecraft style).
+## Typing P, V, I (P = V x I) also toggles the UI.
 
 const TERMINAL_SCENE: PackedScene = preload("res://scenes/player/terminal.tscn")
 const WIRE_SCENE: PackedScene = preload("res://scenes/player/wire.tscn")
@@ -19,6 +20,11 @@ const UPGRADE_DATA_DIR := "res://data/upgrades"
 
 ## Canvas layer of the god panel; above the normal HUD.
 const GOD_UI_LAYER := 110
+
+## Cheat code that toggles the god UI: type P, V, I (P = V x I).
+const GOD_SEQUENCE: Array[int] = [KEY_P, KEY_V, KEY_I]
+## Seconds allowed between cheat keys before the sequence resets.
+const GOD_SEQUENCE_TIMEOUT: float = 1.0
 
 @onready var _main_area: Node = $MainArea
 
@@ -42,6 +48,10 @@ var _panel: PanelContainer = null
 var _status_label: Label = null
 ## True while F1 is hiding the UI.
 var _ui_hidden: bool = false
+## Progress through GOD_SEQUENCE; 0 = waiting for the first key.
+var _seq_index: int = 0
+## Time left before an unfinished GOD_SEQUENCE resets.
+var _seq_timer: float = 0.0
 
 
 # Callers: Godot Engine (on node ready).
@@ -395,7 +405,7 @@ func _cancel_pending() -> void:
 	_status_label.text = "Placement cancelled."
 
 
-# Callers: F1 in GodMode._unhandled_input.
+# Callers: F1 / P-V-I in GodMode._unhandled_input.
 # Behavior & Mutations: Hides/shows the game HUD, the god panel and the in-world overlays together, Minecraft-style.
 func _toggle_ui() -> void:
 	_ui_hidden = not _ui_hidden
@@ -406,9 +416,31 @@ func _toggle_ui() -> void:
 	_apply_overlay_visibility()
 
 
+# Callers: GodMode._unhandled_input.
+# Behavior & Mutations: Advances the P-V-I cheat sequence; toggles the UI and returns true when it completes.
+func _feed_god_sequence(key: InputEventKey) -> bool:
+	var pressed_key: int = key.physical_keycode if key.physical_keycode != 0 else key.keycode
+	if pressed_key != GOD_SEQUENCE[_seq_index]:
+		# A mismatched key restarts the sequence when it is the first key.
+		_seq_index = 1 if pressed_key == GOD_SEQUENCE[0] else 0
+		_seq_timer = GOD_SEQUENCE_TIMEOUT if _seq_index > 0 else 0.0
+		return false
+	_seq_index += 1
+	_seq_timer = GOD_SEQUENCE_TIMEOUT
+	if _seq_index < GOD_SEQUENCE.size():
+		return false
+	_seq_index = 0
+	_toggle_ui()
+	return true
+
+
 # Callers: Godot Engine (every frame).
-# Behavior & Mutations: While the UI is hidden, keeps in-world overlays invisible even when their scripts refresh them.
-func _process(_delta: float) -> void:
+# Behavior & Mutations: Expires an unfinished cheat sequence; while the UI is hidden, keeps in-world overlays invisible even when their scripts refresh them.
+func _process(delta: float) -> void:
+	if _seq_index > 0:
+		_seq_timer -= delta
+		if _seq_timer <= 0.0:
+			_seq_index = 0
 	if _ui_hidden:
 		_apply_overlay_visibility()
 
@@ -441,11 +473,14 @@ func _collect_overlays(root: Node) -> Array[CanvasItem]:
 
 
 # Callers: Godot Engine (input not consumed by the HUD or the world).
-# Behavior & Mutations: F1 toggles the panel, Escape cancels placement, and clicks place the pending entry.
+# Behavior & Mutations: P-V-I or F1 toggles the panel, Escape cancels placement, and clicks place the pending entry.
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key := event as InputEventKey
 		if key.pressed and not key.echo:
+			if _feed_god_sequence(key):
+				get_viewport().set_input_as_handled()
+				return
 			if key.keycode == KEY_F1:
 				_toggle_ui()
 				get_viewport().set_input_as_handled()

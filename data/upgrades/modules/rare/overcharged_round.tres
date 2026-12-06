@@ -16,4 +16,4 @@ effects = Array[ExtResource("2_base")]([SubResource("Resource_fx")])
 id = &"overcharged_round"
 display_name = "Overcharged Round"
 description = "Damage: +5, Fire-rate: +35%. After 5 bullets, the next round deals 1.5x damage."
-icon = ExtResource("3_hbrr1")
+icon = ExtResource("3_q6vk3")

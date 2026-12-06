@@ -10,6 +10,12 @@ const UI_IN_ANIM := &"UI_in"
 const DEATH_MELT_SHADER: Shader = preload("res://resources/shaders/death_melt.gdshader")
 ## CanvasLayer used by the death melt; above every other layer.
 const DEATH_OVERLAY_LAYER := 100
+## Cheat code that opens the God Mode sandbox: type P, V, I (P = V x I).
+const GOD_SEQUENCE: Array[int] = [KEY_P, KEY_V, KEY_I]
+## Seconds allowed between cheat keys before the sequence resets.
+const GOD_SEQUENCE_TIMEOUT: float = 1.0
+## Sandbox scene the cheat code switches to.
+const GOD_MODE_SCENE := "res://scenes/debug/god_mode.tscn"
 
 @export_group("Curtain Transition")
 ## Seconds the wipe animation takes.
@@ -51,6 +57,11 @@ var _crt_material: ShaderMaterial = null
 var _death_layer: CanvasLayer = null
 var _death_snapshot: TextureRect = null
 var _death_active: bool = false
+
+## Progress through GOD_SEQUENCE; 0 = waiting for the first key.
+var _seq_index: int = 0
+## Time left before an unfinished GOD_SEQUENCE resets.
+var _seq_timer: float = 0.0
 
 
 # Callers: Godot Engine (on node ready).
@@ -166,6 +177,55 @@ func _enable_menu() -> void:
 func _start_prep() -> void:
 	if _wave_handler and is_instance_valid(_wave_handler):
 		_wave_handler.start_prep()
+
+
+# Callers: Godot Engine (every frame).
+# Behavior & Mutations: Expires an unfinished cheat sequence.
+func _process(delta: float) -> void:
+	if _seq_index <= 0:
+		return
+	_seq_timer -= delta
+	if _seq_timer <= 0.0:
+		_seq_index = 0
+
+
+# Callers: Godot Engine (unhandled key events).
+# Behavior & Mutations: Detects the P-V-I cheat code in debug builds and switches to the God Mode sandbox.
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or _is_already_in_god_mode() or _has_text_focus():
+		return
+	if not (event is InputEventKey):
+		return
+	var key := event as InputEventKey
+	if not key.pressed or key.echo:
+		return
+	var pressed_key: int = key.physical_keycode if key.physical_keycode != 0 else key.keycode
+	if pressed_key != GOD_SEQUENCE[_seq_index]:
+		# A mismatched key restarts the sequence when it is the first key.
+		_seq_index = 1 if pressed_key == GOD_SEQUENCE[0] else 0
+		_seq_timer = GOD_SEQUENCE_TIMEOUT if _seq_index > 0 else 0.0
+		return
+	_seq_index += 1
+	_seq_timer = GOD_SEQUENCE_TIMEOUT
+	if _seq_index < GOD_SEQUENCE.size():
+		return
+	_seq_index = 0
+	get_viewport().set_input_as_handled()
+	get_tree().change_scene_to_file(GOD_MODE_SCENE)
+
+
+# Callers: WorldManager._unhandled_input.
+# Behavior & Mutations: Returns true when the running scene is already the God Mode sandbox; no state mutations.
+func _is_already_in_god_mode() -> bool:
+	var current := get_tree().current_scene
+	return current != null and current.scene_file_path.ends_with("god_mode.tscn")
+
+
+# Callers: WorldManager._unhandled_input.
+# Behavior & Mutations: Returns true while a text field has focus so cheat keys do not fire while typing; no state mutations.
+func _has_text_focus() -> bool:
+	var focus := get_viewport().gui_get_focus_owner()
+	return focus is LineEdit or focus is TextEdit
 
 
 # Callers: MainHUD._play_death_sequence (scenes/ui/hud/main_hud.gd) on main core death.
