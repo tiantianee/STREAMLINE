@@ -34,6 +34,7 @@ text = "Upgrade Inventory"
 
 [node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/HeaderHBox" unique_id=1106884305]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "X"
 
