@@ -8,7 +8,7 @@ class_name Core extends Node2D
 
 @onready var sprite: CanvasItem = get_node_or_null("Sprite2D") if has_node("Sprite2D") else get_node_or_null("AnimatedSprite2D")
 @onready var grid_body: GridBody = $GridBody
-@onready var energy: EnergyComponent = $EnergyComponent
+@onready var supply: PowerSupplyComponent = get_node_or_null("PowerSupplyComponent") as PowerSupplyComponent
 @onready var tooltip: TooltipComponent = $TooltipComponent
 @onready var health: Health = $Health
 @onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
@@ -19,9 +19,10 @@ var _last_hp: float = 0.0
 
 
 func _ready() -> void:
-	if energy:
-		energy.charge_changed.connect(_on_charge_changed)
-		_on_charge_changed(energy.charge)
+	if supply:
+		if not SignalBus.power_supply_voltage_changed.is_connected(_on_supply_voltage_changed):
+			SignalBus.power_supply_voltage_changed.connect(_on_supply_voltage_changed)
+		_on_supply_voltage_changed(supply, supply.voltage)
 
 	if health:
 		health.died.connect(_on_health_died)
@@ -46,6 +47,8 @@ func _exit_tree() -> void:
 		SignalBus.wave_ended.disconnect(_on_wave_ended)
 	if SignalBus.core_died.is_connected(_on_core_died):
 		SignalBus.core_died.disconnect(_on_core_died)
+	if SignalBus.power_supply_voltage_changed.is_connected(_on_supply_voltage_changed):
+		SignalBus.power_supply_voltage_changed.disconnect(_on_supply_voltage_changed)
 
 
 func set_mini_health(max_health_value: int) -> void:
@@ -104,6 +107,19 @@ func _on_health_died() -> void:
 		queue_free()
 
 
-func _on_charge_changed(new_charge: int) -> void:
+func _on_supply_voltage_changed(supplier: Node, new_voltage: float) -> void:
+	if supplier != supply:
+		return
 	if sprite:
-		sprite.modulate = Color.WHITE if new_charge > 0 else Color(0.8, 0.8, 0.8, 1.0)
+		sprite.modulate = Color.WHITE if new_voltage > 0.0 else Color(0.8, 0.8, 0.8, 1.0)
+
+
+# Callers: TooltipComponent power readout (core/components/tooltip_component.gd).
+# Behavior & Mutations: Returns live source voltage and island current; no mutations.
+func get_power_stats() -> Dictionary:
+	if supply == null:
+		return {}
+	return {
+		"Voltage": "%.1f V" % supply.voltage,
+		"Current": "%.2f A" % supply.delivered_current,
+	}

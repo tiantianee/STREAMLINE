@@ -8,7 +8,7 @@ const SOCKET_SCENE := preload("res://scenes/player/socket.tscn")
 @onready var health: Health = $Health
 @onready var sockets_container: Node2D = $Sockets
 @onready var draggable_body: DraggableBody = $DraggableBody if has_node("DraggableBody") else null
-@onready var energy: EnergyComponent = $EnergyComponent if has_node("EnergyComponent") else null
+@onready var passing: PowerPassingComponent = get_node_or_null("PowerPassingComponent") as PowerPassingComponent
 
 var layout: TerminalLayout = null
 var _dragged_plugins: Array[Dictionary] = []
@@ -17,11 +17,8 @@ var _drag_base_scale: Vector2 = Vector2.ONE
 
 
 # Callers: Godot Engine (on node ready).
-# Behavior & Mutations: Connects EnergyComponent and DraggableBody signals and updates initial energy drop.
+# Behavior & Mutations: Connects DraggableBody signals and syncs initial socket state.
 func _ready() -> void:
-	if energy:
-		energy.charge_changed.connect(_on_charge_changed)
-		_update_energy_drop()
 	if draggable_body:
 		draggable_body.drag_started.connect(_on_drag_started)
 
@@ -62,7 +59,7 @@ func setup(data: TerminalData, seed_val: int) -> void:
 	for cell in layout.get_socket_cells():
 		_spawn_socket(cell)
 
-	_update_energy_drop()
+	refresh_socket_power()
 
 
 func get_socket_count() -> int:
@@ -93,13 +90,15 @@ func _spawn_socket(cell: Vector2i) -> void:
 	var s: Socket = SOCKET_SCENE.instantiate()
 	s.cell = cell
 	s.position = _cell_center(cell)
-	s.set_powered(energy != null and energy.charge > 0)
+	var v := passing.node_voltage if passing else 0.0
+	s.set_voltage(v)
+	s.set_powered(v > 0.0)
 	s.plugin_changed.connect(_on_socket_plugin_changed)
 	sockets_container.add_child(s)
 
 
 func _on_socket_plugin_changed(_plugin: Node) -> void:
-	_update_energy_drop()
+	_request_power_recompute()
 
 
 # Callers: DraggableBody.drag_started (core/terminal/draggable_body.gd).
@@ -168,24 +167,79 @@ func _finish_dragged_plugins() -> void:
 	_dragging_plugins_active = false
 
 
-func _update_energy_drop() -> void:
-	if energy:
-		energy.drop = get_plugged_socket_count()
-		if not is_inside_tree():
-			return
-		var pn := get_tree().get_first_node_in_group("power_network") as PowerNetwork
-		if pn:
-			pn.request_recompute()
+# Callers: Terminal._on_socket_plugin_changed (core/terminal/terminal.gd).
+# Behavior & Mutations: Asks PowerNetwork to re-solve after a mounted load changed.
+func _request_power_recompute() -> void:
+	if not is_inside_tree():
+		return
+	var pn := get_tree().get_first_node_in_group("power_network") as PowerNetwork
+	if pn:
+		pn.request_recompute()
 
 
-# Callers: EnergyComponent.charge_changed (core/components/energy_component.gd).
-# Behavior & Mutations: Forwards powered state to child Socket nodes (unplaced/placed darkening is handled by EnergyComponent).
-func _on_charge_changed(new_charge: int) -> void:
-	var is_powered := new_charge > 0
-	if sockets_container:
-		for child in sockets_container.get_children():
-			if child is Socket:
-				(child as Socket).set_powered(is_powered)
+# Callers: PowerNetwork._solve_island / _clear_island (core/terminal/PowerNetwork.gd), Terminal.setup.
+# Behavior & Mutations: Derives socket voltage/powered from mounted loads (or line voltage when empty) and writes it to every Socket.
+func refresh_socket_power() -> void:
+	var users := get_mounted_power_users()
+	var voltage := 0.0
+	var powered := false
+	for user in users:
+		voltage = maxf(voltage, user.delivered_voltage)
+		powered = powered or user.is_powered
+	if users.is_empty():
+		voltage = passing.node_voltage if passing else 0.0
+		powered = voltage > 0.0
+	_sync_socket_power(voltage, powered)
+
+
+# Callers: Terminal.refresh_socket_power, Terminal._spawn_socket (core/terminal/terminal.gd).
+# Behavior & Mutations: Writes voltage and powered state into every child Socket.
+func _sync_socket_power(voltage: float, powered: bool) -> void:
+	if sockets_container == null:
+		return
+	for child in sockets_container.get_children():
+		if child is Socket:
+			var socket := child as Socket
+			socket.set_voltage(voltage)
+			socket.set_powered(powered)
+
+
+# Callers: PowerNetwork._append_mounted_users (core/terminal/PowerNetwork.gd), Terminal.get_power_stats.
+# Behavior & Mutations: Returns unique PowerUserComponents mounted in this terminal's sockets; no mutations.
+func get_mounted_power_users() -> Array[PowerUserComponent]:
+	var users: Array[PowerUserComponent] = []
+	if sockets_container == null:
+		return users
+	for child in sockets_container.get_children():
+		var socket := child as Socket
+		if socket == null or socket.plugin == null or not is_instance_valid(socket.plugin):
+			continue
+		var user: PowerUserComponent = null
+		if socket.plugin.has_method("get_power_user"):
+			user = socket.plugin.get_power_user()
+		else:
+			user = socket.plugin.get_node_or_null("PowerUserComponent") as PowerUserComponent
+		if user != null and not users.has(user):
+			users.append(user)
+	return users
+
+
+# Callers: TooltipComponent power readout (core/components/tooltip_component.gd).
+# Behavior & Mutations: Returns line voltage plus aggregated current/resistance of mounted loads; no mutations.
+func get_power_stats() -> Dictionary:
+	var users := get_mounted_power_users()
+	var total_current := 0.0
+	var conductance := 0.0
+	for user in users:
+		total_current += user.delivered_current
+		conductance += 1.0 / maxf(user.resistance, PowerUserComponent.MIN_RESISTANCE)
+	var stats := {
+		"Voltage": "%.1f V" % (passing.node_voltage if passing else 0.0),
+		"Current": "%.2f A" % total_current,
+		"Sockets": "%d/%d" % [get_plugged_socket_count(), get_socket_count()],
+	}
+	stats["Resistance"] = ("%.1f \u03a9" % (1.0 / conductance)) if conductance > 0.0 else "open"
+	return stats
 
 
 ## Returns the pixel centre of a grid cell, with the whole grid centred on the

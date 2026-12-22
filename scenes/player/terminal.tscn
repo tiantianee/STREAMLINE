@@ -9,8 +9,9 @@
 [ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="5_fkcim"]
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="6_dodu3"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="7_4mbfd"]
-[ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="9_4mbfd"]
 [ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="10_shadow"]
+[ext_resource type="Script" path="res://core/components/power/power_passing_component.gd" id="11_pass"]
+[ext_resource type="Script" path="res://core/components/power/power_indicator_component.gd" id="12_pind"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wua3w"]
 shader = ExtResource("1_8q62f")
@@ -27,7 +28,7 @@ script = ExtResource("1_term")
 script = ExtResource("2_dodu3")
 title = "Terminal"
 description = "You can charge your phone here."
-debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp", "get_plugged_socket_count()", "get_socket_count()"])
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "PowerPassingComponent.node_voltage", "PowerPassingComponent.connection_mask", "Health.hp", "Health.max_hp", "get_plugged_socket_count()", "get_socket_count()"])
 
 [node name="Visual" type="NinePatchRect" parent="." unique_id=550366837]
 offset_left = -16.0
@@ -61,9 +62,11 @@ fill_mode = 4
 texture_under = ExtResource("6_dodu3")
 texture_progress = ExtResource("7_4mbfd")
 
-[node name="EnergyComponent" type="Node" parent="." unique_id=280847371]
-script = ExtResource("9_4mbfd")
-metadata/_custom_type_script = "uid://bwfpm8q5anq06"
+[node name="PowerPassingComponent" type="Node" parent="." unique_id=791850990]
+script = ExtResource("11_pass")
+
+[node name="PowerIndicatorComponent" type="Node" parent="." unique_id=518204633]
+script = ExtResource("12_pind")
 
 [node name="DropShadowComponent" type="Node" parent="." unique_id=351633489]
 script = ExtResource("10_shadow")

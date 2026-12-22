@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="17_sell"]
 [ext_resource type="Script" uid="uid://xpe4qpndehfm" path="res://core/upgrade/shield_upgrade_handler_component.gd" id="17_shandler"]
 [ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
+[ext_resource type="Script" uid="uid://ckbosthx6av2p" path="res://core/components/power/power_user_component.gd" id="21_puser"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnddu"]
 size = Vector2(35, 35)
@@ -154,3 +155,8 @@ script = ExtResource("17_shandler")
 
 [node name="DropShadowComponent" type="Node" parent="." unique_id=1531540437]
 script = ExtResource("20_shadow")
+
+[node name="PowerUserComponent" type="Node" parent="." unique_id=506409457]
+script = ExtResource("21_puser")
+resistance = 25.0
+metadata/_custom_type_script = "uid://ckbosthx6av2p"

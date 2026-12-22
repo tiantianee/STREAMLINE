@@ -26,3 +26,16 @@ description: Session learning notes covering ShieldPlugin, Turret/Shield Upgrade
 ## 4. Upgrade Inventory Sidebar UI
 - **`UpgradeInventorySidebar`** (`scenes/ui/upgrade/upgrade_inventory_sidebar.gd` & `.tscn`): Displays `UpgradeInventory.available_upgrades` in `%InventoryGrid` and toggles via `toggle_sidebar()` / `%CloseButton`.
 - **HUD Wiring**: `MainHUD` (`main_hud.gd` & `main_hud.tscn`) has `UpgradeInventoryButton` connected to `@export var upgrade_inventory_sidebar`, which is wired to `HUD/UpgradeInventorySidebar` in `main_area.tscn`.
+
+## 5. Power System (components, solver & hover readout)
+- **Components** (`core/components/power/`):
+  - `power_component.gd`: Base class; caches the sibling `GridBody` once.
+  - `power_supply_component.gd`: Voltage source (`Core` / `MiniCore`, 12 V).
+  - `power_user_component.gd`: Load (`resistance`); writes `delivered_voltage/current/power`.
+  - `power_passing_component.gd`: Ports (`DIR_*`), one-way `output_mask`, lever `is_open`, `node_voltage`.
+  - `power_indicator_component.gd`: Unpowered icon / parent darkening.
+- **Solver** (`core/terminal/PowerNetwork.gd`): General resistive circuit via nodal analysis (Gauss-Seidel). Ideal wires merge into one electrical node; the supply voltage is a fixed node; each island is solved and emits `network_recomputed` after the debounced solve. Per-terminal mode: `TAP` (parallel load to ground), `END` (1 neighbor -> grounds the island), `IN_LINE` (2 opposite neighbors + true bridge -> series load between both sides).
+- **Entity wiring**: `Core` / `MiniCore` = supply; `Terminal` = passing + aggregates the loads mounted in its sockets; `Wire` / `Lever` = passing; turrets/shields own their `PowerUserComponent` (resistance lives on the plugin, not the terminal).
+- **Hover readout**: `core/components/tooltip_component.gd` appends `get_power_stats()` from the hovered target. Implemented in `scenes/plugins_turrets/plugins.gd` (turrets/shields) and `core/terminal/{terminal,wire,lever,core}.gd`.
+- **Signals**: New power events live in `_global/signal_bus.gd` under `#region Power`: `power_supply_voltage_changed`, `power_user_changed`, `power_passing_changed`, `power_node_voltage_changed`.
+- **Test scene**: `_debug/power_test/power_test.tscn` (headless integration test).

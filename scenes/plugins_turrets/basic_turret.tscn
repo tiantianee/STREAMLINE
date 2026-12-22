@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://coeh7uuukolx5" path="res://core/upgrade/upgrade_handler_component.gd" id="19_tvija"]
 [ext_resource type="Script" uid="uid://ce6p4j4x5x0uy" path="res://core/shop_and_currency/sell_component.gd" id="20_sell"]
 [ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="20_shadow"]
+[ext_resource type="Script" uid="uid://ckbosthx6av2p" path="res://core/components/power/power_user_component.gd" id="22_flwlu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(35, 35)
@@ -110,12 +111,12 @@ metadata/_custom_type_script = "uid://bjmdwfe3mlc2"
 shape = SubResource("RectangleShape2D_mti6b")
 
 [node name="HealthIndicator" type="TextureProgressBar" parent="." unique_id=1016178735 node_paths=PackedStringArray("health_component")]
+z_index = 10
 offset_left = -32.0
 offset_top = -42.0
 offset_right = 32.0
 offset_bottom = -10.0
 mouse_filter = 2
-z_index = 10
 script = ExtResource("15_2n1tb")
 health_component = NodePath("../Health")
 hide_when_full = true
@@ -157,3 +158,8 @@ metadata/_custom_type_script = "uid://coeh7uuukolx5"
 
 [node name="DropShadowComponent" type="Node" parent="." unique_id=1156678520]
 script = ExtResource("20_shadow")
+
+[node name="PowerUserComponent" type="Node" parent="." unique_id=506409456]
+script = ExtResource("22_flwlu")
+resistance = 20.0
+metadata/_custom_type_script = "uid://ckbosthx6av2p"

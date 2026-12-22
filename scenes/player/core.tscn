@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dminavbn8nc7m" path="res://core/components/tooltip_component.gd" id="4_tn0a7"]
 [ext_resource type="Script" uid="uid://b1dkd1j46dccb" path="res://core/terminal/grid_body.gd" id="5_1ia11"]
 [ext_resource type="Texture2D" uid="uid://bxhpkc5pl7k2c" path="res://assets/texture/core_body_spritesheet.png" id="5_xp1s7"]
-[ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="6_rxksm"]
+[ext_resource type="Script" path="res://core/components/power/power_supply_component.gd" id="6_rxksm"]
 [ext_resource type="Texture2D" uid="uid://bexe574p4de8e" path="res://assets/texture/core_face_happy.png" id="6_tn0a7"]
 [ext_resource type="Script" uid="uid://bm0h6sw51cm31" path="res://core/terminal/core.gd" id="8_core"]
 [ext_resource type="Script" uid="uid://cwmrkv8qds1ji" path="res://core/terminal/health.gd" id="9_hlth"]
@@ -125,17 +125,16 @@ is_main = true
 script = ExtResource("4_tn0a7")
 title = "Core"
 description = "POWERRR"
-debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.source_strength", "Health.hp", "Health.max_hp"])
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "PowerSupplyComponent.voltage", "PowerSupplyComponent.delivered_current", "Health.hp", "Health.max_hp"])
 
 [node name="GridBody" type="Node" parent="." unique_id=1130383149]
 script = ExtResource("5_1ia11")
 cell_x_amount = 3
 cell_y_amount = 3
 
-[node name="EnergyComponent" type="Node" parent="." unique_id=1780730084]
+[node name="PowerSupplyComponent" type="Node" parent="." unique_id=1780730084]
 script = ExtResource("6_rxksm")
-source_strength = 3
-metadata/_custom_type_script = "uid://bwfpm8q5anq06"
+voltage = 12.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=778491837]
 sprite_frames = SubResource("SpriteFrames_5h11f")

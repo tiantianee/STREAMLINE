@@ -16,6 +16,9 @@ const SHIELD_PROVIDER_META: StringName = &"shield_provider"
 @onready var hurtbox: Hurtbox = $Hurtbox if has_node("Hurtbox") else null
 @onready var health: Health = $Health if has_node("Health") else null
 
+## Cached load component owned by this plugin (resistance lives on the plugin, not the terminal).
+var _power_user: PowerUserComponent = null
+
 ## Shield areas currently overlapping this plugin: Area2D -> ShieldPlugin (insertion order = oldest first).
 var _shield_sources: Dictionary = {}
 
@@ -106,3 +109,39 @@ func dismantle() -> void:
 ## Mutates: nothing here. Subclasses override to drain and return their equipped upgrades.
 func take_all_upgrades() -> Array:
 	return []
+
+
+## Caller: BasicTurret._ready/_on_power_changed, TooltipComponent power readout.
+## Mutates: caches socket_mount_component when it was only present in the scene; returns it.
+func get_socket_mount() -> SocketMountComponent:
+	if socket_mount_component == null:
+		socket_mount_component = get_node_or_null("SocketMountComponent") as SocketMountComponent
+	return socket_mount_component
+
+
+## Caller: Terminal.get_mounted_power_users, TooltipComponent power readout.
+## Mutates: caches the plugin's own PowerUserComponent on first lookup; returns it.
+func get_power_user() -> PowerUserComponent:
+	if _power_user == null:
+		_power_user = get_node_or_null("PowerUserComponent") as PowerUserComponent
+		if _power_user == null:
+			for child in get_children():
+				if child is PowerUserComponent:
+					_power_user = child as PowerUserComponent
+					break
+	return _power_user
+
+
+## Caller: TooltipComponent._get_power_stats (core/components/tooltip_component.gd).
+## Mutates: nothing. Returns this plugin's own V/I/R readout, falling back to the socket voltage.
+func get_power_stats() -> Dictionary:
+	var user := get_power_user()
+	if user != null:
+		return user.get_readout()
+	var mount := get_socket_mount()
+	if mount == null:
+		return {}
+	return {
+		"Voltage": "%.1f V" % mount.voltage,
+		"Resistance": "-",
+	}

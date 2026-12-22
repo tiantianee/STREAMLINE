@@ -15,7 +15,7 @@ signal tooltip_hidden()
 @export_group("Debug")
 ## If true, displays live watched properties and debug info in the tooltip.
 @export var debug_mode: bool = false
-## Property names to inspect and display in real-time from target_node (supports dot notation like "energy.charge").
+## Property names to inspect and display in real-time from target_node (supports dot notation like "PowerUserComponent.delivered_voltage").
 @export var debug_watch_properties: Array[String] = []
 ## Target node to inspect properties on. Defaults to parent if null.
 @export var target_node: Node
@@ -460,10 +460,15 @@ func _refresh_content() -> void:
 
 
 func _update_live_stats() -> void:
+	var should_refresh := false
 	if stats_provider.is_valid():
 		var live: Dictionary = stats_provider.call()
 		for k in live:
 			custom_stats[k] = live[k]
+		should_refresh = true
+	if target_node != null and is_instance_valid(target_node) and target_node.has_method("get_power_stats"):
+		should_refresh = true
+	if should_refresh:
 		_refresh_stats()
 
 
@@ -471,24 +476,40 @@ func _refresh_stats() -> void:
 	if not _stats_container:
 		return
 
+	# Custom stats plus live power readout from the target (if it exposes one).
+	var display_stats: Dictionary = custom_stats.duplicate()
+	var power_stats := _get_power_stats()
+	for k in power_stats:
+		display_stats[k] = power_stats[k]
+
 	# Remove obsolete keys
 	var to_remove: Array[String] = []
 	for k: String in _stat_labels:
-		if not custom_stats.has(k):
+		if not display_stats.has(k):
 			to_remove.append(k)
 	for k in to_remove:
 		_stat_labels[k].queue_free()
 		_stat_labels.erase(k)
 
 	# Update or add keys
-	for k in custom_stats:
+	for k in display_stats:
 		var lbl: Label = _stat_labels.get(k, null)
 		if not lbl:
 			lbl = Label.new()
 			lbl.name = "Stat_" + str(k).validate_node_name()
 			_stats_container.add_child(lbl)
 			_stat_labels[k] = lbl
-		lbl.text = "%s: %s" % [k, str(custom_stats[k])]
+		lbl.text = "%s: %s" % [k, str(display_stats[k])]
+
+
+# Callers: TooltipComponent._refresh_stats (core/components/tooltip_component.gd).
+# Behavior & Mutations: Asks the hovered target for live power stats; no state mutations.
+func _get_power_stats() -> Dictionary:
+	var node: Node = target_node if target_node != null else _parent_node
+	if node == null or not is_instance_valid(node) or not node.has_method("get_power_stats"):
+		return {}
+	var stats: Variant = node.call("get_power_stats")
+	return stats if stats is Dictionary else {}
 
 
 func _refresh_debug_info() -> void:

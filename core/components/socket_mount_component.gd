@@ -12,6 +12,8 @@ signal power_changed(is_powered: bool)
 
 var current_socket: Socket = null
 var is_powered: bool = false
+## Voltage relayed from the mounted socket (for tooltip readouts).
+var voltage: float = 0.0
 
 var _draggable: DraggableBody = null
 var _grid_body: GridBody = null
@@ -43,6 +45,7 @@ func _attach_socket(socket: Socket) -> void:
 	current_socket = socket
 	current_socket.set_plugin(get_parent())
 	current_socket.power_changed.connect(_on_socket_power_changed)
+	voltage = current_socket.voltage
 	_set_powered(current_socket.powered)
 
 
@@ -52,10 +55,12 @@ func _detach_socket() -> void:
 			current_socket.power_changed.disconnect(_on_socket_power_changed)
 		current_socket.set_plugin(null)
 	current_socket = null
+	voltage = 0.0
 	_set_powered(false)
 
 
 func _on_socket_power_changed(powered: bool) -> void:
+	voltage = current_socket.voltage if current_socket else 0.0
 	_set_powered(powered)
 
 

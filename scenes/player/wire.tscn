@@ -5,10 +5,11 @@
 [ext_resource type="Script" uid="uid://da0kindlc3nrm" path="res://core/terminal/draggable_body.gd" id="3_0f4tb"]
 [ext_resource type="Texture2D" uid="uid://brdm5sbo6mtke" path="res://assets/texture/placeholder_timer.png" id="4_dwlf7"]
 [ext_resource type="Texture2D" uid="uid://p7amdjwtg1iy" path="res://assets/texture/placeholder_timer_fill.png" id="5_y5shq"]
-[ext_resource type="Script" uid="uid://bwfpm8q5anq06" path="res://core/components/energy_component.gd" id="6_nb6it"]
+[ext_resource type="Script" path="res://core/components/power/power_passing_component.gd" id="6_nb6it"]
 [ext_resource type="Texture2D" uid="uid://o6m18rsjrwuq" path="res://assets/texture/wires.png" id="7_ywpt0"]
 [ext_resource type="Script" uid="uid://dax1hsmomw6ke" path="res://core/terminal/wire.gd" id="8_wire"]
 [ext_resource type="Script" uid="uid://cb773pqwc6ubp" path="res://core/components/drop_shadow_component.gd" id="9_shadow"]
+[ext_resource type="Script" path="res://core/components/power/power_indicator_component.gd" id="10_pind"]
 
 [node name="Wire" type="Node2D" unique_id=1807232508]
 script = ExtResource("8_wire")
@@ -17,7 +18,7 @@ script = ExtResource("8_wire")
 script = ExtResource("1_pbo5m")
 title = "Wire"
 description = "Conducts power and automatically faces or forks toward adjacent powered components."
-debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "EnergyComponent.charge", "EnergyComponent.get_output()", "EnergyComponent.drop", "EnergyComponent.conducts", "EnergyComponent.connection_mask", "EnergyComponent.source_strength"])
+debug_watch_properties = Array[String](["GridBody.placed", "GridBody.grid_origin", "GridBody.grid_size", "PowerPassingComponent.connection_mask", "PowerPassingComponent.output_mask", "PowerPassingComponent.is_open", "PowerPassingComponent.node_voltage"])
 
 [node name="GridBody" type="Node" parent="." unique_id=639425195]
 script = ExtResource("2_3mb6u")
@@ -35,9 +36,11 @@ fill_mode = 4
 texture_under = ExtResource("4_dwlf7")
 texture_progress = ExtResource("5_y5shq")
 
-[node name="EnergyComponent" type="Node" parent="." unique_id=1023573556]
+[node name="PowerPassingComponent" type="Node" parent="." unique_id=1023573556]
 script = ExtResource("6_nb6it")
-metadata/_custom_type_script = "uid://bwfpm8q5anq06"
+
+[node name="PowerIndicatorComponent" type="Node" parent="." unique_id=921357456]
+script = ExtResource("10_pind")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=782193038]
 rotation = 1.5707964

@@ -89,6 +89,14 @@ signal inventory_changed
 #region Power
 signal grid_connection_changed(cell: Vector2i)
 signal grid_expanded(new_size: Vector2i)
+## Emitted by PowerSupplyComponent when its source voltage changes.
+signal power_supply_voltage_changed(supply: Node, voltage: float)
+## Emitted by PowerUserComponent after each solve (powered state + live V/I/P).
+signal power_user_changed(user: Node, is_powered: bool, voltage: float, current: float, power: float)
+## Emitted by PowerPassingComponent when a switch/conduit opens or closes.
+signal power_passing_changed(passing: Node)
+## Emitted by PowerPassingComponent when the solver assigns a new node voltage.
+signal power_node_voltage_changed(passing: Node, voltage: float)
 #endregion
 
 #region Dynamic Events

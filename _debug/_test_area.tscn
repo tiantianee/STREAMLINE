@@ -38,20 +38,18 @@ grid_world = NodePath("../GridWorld")
 [node name="Terminal" parent="." unique_id=673268015 instance=ExtResource("2_8b17v")]
 position = Vector2(191, 37)
 
-[node name="EnergyComponent" parent="Terminal" index="6" unique_id=280847371]
-source_strength = 3
 
 [node name="Terminal4" parent="." unique_id=209254459 instance=ExtResource("2_8b17v")]
 position = Vector2(277, 131)
 
+
 [node name="Terminal2" parent="." unique_id=1871700517 instance=ExtResource("2_8b17v")]
 position = Vector2(63, 44)
+
 
 [node name="Terminal3" parent="." unique_id=1376473232 instance=ExtResource("2_8b17v")]
 position = Vector2(166, 92)
 
-[node name="EnergyComponent" parent="Terminal3" index="6" unique_id=280847371]
-drop = 2
 
 [node name="Terminal5" parent="." unique_id=978991022 instance=ExtResource("2_8b17v")]
 position = Vector2(133, 182)
